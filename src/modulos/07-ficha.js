@@ -77,7 +77,7 @@ async function cargarTexto(r){
     c.innerHTML = html;
     // Por si acaso: solo enlaces web, que se abren fuera; las fotos que no cargan (sin conexión) se quitan
     $$("a", c).forEach(a => { if (!/^https?:\/\//.test(a.getAttribute("href") || "")) a.removeAttribute("href"); else { a.target = "_blank"; a.rel = "noopener"; } });
-    $$("img", c).forEach(i => { i.alt = i.alt || ""; i.onerror = () => { const fig = i.closest("figure"); (fig || i).classList.add("sin-img"); }; });
+    $$("img", c).forEach(i => { i.alt = i.alt || ""; i.onerror = () => { const fig = i.closest("figure"), a = i.closest("a"); if (a && !a.textContent.trim()) a.hidden = true; (fig || i).classList.add("sin-img"); }; });   // sin conexión, un enlace que solo llevaba la foto se queda sin nombre: se esconde
     // Si «En pocas palabras» ya está dicho casi igual al principio de la descripción, no se repite
     const rs = $("#f-resumen"); if (rs && resumenRepetido(r.resumen, c.textContent)) rs.remove();
     const prim = c.querySelector("h2, h3, h4"); if (prim && /^descripci[oó]n/i.test(prim.textContent.trim()) && prim === c.firstElementChild) prim.remove();   // ya está el título «Descripción»

@@ -24,14 +24,14 @@ function pintarInicio(m){
     <p class="ayuda" id="ini-msg" aria-live="polite"></p>
     <h2 class="sr-only">Por zonas</h2>
     ${mapaZonas(limpio)}
-    ${R.some(r => r.zona === "Otras zonas") ? `<button type="button" class="otras" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: "Otras zonas"})))}'><b>Otras zonas</b><span>${R.filter(r => r.zona === "Otras zonas").length} rutas</span>${ico("sigue", "fl")}</button>` : ""}
+    ${R.some(r => r.zona === "Otras zonas") ? `<button type="button" class="otras" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: "Otras zonas"})))}'><b>Otras zonas</b> <span>${R.filter(r => r.zona === "Otras zonas").length} rutas</span>${ico("sigue", "fl")}</button>` : ""}
     ${delDia ? `<h2 class="seccion">Una ruta para hoy</h2>
     <button type="button" class="destacada" data-ir="#r/${delDia.id}" data-desde="#inicio">
       <img src="${fotoUrl(delDia, 960)}" alt="" width="960" height="${Math.round(960 / (delDia.fa || 1.5))}" decoding="async">
-      <span class="dt"><b>${esc(delDia.corto)}</b><span>${baliza(delDia)}${esc(delDia.zona)}</span><span class="dt-c">${esc([km(delDia), delDia.desnivel != null && "↑" + nf(delDia.desnivel, 0) + " m", horasCorto(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
+      <span class="dt"><b>${esc(delDia.corto)}</b> <span>${baliza(delDia)}${esc(delDia.zona)}</span> <span class="dt-c">${esc([km(delDia), delDia.desnivel != null && "↑" + nf(delDia.desnivel, 0) + " m", horasCorto(delDia.horas)].filter(Boolean).join(" · "))}</span> ${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
     <h2 class="seccion">Para elegir rápido</h2>
-    <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${n}<span class="sr-only"> rutas</span></span></span></button>`).join("")}</div>
+    <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b> <span>${n}<span class="sr-only"> rutas</span></span></span></button>`).join("")}</div>
     <h2 class="seccion">Las últimas publicadas</h2>
     <ul class="tarjetas">${ultimas.map(r => tarjeta(r, "#inicio", r.fecha ? `<span class="tj-f">Publicada el ${esc(fechaTexto(r.fecha))}</span>` : "")).join("")}</ul>
     <p class="pie"><button type="button" id="ini-ajustes">Ajustes · Versión ${VERSION} · Novedades</button></p>
@@ -57,7 +57,7 @@ function mapaZonas(limpio){
       ${pts.filter(p => p.h).map(p => `<circle class="im-h" cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="17"/>`).join("")}
     </svg>
     ${ZONAS.filter(z => ZONA_SITIO[z]).map(z => { const [x, y, t] = ZONA_SITIO[z], L = R.filter(r => r.zona === z), nh = L.filter(hecha).length;
-      return `<button type="button" class="im-z" style="left:${x / MAPA.W * 100}%;top:${y / MAPA.H * 100}%" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: z})))}'><b>${esc(t)}</b><span>${L.length} rutas${nh ? ` · <span aria-hidden="true">✓</span> ${nh}<span class="sr-only"> ${nh > 1 ? "hechas" : "hecha"}</span>` : ""}</span></button>`; }).join("")}
+      return `<button type="button" class="im-z" style="left:${x / MAPA.W * 100}%;top:${y / MAPA.H * 100}%" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: z})))}'><b>${esc(t)}</b> <span>${L.length} rutas${nh ? ` · <span aria-hidden="true">✓</span> ${nh}<span class="sr-only"> ${nh > 1 ? "hechas" : "hecha"}</span>` : ""}</span></button>`; }).join("")}
     <span class="im-mar" aria-hidden="true">Mar Mediterráneo</span>
   </div>`;
 }

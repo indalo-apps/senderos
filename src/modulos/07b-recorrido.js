@@ -93,7 +93,7 @@ function pintarRecorrido(){
     <button type="button" class="btn btn-2 rec-yo" id="rec-yo">${ico("ubicacion")}¿Dónde estoy en la ruta?</button>
     <p class="rec-msg" id="rec-msg" aria-live="polite">${yo ? yo.txt : ""}</p>
     <h3 class="rec-t">Paso a paso</h3>
-    <ol class="pasos">${t.w.map((w, i) => `<li><button type="button" data-paso="${i}" aria-pressed="${sel === i}"><span class="ps-n" aria-hidden="true">${i + 1}</span><span class="ps-tx"><b>${esc(w.n)}</b><span>km ${nf(w.km)} · ${nf(w.e, 0)} m${w.t !== "cruce" && w.t !== "salida" ? " · " + TIPOS_PASO[w.t] : ""}</span></span></button></li>`).join("")}</ol>
+    <ol class="pasos">${t.w.map((w, i) => `<li><button type="button" data-paso="${i}" aria-pressed="${sel === i}"><span class="ps-n" aria-hidden="true">${i + 1}</span><span class="ps-tx"><b>${esc(w.n)}</b> <span>km ${nf(w.km)} · ${nf(w.e, 0)} m${w.t !== "cruce" && w.t !== "salida" ? " · " + TIPOS_PASO[w.t] : ""}</span></span></button></li>`).join("")}</ol>
     <p class="credito">Recorrido y puntos de paso: track de Senderos de Almería${t.fuente ? ` en <a href="${esc(t.fuente)}" target="_blank" rel="noopener">Wikiloc</a>` : ""}. Distancias y altitudes medidas sobre el track, orientativas.</p>`;
   $$("[data-paso]", c).forEach(b => b.onclick = () => {
     const i = +b.dataset.paso; REC.sel = REC.sel === i ? null : i; pintarRecorrido();

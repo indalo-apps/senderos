@@ -84,6 +84,6 @@ function tarjeta(r, origen, extra = ""){
 }
 // Código del sendero con su baliza de dos franjas (blanco sobre amarillo PR, verde SL, rojo GR); lo que manda es el texto
 function baliza(r){
-  return r.codigos.map(c => `<span class="baliza b-${c.slice(0, 2).toLowerCase()}"><i aria-hidden="true"></i><span class="sr-only">Sendero </span>${esc(c)}</span>`).join("");
+  return r.codigos.map(c => `<span class="baliza b-${c.slice(0, 2).toLowerCase()}"><i aria-hidden="true"></i><span class="sr-only">Sendero </span>${esc(c)}<span class="sr-only">, </span></span>`).join("");
 }
 const ICO_SIN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 18l8 10 6-8 12 20z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
