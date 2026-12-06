@@ -14,6 +14,8 @@ for (const r of rutas){
   ok(r.zona, "ruta sin zona " + r.nombre);
   ok(r.km > 0 && r.km < 80, "distancia rara en " + r.nombre + ": " + r.km);
   if (r.desnivel != null) ok(r.desnivel >= 0 && r.desnivel < 4000, "desnivel raro en " + r.nombre);
+  // El desnivel no puede ser la altitud de salida (pasó en la 1.2: «1.940 m» en un sendero de 12 km con 526 m de subida)
+  if (r.desnivel != null && r.km) ok(r.desnivel / r.km <= 150, "el desnivel de " + r.nombre + " parece una altitud: " + r.desnivel + " m en " + r.km + " km");
   if (r.horas != null) ok(r.horas > 0 && r.horas < 15, "duración rara en " + r.nombre);
   if (r.nivel != null) ok([1, 2, 3, 4, 5].includes(r.nivel), "nivel raro en " + r.nombre);
   if (r.lat != null) ok(r.lat > 36.6 && r.lat < 38 && r.lng > -3.3 && r.lng < -1.5, "punto fuera de Almería: " + r.nombre);

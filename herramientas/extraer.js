@@ -63,7 +63,17 @@ function ficha(html){
   }
   const out = {};
   if (f.distancia){ const m = f.distancia.match(/([\d.,]+)\s*(km|kil|m\b)?/i); if (m){ let v = num(m[1]); if (m[2] && /^m$/i.test(m[2])) v = v / 1000; out.km = v; } out.distanciaTxt = f.distancia; }
-  if (f.desnivel){ const m = f.desnivel.match(/([\d.,]+)\s*m/i) || f.desnivel.match(/([\d.,]+)/); if (m) out.desnivel = Math.round(num(m[1])); out.desnivelTxt = f.desnivel; }
+  if (f.desnivel){
+    // Si el texto explica la subida («el desnivel acumulado es de unos 300 m»), vale esa cifra; si da altitudes
+    // («de 950 m a 1.180 m»), la diferencia; si no, la primera cifra. Antes se cogía siempre la primera, que a veces era la altitud.
+    const t = f.desnivel, n = x => Math.round(num(x));
+    let m;
+    if ((m = t.match(/desnivel[^.]*?(?:acumulado|de subida|positivo|descendido|total)[^.\d]*?([\d.,]+)\s*m\b/i))) out.desnivel = n(m[1]);
+    else if ((m = t.match(/\bde\s+([\d.,]+)\s*m(?:\s*de altitud)?\s+(?:a|hasta)\s+(?:los\s+)?([\d.,]+)\s*m/i))) out.desnivel = Math.abs(n(m[2]) - n(m[1]));
+    else if ((m = t.match(/(?:partimos|parte|comienza|empieza|sale)[^.]*?([\d.,]+)\s*m[^.]*?(?:hasta|a|en)\s+(?:los\s+)?([\d.,]+)\s*m/i)) && !/acumulad/i.test(t)) out.desnivel = Math.abs(n(m[2]) - n(m[1]));
+    else if ((m = t.match(/([\d.,]+)\s*m/i) || t.match(/([\d.,]+)/))) out.desnivel = n(m[1]);
+    out.desnivelTxt = t;
+  }
   if (f.duracion){
     const d = f.duracion.toLowerCase();
     let h = null, m;
