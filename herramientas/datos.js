@@ -68,7 +68,7 @@ async function todo(tipo, campos){
   for (const r of rutas){
     const prev = indice[r.id], cand = r.fotos || (r.foto ? [r.foto] : []);
     delete r.fotos;
-    const yaVale = prev && cand.includes(prev.url) && prev.an >= 300 && fs.existsSync(R(`fotos/${r.id}-480.webp`));
+    const yaVale = prev && cand.includes(prev.url) && vale({width: prev.an, height: prev.al}) && fs.existsSync(R(`fotos/${r.id}-480.webp`));
     if (yaVale) r.foto = prev.url;
     else if (cand.length && sharp && !SIN_RED){
       let hecha = false;
