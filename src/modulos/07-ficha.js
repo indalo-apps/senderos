@@ -46,7 +46,7 @@ function pintarFicha(m, r){
     <h2 class="seccion">Descripción</h2>
     <div class="texto" id="f-texto"><p class="ayuda">Cargando la descripción…</p></div>
     <div class="aviso-monte"><p><b>Antes de salir:</b> mira la previsión, lleva agua, el track en el móvil y el mapa, y avisa de tu ruta. Los senderos cambian: un camino puede estar cortado o mal señalizado. Esta información es orientativa.</p></div>
-    <p class="credito">Texto, fotos, mapa y perfil: <a href="${esc(r.web)}" target="_blank" rel="noopener">Senderos de Almería</a> (senderosdealmeria.es), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. En la app se ha quitado el diseño de la web y se han ordenado los datos de la ficha.${r.fecha ? ` Publicada el ${esc(fechaTexto(r.fecha))}` : ""}${r.mod && r.mod !== r.fecha ? `; actualizada el ${esc(fechaTexto(r.mod))}` : ""}.</p>
+    <p class="credito">Texto, fotos, mapa y perfil: <a href="${esc(r.web)}" target="_blank" rel="noopener">Senderos de Almería</a> (senderosdealmeria.es), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. En la app se ha quitado el diseño de la web y se han ordenado los datos de la ficha.${r.fecha ? ` Publicada el ${esc(fechaTexto(r.fecha))}` : ""}${r.mod && r.fecha && r.mod > r.fecha ? `; actualizada el ${esc(fechaTexto(r.mod))}` : ""}.</p>
     <div class="acciones"><a class="btn btn-2" href="${esc(r.web)}" target="_blank" rel="noopener">${ico("web")}Ver en senderosdealmeria.es</a>${navigator.share ? `<button type="button" class="btn btn-2" id="f-compartir">${ico("compartir")}Compartir</button>` : ""}</div>
   </article>`;
   $("#f-hecha").onclick = () => hecha(r) ? quitarHecha(r) : marcarHecha(r);
@@ -69,6 +69,7 @@ async function cargarTexto(r){
     // Por si acaso: solo enlaces web, que se abren fuera; las fotos que no cargan (sin conexión) se quitan
     $$("a", c).forEach(a => { if (!/^https?:\/\//.test(a.getAttribute("href") || "")) a.removeAttribute("href"); else { a.target = "_blank"; a.rel = "noopener"; } });
     $$("img", c).forEach(i => { i.alt = i.alt || ""; i.onerror = () => { const fig = i.closest("figure"); (fig || i).classList.add("sin-img"); }; });
+    const prim = c.querySelector("h2, h3, h4"); if (prim && /^descripci[oó]n/i.test(prim.textContent.trim()) && prim === c.firstElementChild) prim.remove();   // ya está el título «Descripción»
     $$("h2, h3, h4", c).forEach(h => { const n = document.createElement(h.tagName === "H2" ? "h3" : "h4"); n.innerHTML = h.innerHTML; h.replaceWith(n); });
   } catch(e){
     c.innerHTML = `<p>No se ha podido cargar la descripción${navigator.onLine === false ? " porque no hay conexión" : ""}. ${sinConexion(r) ? "" : "Guarda la ruta para usarla sin conexión la próxima vez."}</p><p><a href="${esc(r.web)}" target="_blank" rel="noopener">Leerla en senderosdealmeria.es</a></p>`;

@@ -1,3 +1,18 @@
 [
- ["1.0", ["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).", "🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».", "📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.", "✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.", "🔄 Las rutas se ponen al día solas cada lunes con la web."]]
+ [
+  "1.0.1",
+  [
+   "🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."
+  ]
+ ],
+ [
+  "1.0",
+  [
+   "🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).",
+   "🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».",
+   "📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.",
+   "✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.",
+   "🔄 Las rutas se ponen al día solas cada lunes con la web."
+  ]
+ ]
 ]
