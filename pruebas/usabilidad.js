@@ -31,7 +31,10 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     await ir(""); await p.waitForSelector(".ik-banner", {timeout: 3000}).catch(() => {});
     ok(await p.$(".ik-banner") != null, `${T}: no sale el aviso de instalar en el inicio (la prueba debe hacerse con él)`);
     ok(await p.evaluate(() => { const r = document.querySelector("#ini-cerca").getBoundingClientRect(), b = document.querySelector(".ik-banner").getBoundingClientRect(); return r.bottom <= b.top; }), `${T}: el aviso de instalar tapa «Rutas cerca de mí»`);
-    ok(await p.evaluate(() => document.querySelector(".destacada").getBoundingClientRect().top < innerHeight), `${T}: «Una ruta para hoy» no empieza en la primera pantalla`);
+    // 1.4: la portada es el mapa de las sierras; tiene que empezar en la primera pantalla y sus botones, verse enteros
+    ok(await p.evaluate(() => document.querySelector(".ini-mapa").getBoundingClientRect().top < innerHeight - 120), `${T}: el mapa de las sierras no empieza en la primera pantalla`);
+    ok(await p.evaluate(() => { const c = document.querySelector(".ini-mapa").getBoundingClientRect(), B = [...document.querySelectorAll(".im-z")].map(b => b.getBoundingClientRect());
+      return B.every(b => b.left >= c.left - 1 && b.right <= c.right + 1) && B.every((a, i) => B.every((b, j) => i >= j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); }), `${T}: los nombres de las sierras se salen del mapa o se pisan`);
     ok(await p.evaluate(() => { const i = document.querySelector("#ini-q"); return i.scrollWidth <= i.clientWidth + 2 && i.getBoundingClientRect().width > innerWidth * 0.75; }), `${T}: el buscador del inicio es estrecho`);
 
     // Rutas: varias tarjetas a la vista y compactas
@@ -102,6 +105,8 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
           sale: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1}));   // innerWidth crece con lo que se sale en el móvil: se mide con clientWidth
         ok(!r.peq.length, `${T} letra ${letra} ${h || "#inicio"}: menos de 44 px: ${r.peq.slice(0, 4).join(" · ")}`);
         ok(!r.sale, `${T} letra ${letra} ${h || "#inicio"}: algo se sale por la derecha`);
+        if (!h) ok(await p.evaluate(() => { const c = document.querySelector(".ini-mapa").getBoundingClientRect(), B = [...document.querySelectorAll(".im-z")].map(b => b.getBoundingClientRect());
+          return B.every(b => b.left >= c.left - 1 && b.right <= c.right + 1) && B.every((a, i) => B.every((b, j) => i >= j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); }), `${T} letra ${letra}: los nombres de las sierras se salen o se pisan`);
       }
     }
     await ctx.close();

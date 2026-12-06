@@ -1,23 +1,23 @@
 /* © 2026 Carlos Moreno Otto. Senderos · Rutas a pie por Almería. */
 :root{
   --tab-h:calc(68px + env(safe-area-inset-bottom));--cab-h:60px;
-  --papel:#f4f0e8;--tarjeta:#fffdf8;--tinta:#1f2623;--suave:#525d57;--linea:#ddd5c6;--borde:#77807a;
-  --acento:#2f5546;--acento-fondo:#2f5546;--sobre-acento:#fff;--tierra:#9a4f24;--mar:#dfe9ec;--mar-txt:#3c6474;
+  --papel:#f5f5f1;--tarjeta:#fff;--tinta:#1d2421;--suave:#525b56;--linea:#dcdbd1;--borde:#78807b;
+  --acento:#2f5546;--acento-fondo:#2f5546;--sobre-acento:#fff;--tierra:#8a5a1e;--mar:#d9e6ea;--mar-txt:#2f6475;--suelo:#eee7d3;--esparto:#a48c4f;
   --sombra:0 6px 22px -12px rgba(30,40,30,.45);
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;
   --cifra:"Barlow SC","Avenir Next Condensed","Arial Narrow",var(--sans);
   --sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
-  --esc:1.12;--ik-accent:#2f5546;--ink:#1f2623;--paper:#fffdf8;
+  --esc:1.12;--ik-accent:#2f5546;--ink:#1d2421;--paper:#fff;
   color-scheme:light;
 }
 :root[data-letra="normal"]{--esc:1}
 :root[data-letra="muy"]{--esc:1.3}
 @media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){
-  --papel:#14181a;--tarjeta:#212729;--tinta:#eef0ea;--suave:#bcc4bd;--linea:#48525a;--borde:#8d9690;
-  --acento:#9fd3bb;--acento-fondo:#2c6a55;--tierra:#f0b48a;--mar:#18262c;--mar-txt:#9cc5d6;--ik-accent:#2c6a55;--ink:#eef0ea;--paper:#1f2427;color-scheme:dark}}
+  --papel:#12171a;--tarjeta:#1e2427;--tinta:#eef0ea;--suave:#bcc4bd;--linea:#444e55;--borde:#8d9690;
+  --acento:#9fd3bb;--acento-fondo:#2c6a55;--tierra:#e6b46e;--mar:#15242a;--mar-txt:#9cc5d6;--suelo:#2a2d26;--esparto:#8f7f55;--ik-accent:#2c6a55;--ink:#eef0ea;--paper:#1f2427;color-scheme:dark}}
 :root[data-tema="oscuro"]{
-  --papel:#14181a;--tarjeta:#212729;--tinta:#eef0ea;--suave:#bcc4bd;--linea:#48525a;--borde:#8d9690;
-  --acento:#9fd3bb;--acento-fondo:#2c6a55;--tierra:#f0b48a;--mar:#18262c;--mar-txt:#9cc5d6;--ik-accent:#2c6a55;--ink:#eef0ea;--paper:#1f2427;color-scheme:dark}
+  --papel:#12171a;--tarjeta:#1e2427;--tinta:#eef0ea;--suave:#bcc4bd;--linea:#444e55;--borde:#8d9690;
+  --acento:#9fd3bb;--acento-fondo:#2c6a55;--tierra:#e6b46e;--mar:#15242a;--mar-txt:#9cc5d6;--suelo:#2a2d26;--esparto:#8f7f55;--ik-accent:#2c6a55;--ink:#eef0ea;--paper:#1f2427;color-scheme:dark}
 
 @font-face{font-family:"Barlow SC";src:url(fuentes/barlow-sc-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Barlow SC";src:url(fuentes/barlow-sc-700.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -212,12 +212,12 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .m-mar{fill:var(--mar)}
 .m-ola{stroke:var(--mar-txt);stroke-width:.7;opacity:.25}
 .m-vec{fill:color-mix(in srgb,var(--linea) 70%,var(--tarjeta));stroke:var(--borde);stroke-width:1;stroke-linejoin:round;opacity:.9}
-.m-tierra{fill:color-mix(in srgb,var(--acento) 7%,var(--tarjeta));stroke:var(--suave);stroke-width:1.3;stroke-linejoin:round}
+.m-tierra{fill:var(--suelo);stroke:var(--suave);stroke-width:1.3;stroke-linejoin:round}
 .m-halo{fill:none;stroke:var(--mar-txt);stroke-width:10;opacity:.18;stroke-linejoin:round}
 .m-rot text{font-family:var(--serif);pointer-events:none}
 .m-rot text.mar{font-style:italic;font-size:24px;fill:var(--mar-txt)}
 .m-rot text.vec{font-size:18px;letter-spacing:3px;fill:var(--suave)}
-.m-rot text.z{font-style:italic;fill:var(--suave);opacity:.75;stroke:color-mix(in srgb,var(--acento) 7%,var(--tarjeta));stroke-width:5px;paint-order:stroke}
+.m-rot text.z{font-style:italic;fill:var(--suave);opacity:.75;stroke:var(--suelo);stroke-width:5px;paint-order:stroke}
 .m-rot text.ciudad{font-size:18px;font-weight:700;fill:var(--tinta);font-family:var(--sans)}
 .m-ciudad{fill:var(--tinta)}
 .m-p .f{fill:var(--tarjeta);stroke:var(--tinta)}
@@ -339,7 +339,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .llevas>.ico:first-child{color:var(--acento);stroke-width:2.6}
 .llevas span{flex:1}
 .llevas .fl{width:20px;height:20px;color:var(--suave)}
-@media (min-width:600px){.rapido,.zonas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:600px){.zonas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* 1.3 · Baliza, tarjetas sin caja y cifras de panel de sendero */
 .baliza{display:inline-flex;align-items:center;gap:5px;margin-right:8px;font:700 .95em/1 var(--cifra);letter-spacing:.02em;color:var(--tinta);white-space:nowrap;vertical-align:baseline}
@@ -365,3 +365,35 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .enlaces{gap:0;border-top:1px solid var(--linea)}
 .enl{border:0;border-bottom:1px solid var(--linea);border-radius:0;background:none;padding:10px 2px}
 .zp-t span{font-family:var(--cifra);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 1.4 · Inicio con el mapa de zonas y foto a sangre */
+.hola{font-size:1.6em}
+.ini-acc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 4px}
+.ini-acc .btn{flex:1 1 200px}
+.llevas{width:auto;margin:0;padding:6px 4px;border:0;background:none;border-radius:10px;color:var(--acento);font-weight:700;min-height:48px}
+.llevas span{text-decoration:underline;text-underline-offset:3px}
+.llevas b{font-family:var(--cifra);font-size:1.1em}
+.ini-mapa{container-type:inline-size;position:relative;margin:14px -4px 0;border-radius:20px;overflow:hidden;background:var(--mar)}
+.ini-mapa svg{display:block;width:100%;height:auto}
+.ini-mapa .m-tierra{stroke-width:2.5}
+.im-p{fill:var(--esparto)}
+.im-h{fill:var(--acento-fondo);stroke:var(--tarjeta);stroke-width:4}
+.im-z{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:flex-start;min-height:46px;min-width:44px;padding:4px 9px 5px;font-size:min(.9em,4.4cqi);border-radius:12px;border:1.5px solid var(--tinta);background:color-mix(in srgb,var(--tarjeta) 90%,transparent);color:var(--tinta);text-align:left;line-height:1.15;box-shadow:0 4px 14px -8px rgba(0,0,0,.5)}
+.im-z b{font-family:var(--serif);font-size:1em;white-space:nowrap}
+.im-z span{font:600 .9em/1.2 var(--cifra);font-variant-numeric:tabular-nums;color:var(--suave);white-space:nowrap}
+.im-mar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font:italic .9em var(--serif);color:var(--mar-txt);pointer-events:none}
+.otras{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:6px 2px;border:0;border-bottom:1px solid var(--linea);background:none;color:var(--tinta);text-align:left}
+.otras b{font-family:var(--serif)}
+.otras span{flex:1;color:var(--suave);font:600 .95em var(--cifra)}
+.otras .fl{width:20px;height:20px;color:var(--suave)}
+.destacada{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;margin:0 calc(-1 * max(14px,env(safe-area-inset-left)));width:calc(100% + 2 * max(14px,env(safe-area-inset-left)))}
+.destacada img{aspect-ratio:1.6/1;border-radius:0}
+.destacada .dt{padding:10px max(14px,env(safe-area-inset-left)) 0}
+.destacada b{font-size:1.45em;line-height:1.15}
+.destacada .dt-c{font:700 1.05em var(--cifra);font-variant-numeric:tabular-nums;color:var(--tinta)}
+@media (min-width:760px){.destacada{margin:0;width:100%}.destacada img{border-radius:16px}.destacada .dt{padding:10px 2px 0}}
+.rapido{display:flex;flex-wrap:wrap;gap:8px}
+.rapido button{min-height:48px;padding:4px 14px 4px 10px;border-radius:24px;gap:8px;border:1.5px solid var(--borde)}
+.rapido button .ico{width:22px;height:22px}
+.rapido b{display:inline;font-weight:700}
+.rapido span span{font:600 .95em var(--cifra);margin-left:7px;color:var(--suave)}

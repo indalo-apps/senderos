@@ -1,5 +1,5 @@
-const VERSION = "1.3";
-const NOVEDADES = [["1.3",["🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.","🔢 Las cifras (km, desnivel, horas) van en una letra estrecha y clara, como la de los paneles de los senderos.","🧹 Listas más limpias: las rutas, las cifras de la ficha y de Mis rutas y los enlaces van separados por una línea, sin cajas."]],["1.2.2",["🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.","🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).","📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.","🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."]],["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
+const VERSION = "1.4";
+const NOVEDADES = [["1.4",["🗺️ El inicio abre con el mapa de la provincia: toca una sierra para ver sus rutas; las que has hecho salen marcadas.","📷 «Una ruta para hoy» con la foto de borde a borde y sus cifras debajo.","🎨 Colores nuevos «cal, esparto y baliza»: fondo blanco de cal, tierra de esparto en los mapas y ocre de Tabernas en «La quiero hacer».","👆 «Para elegir rápido» en botones cortos con el número de rutas."]],["1.3",["🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.","🔢 Las cifras (km, desnivel, horas) van en una letra estrecha y clara, como la de los paneles de los senderos.","🧹 Listas más limpias: las rutas, las cifras de la ficha y de Mis rutas y los enlaces van separados por una línea, sin cajas."]],["1.2.2",["🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.","🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).","📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.","🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."]],["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
 /* ===== Kit común de las apps de indalo-apps (copiado de la Tabla periódica) =====
    Ayuda para instalar según el móvil, aviso para instalar y búsqueda de versión.
    Uso: IK.init({nombre, clave, version, onBuscar, esInicio})                        */
@@ -299,7 +299,7 @@ function aplicarPref(){
   r.dataset.letra = PREF.letra === "normal" ? "normal" : PREF.letra === "muy" ? "muy" : "";
   if (PREF.tema === "auto") delete r.dataset.tema; else r.dataset.tema = PREF.tema;
   const oscuro = PREF.tema === "oscuro" || (PREF.tema === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", oscuro ? "#14181a" : "#2f5546"));
+  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", oscuro ? "#12171a" : "#2f5546"));
 }
 aplicarPref();
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", aplicarPref);
@@ -524,27 +524,30 @@ function pintarInicio(m){
     ["mar", "Junto al mar", {mar: true}, R.filter(r => r.mar).length, ""],
     ["rio", "Junto a un río", {rio: true}, R.filter(r => r.rio).length, ""],
     ["cine", "De cine", {cine: true}, R.filter(r => r.cine).length, "escenarios"],
-    ["reloj", "Paseos cortos", {franja: "paseo"}, R.filter(r => r.franja === "paseo").length, "menos de 5 km"],
-    ["subida", "Rutas largas", {franja: "larga"}, R.filter(r => r.franja === "larga").length, "más de 15 km"],
+    ["reloj", "Menos de 5 km", {franja: "paseo"}, R.filter(r => r.franja === "paseo").length, "menos de 5 km"],
+    ["subida", "Más de 15 km", {franja: "larga"}, R.filter(r => r.franja === "larga").length, "más de 15 km"],
   ].filter(x => x[3]);
   const limpio = JSON.stringify(Object.assign({}, FILTRO_VACIO));
   m.innerHTML = `<section class="pantalla">
     <h1 class="hola">Rutas a pie por Almería</h1>
     <p class="sub">${R.length} senderos de <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">senderosdealmeria.es</a>.</p>
-    ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span>${ico("sigue", "fl")}</button>` : ""}
     <form class="buscador" id="ini-buscar" role="search"><label class="sr-only" for="ini-q">Buscar una ruta</label>
       ${ico("buscar", "lupa")}<input id="ini-q" type="search" placeholder="Nombre, pueblo o sierra" enterkeyhint="search" autocomplete="off"></form>
-    <button type="button" class="btn btn-2 btn-ancho" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
+    <div class="ini-acc">
+      <button type="button" class="btn btn-2" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
+      ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span></button>` : ""}
+    </div>
     <p class="ayuda" id="ini-msg" aria-live="polite"></p>
+    <h2 class="sr-only">Por zonas</h2>
+    ${mapaZonas(limpio)}
+    ${R.some(r => r.zona === "Otras zonas") ? `<button type="button" class="otras" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: "Otras zonas"})))}'><b>Otras zonas</b><span>${R.filter(r => r.zona === "Otras zonas").length} rutas</span>${ico("sigue", "fl")}</button>` : ""}
     ${delDia ? `<h2 class="seccion">Una ruta para hoy</h2>
     <button type="button" class="destacada" data-ir="#r/${delDia.id}" data-desde="#inicio">
       <img src="${fotoUrl(delDia, 960)}" alt="" width="960" height="${Math.round(960 / (delDia.fa || 1.5))}" decoding="async">
-      <span class="dt"><b>${esc(delDia.corto)}</b><span>${esc(delDia.zona)} · ${esc([km(delDia), horas(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
+      <span class="dt"><b>${esc(delDia.corto)}</b><span>${baliza(delDia)}${esc(delDia.zona)}</span><span class="dt-c">${esc([km(delDia), delDia.desnivel != null && "↑" + nf(delDia.desnivel, 0) + " m", horasCorto(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
     <h2 class="seccion">Para elegir rápido</h2>
-    <div class="rapido">${rapido.map(([i, t, f, n, d]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${d ? d + " · " : ""}${n} rutas</span></span></button>`).join("")}</div>
-    <h2 class="seccion">Por zonas</h2>
-    <div class="zonas">${ZONAS.map(z => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: z})))}'><b>${esc(z)}</b><span>${R.filter(r => r.zona === z).length} rutas</span></button>`).join("")}</div>
+    <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${n}<span class="sr-only"> rutas</span></span></span></button>`).join("")}</div>
     <h2 class="seccion">Las últimas publicadas</h2>
     <ul class="tarjetas">${ultimas.map(r => tarjeta(r, "#inicio", r.fecha ? `<span class="tj-f">Publicada el ${esc(fechaTexto(r.fecha))}</span>` : "")).join("")}</ul>
     <p class="pie"><button type="button" id="ini-ajustes">Ajustes · Versión ${VERSION} · Novedades</button></p>
@@ -556,6 +559,23 @@ function pintarInicio(m){
     catch(e){ msg.textContent = e.message; }
   };
   $("#ini-ajustes").onclick = abrirAjustes;
+}
+
+/* Portada: la provincia con sus sierras, que se tocan para ver sus rutas */
+const ZONA_SITIO = {"Sierra Nevada": [215, 600, "Sierra Nevada"], "Filabres": [575, 490, "Filabres"], "Sierra de Gádor": [330, 885, "Sierra de Gádor"], "Cabo de Gata": [770, 855, "Cabo de Gata"], "Sierra de María – Los Vélez": [650, 215, "Los Vélez"]};
+function mapaZonas(limpio){
+  const pts = R.filter(r => r.lat != null).map(r => { const [x, y] = proy(r.lat, r.lng); return {x, y, h: hecha(r)}; });
+  return `<div class="ini-mapa">
+    <svg viewBox="0 0 ${MAPA.W} ${MAPA.H}" aria-hidden="true" focusable="false">
+      <rect width="${MAPA.W}" height="${MAPA.H}" class="m-mar"/>
+      <path class="m-vec" d="${MAPA.vecinas}"/><path class="m-halo" d="${MAPA.almeria}"/><path class="m-tierra" d="${MAPA.almeria}"/>
+      ${pts.filter(p => !p.h).map(p => `<circle class="im-p" cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="11"/>`).join("")}
+      ${pts.filter(p => p.h).map(p => `<circle class="im-h" cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="17"/>`).join("")}
+    </svg>
+    ${ZONAS.filter(z => ZONA_SITIO[z]).map(z => { const [x, y, t] = ZONA_SITIO[z], L = R.filter(r => r.zona === z), nh = L.filter(hecha).length;
+      return `<button type="button" class="im-z" style="left:${x / MAPA.W * 100}%;top:${y / MAPA.H * 100}%" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: z})))}'><b>${esc(t)}</b><span>${L.length} rutas${nh ? ` · <span aria-hidden="true">✓</span> ${nh}<span class="sr-only"> ${nh > 1 ? "hechas" : "hecha"}</span>` : ""}</span></button>`; }).join("")}
+    <span class="im-mar" aria-hidden="true">Mar Mediterráneo</span>
+  </div>`;
 }
 
 /* ---------- Lista de rutas con buscador y filtros ---------- */

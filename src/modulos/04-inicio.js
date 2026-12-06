@@ -8,27 +8,30 @@ function pintarInicio(m){
     ["mar", "Junto al mar", {mar: true}, R.filter(r => r.mar).length, ""],
     ["rio", "Junto a un río", {rio: true}, R.filter(r => r.rio).length, ""],
     ["cine", "De cine", {cine: true}, R.filter(r => r.cine).length, "escenarios"],
-    ["reloj", "Paseos cortos", {franja: "paseo"}, R.filter(r => r.franja === "paseo").length, "menos de 5 km"],
-    ["subida", "Rutas largas", {franja: "larga"}, R.filter(r => r.franja === "larga").length, "más de 15 km"],
+    ["reloj", "Menos de 5 km", {franja: "paseo"}, R.filter(r => r.franja === "paseo").length, "menos de 5 km"],
+    ["subida", "Más de 15 km", {franja: "larga"}, R.filter(r => r.franja === "larga").length, "más de 15 km"],
   ].filter(x => x[3]);
   const limpio = JSON.stringify(Object.assign({}, FILTRO_VACIO));
   m.innerHTML = `<section class="pantalla">
     <h1 class="hola">Rutas a pie por Almería</h1>
     <p class="sub">${R.length} senderos de <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">senderosdealmeria.es</a>.</p>
-    ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span>${ico("sigue", "fl")}</button>` : ""}
     <form class="buscador" id="ini-buscar" role="search"><label class="sr-only" for="ini-q">Buscar una ruta</label>
       ${ico("buscar", "lupa")}<input id="ini-q" type="search" placeholder="Nombre, pueblo o sierra" enterkeyhint="search" autocomplete="off"></form>
-    <button type="button" class="btn btn-2 btn-ancho" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
+    <div class="ini-acc">
+      <button type="button" class="btn btn-2" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
+      ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span></button>` : ""}
+    </div>
     <p class="ayuda" id="ini-msg" aria-live="polite"></p>
+    <h2 class="sr-only">Por zonas</h2>
+    ${mapaZonas(limpio)}
+    ${R.some(r => r.zona === "Otras zonas") ? `<button type="button" class="otras" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: "Otras zonas"})))}'><b>Otras zonas</b><span>${R.filter(r => r.zona === "Otras zonas").length} rutas</span>${ico("sigue", "fl")}</button>` : ""}
     ${delDia ? `<h2 class="seccion">Una ruta para hoy</h2>
     <button type="button" class="destacada" data-ir="#r/${delDia.id}" data-desde="#inicio">
       <img src="${fotoUrl(delDia, 960)}" alt="" width="960" height="${Math.round(960 / (delDia.fa || 1.5))}" decoding="async">
-      <span class="dt"><b>${esc(delDia.corto)}</b><span>${esc(delDia.zona)} · ${esc([km(delDia), horas(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
+      <span class="dt"><b>${esc(delDia.corto)}</b><span>${baliza(delDia)}${esc(delDia.zona)}</span><span class="dt-c">${esc([km(delDia), delDia.desnivel != null && "↑" + nf(delDia.desnivel, 0) + " m", horasCorto(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
     <h2 class="seccion">Para elegir rápido</h2>
-    <div class="rapido">${rapido.map(([i, t, f, n, d]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${d ? d + " · " : ""}${n} rutas</span></span></button>`).join("")}</div>
-    <h2 class="seccion">Por zonas</h2>
-    <div class="zonas">${ZONAS.map(z => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: z})))}'><b>${esc(z)}</b><span>${R.filter(r => r.zona === z).length} rutas</span></button>`).join("")}</div>
+    <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${n}<span class="sr-only"> rutas</span></span></span></button>`).join("")}</div>
     <h2 class="seccion">Las últimas publicadas</h2>
     <ul class="tarjetas">${ultimas.map(r => tarjeta(r, "#inicio", r.fecha ? `<span class="tj-f">Publicada el ${esc(fechaTexto(r.fecha))}</span>` : "")).join("")}</ul>
     <p class="pie"><button type="button" id="ini-ajustes">Ajustes · Versión ${VERSION} · Novedades</button></p>
@@ -40,4 +43,21 @@ function pintarInicio(m){
     catch(e){ msg.textContent = e.message; }
   };
   $("#ini-ajustes").onclick = abrirAjustes;
+}
+
+/* Portada: la provincia con sus sierras, que se tocan para ver sus rutas */
+const ZONA_SITIO = {"Sierra Nevada": [215, 600, "Sierra Nevada"], "Filabres": [575, 490, "Filabres"], "Sierra de Gádor": [330, 885, "Sierra de Gádor"], "Cabo de Gata": [770, 855, "Cabo de Gata"], "Sierra de María – Los Vélez": [650, 215, "Los Vélez"]};
+function mapaZonas(limpio){
+  const pts = R.filter(r => r.lat != null).map(r => { const [x, y] = proy(r.lat, r.lng); return {x, y, h: hecha(r)}; });
+  return `<div class="ini-mapa">
+    <svg viewBox="0 0 ${MAPA.W} ${MAPA.H}" aria-hidden="true" focusable="false">
+      <rect width="${MAPA.W}" height="${MAPA.H}" class="m-mar"/>
+      <path class="m-vec" d="${MAPA.vecinas}"/><path class="m-halo" d="${MAPA.almeria}"/><path class="m-tierra" d="${MAPA.almeria}"/>
+      ${pts.filter(p => !p.h).map(p => `<circle class="im-p" cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="11"/>`).join("")}
+      ${pts.filter(p => p.h).map(p => `<circle class="im-h" cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="17"/>`).join("")}
+    </svg>
+    ${ZONAS.filter(z => ZONA_SITIO[z]).map(z => { const [x, y, t] = ZONA_SITIO[z], L = R.filter(r => r.zona === z), nh = L.filter(hecha).length;
+      return `<button type="button" class="im-z" style="left:${x / MAPA.W * 100}%;top:${y / MAPA.H * 100}%" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: z})))}'><b>${esc(t)}</b><span>${L.length} rutas${nh ? ` · <span aria-hidden="true">✓</span> ${nh}<span class="sr-only"> ${nh > 1 ? "hechas" : "hecha"}</span>` : ""}</span></button>`; }).join("")}
+    <span class="im-mar" aria-hidden="true">Mar Mediterráneo</span>
+  </div>`;
 }

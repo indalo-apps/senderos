@@ -1,5 +1,14 @@
 [
  [
+  "1.4",
+  [
+   "🗺️ El inicio abre con el mapa de la provincia: toca una sierra para ver sus rutas; las que has hecho salen marcadas.",
+   "📷 «Una ruta para hoy» con la foto de borde a borde y sus cifras debajo.",
+   "🎨 Colores nuevos «cal, esparto y baliza»: fondo blanco de cal, tierra de esparto en los mapas y ocre de Tabernas en «La quiero hacer».",
+   "👆 «Para elegir rápido» en botones cortos con el número de rutas."
+  ]
+ ],
+ [
   "1.3",
   [
    "🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.",

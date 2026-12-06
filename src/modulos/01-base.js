@@ -57,7 +57,7 @@ function aplicarPref(){
   r.dataset.letra = PREF.letra === "normal" ? "normal" : PREF.letra === "muy" ? "muy" : "";
   if (PREF.tema === "auto") delete r.dataset.tema; else r.dataset.tema = PREF.tema;
   const oscuro = PREF.tema === "oscuro" || (PREF.tema === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", oscuro ? "#14181a" : "#2f5546"));
+  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", oscuro ? "#12171a" : "#2f5546"));
 }
 aplicarPref();
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", aplicarPref);
