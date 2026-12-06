@@ -12,10 +12,10 @@
 :root[data-letra="normal"]{--esc:1}
 :root[data-letra="muy"]{--esc:1.3}
 @media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){
-  --papel:#14181a;--tarjeta:#1f2427;--tinta:#eef0ea;--suave:#bcc4bd;--linea:#363d40;--borde:#8d9690;
+  --papel:#14181a;--tarjeta:#212729;--tinta:#eef0ea;--suave:#bcc4bd;--linea:#48525a;--borde:#8d9690;
   --acento:#9fd3bb;--acento-fondo:#2c6a55;--tierra:#f0b48a;--mar:#18262c;--mar-txt:#9cc5d6;--ik-accent:#2c6a55;--ink:#eef0ea;--paper:#1f2427;color-scheme:dark}}
 :root[data-tema="oscuro"]{
-  --papel:#14181a;--tarjeta:#1f2427;--tinta:#eef0ea;--suave:#bcc4bd;--linea:#363d40;--borde:#8d9690;
+  --papel:#14181a;--tarjeta:#212729;--tinta:#eef0ea;--suave:#bcc4bd;--linea:#48525a;--borde:#8d9690;
   --acento:#9fd3bb;--acento-fondo:#2c6a55;--tierra:#f0b48a;--mar:#18262c;--mar-txt:#9cc5d6;--ik-accent:#2c6a55;--ink:#eef0ea;--paper:#1f2427;color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -150,6 +150,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .foto-ficha img{display:block;width:100%;height:auto;max-height:56vh;object-fit:cover;border-radius:18px;background:var(--linea)}
 .foto-ficha figcaption{color:var(--suave);font-size:.82em;margin:4px 2px 0}
 .marcar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.marcar .btn{white-space:nowrap;padding:8px 10px;gap:8px}
 .marcar .btn[aria-pressed="true"] .ico{stroke-width:3}
 .mi-nota{background:var(--tarjeta);border:1px solid var(--borde);border-left:6px solid var(--acento);border-radius:14px;padding:10px 14px;margin:10px 0 0}
 .mi-nota p{margin:0 0 4px}
@@ -190,6 +191,9 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .sub-1{margin-bottom:8px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.chips.mas-dcha{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.chips.mas-izq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+.chips.mas-izq.mas-dcha{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
 .chips button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--borde);background:var(--tarjeta);font-weight:600;white-space:nowrap}
 .chips button[aria-pressed="true"]{background:var(--acento-fondo);border-color:var(--acento-fondo);color:#fff}
 .chips button[aria-pressed="true"]::before{content:"✓ "}
@@ -204,12 +208,12 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .m-mar{fill:var(--mar)}
 .m-ola{stroke:var(--mar-txt);stroke-width:.7;opacity:.25}
 .m-vec{fill:color-mix(in srgb,var(--linea) 70%,var(--tarjeta));stroke:var(--borde);stroke-width:1;stroke-linejoin:round;opacity:.9}
-.m-tierra{fill:var(--tarjeta);stroke:var(--tinta);stroke-width:2;stroke-linejoin:round}
+.m-tierra{fill:color-mix(in srgb,var(--acento) 7%,var(--tarjeta));stroke:var(--suave);stroke-width:1.3;stroke-linejoin:round}
 .m-halo{fill:none;stroke:var(--mar-txt);stroke-width:10;opacity:.18;stroke-linejoin:round}
 .m-rot text{font-family:var(--serif);pointer-events:none}
 .m-rot text.mar{font-style:italic;font-size:24px;fill:var(--mar-txt)}
 .m-rot text.vec{font-size:18px;letter-spacing:3px;fill:var(--suave)}
-.m-rot text.z{font-size:20px;font-style:italic;fill:var(--suave);opacity:.9}
+.m-rot text.z{font-style:italic;fill:var(--suave);opacity:.75;stroke:color-mix(in srgb,var(--acento) 7%,var(--tarjeta));stroke-width:5px;paint-order:stroke}
 .m-rot text.ciudad{font-size:18px;font-weight:700;fill:var(--tinta);font-family:var(--sans)}
 .m-ciudad{fill:var(--tinta)}
 .m-p .f{fill:var(--tarjeta);stroke:var(--tinta)}
@@ -250,7 +254,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .zonas-prog{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .zp-t{display:flex;justify-content:space-between;gap:10px}
 .zp-t span{color:var(--suave)}
-.barra{display:block;height:14px;border-radius:7px;background:var(--linea);overflow:hidden;margin-top:4px;border:1px solid var(--borde)}
+.barra{display:block;height:18px;border-radius:9px;background:var(--linea);overflow:hidden;margin-top:4px;border:1px solid var(--borde)}
 .barra i{display:block;height:100%;background:var(--acento-fondo)}
 .copia-caja{margin:26px 0 0;padding:14px;border-radius:18px;background:var(--tarjeta);border:1px solid var(--linea)}
 
@@ -313,3 +317,22 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .chips-ind{flex-wrap:wrap;overflow:visible}
 .chips-ind button{white-space:normal;text-align:left;min-height:44px;padding:6px 12px;font-size:.92em}
 .texto h3,.texto h4{scroll-margin-top:calc(var(--cab-h) + 12px)}
+
+/* Ficha: cifras en 2×2 y datos de texto */
+.cifras-ruta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cifra{display:flex;flex-direction:column;gap:2px;background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:10px 12px;min-width:0}
+.cifra>.ico,.cifra>.nivel{color:var(--acento);margin-bottom:2px}
+.cifra>.nivel{width:36px;height:18px}
+.cf-t{font-size:.84em;color:var(--suave)}
+.cifra b{font-family:var(--serif);font-size:1.45em;line-height:1.1}
+.cf-n{font-size:.84em;color:var(--suave)}
+.datos-txt{margin:10px 0 0;display:grid;gap:0;border-top:1px solid var(--linea)}
+.datos-txt div{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--linea)}
+.datos-txt dt{color:var(--suave);flex:none;max-width:45%}
+.datos-txt dd{margin:0;text-align:right;font-weight:600}
+/* Inicio */
+.llevas{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin:0 0 10px;padding:6px 12px;border-radius:14px;border:1px solid var(--linea);background:var(--tarjeta);color:var(--tinta);text-align:left}
+.llevas>.ico:first-child{color:var(--acento);stroke-width:2.6}
+.llevas span{flex:1}
+.llevas .fl{width:20px;height:20px;color:var(--suave)}
+@media (min-width:600px){.rapido,.zonas{grid-template-columns:repeat(3,minmax(0,1fr))}}

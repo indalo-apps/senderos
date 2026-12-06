@@ -70,8 +70,16 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     if (pt){ await p.mouse.click(pt[0], pt[1]); await p.waitForTimeout(300);
       ok(await p.evaluate(() => { const e = document.querySelector("#mapa-sel .tj"); if (!e) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= document.querySelector("#tabs").getBoundingClientRect().top; }), `${T}: tras tocar un punto no se ve la tarjeta de la ruta`); }
 
+    // Auditoría visual: las rutas marcadas no se agrupan y la fila de botones avisa de que se desliza
+    await p.evaluate(() => { localStorage.setItem("senderos-v1", JSON.stringify({h: {"5719": {f: "2026-11-30", t: 1}}, q: {"2691": 1}, off: {}, esq: 1})); localStorage.removeItem("senderos-vb"); localStorage.removeItem("senderos-ver-mapa"); localStorage.removeItem("senderos-filtro"); });
+    await p.goto(U + "#mapa"); await p.reload(); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(400);
+    ok(await p.$$eval("#m-puntos .m-p.h", L => L.length) === 1 && await p.$$eval("#m-puntos .m-p.q", L => L.length) === 1, `${T}: a vista de provincia no se ven la ruta hecha y la que quiero hacer`);
+    ok(await p.$eval(".chips", e => e.scrollWidth <= e.clientWidth + 2 || e.classList.contains("mas-dcha")), `${T}: la fila de botones del mapa no avisa de que se desliza`);
+    ok(await p.$$eval(".m-rot text.z", L => { const c = document.querySelector("#mapa-caja").getBoundingClientRect(); return L.every(t => { const r = t.getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1; }); }), `${T}: algún rótulo del mapa se sale`);
     // Ficha: acciones en la primera pantalla y «En el mapa»
     await ir("#r/5719");
+    ok(await p.$$eval(".marcar .btn", L => L.every(b => b.getBoundingClientRect().height <= 58)), `${T}: los botones Hecha / Quiero hacerla se parten en dos líneas`);
+    ok(await p.$$eval(".cifras-ruta .cifra", L => L.length === 4), `${T}: la ficha no tiene las cuatro cifras`);
     ok(await p.evaluate(() => { const e = document.querySelector("#f-llegar"); return e && e.getBoundingClientRect().top < innerHeight; }), `${T}: «Cómo llegar» no está en la primera pantalla de la ficha`);
     ok(await p.$("#f-off") != null && await p.$("#f-enmapa") != null, `${T}: faltan botones en la barra de la ficha`);
     await p.waitForSelector("#f-indice:not([hidden])", {timeout: 3000}).catch(() => {});

@@ -7,9 +7,10 @@ let VB = null, VER_MAPA = store.get("senderos-ver-mapa", ""), SEL = null;
 const VER_OPC = {"": "Todas", pendientes: "Sin hacer", quiero: "Las que quiero hacer", hechas: "Hechas", filtros: "Con mis filtros"};
 if (!(VER_MAPA in VER_OPC)) VER_MAPA = "";
 const ROTULOS = [
-  ["Mar Mediterráneo", 36.66, -2.70, "mar"], ["GRANADA", 37.62, -3.16, "vec", "start"], ["MURCIA", 37.88, -1.60, "vec", "end"],
+  ["Mar Mediterráneo", 36.645, -2.45, "mar"], ["GRANADA", 37.62, -3.16, "vec", "start"], ["MURCIA", 37.88, -1.60, "vec", "end"],
   ["Sierra Nevada", 37.11, -2.97, "z"], ["Filabres", 37.27, -2.48, "z"], ["Sierra de Gádor", 36.92, -2.74, "z"], ["Cabo de Gata", 36.80, -2.13, "z"], ["Los Vélez", 37.67, -2.17, "z"], ["Tabernas", 37.06, -2.36, "z"],
 ];
+const ROT_POS = ROTULOS.map(([t, la, lo, c, an]) => { const [x, y] = proy(la, lo); return [t, x, y, c, an]; });
 function rutasMapa(){
   if (VER_MAPA === "filtros"){ const ok = new Set(filtrar().map(r => r.id)); return CON_PUNTO.filter(r => ok.has(r.id)); }
   return CON_PUNTO.filter(r => !VER_MAPA || (VER_MAPA === "pendientes" ? !hecha(r) : VER_MAPA === "hechas" ? hecha(r) : quiero(r)));
@@ -49,8 +50,8 @@ function pintarMapa(m){
         <rect x="-500" y="-500" width="${MAPA.W + 1000}" height="${MAPA.H + 1000}" class="m-mar"/><rect x="-500" y="-500" width="${MAPA.W + 1000}" height="${MAPA.H + 1000}" fill="url(#olas)"/>
         <path class="m-vec" d="${MAPA.vecinas}"/>
         <path class="m-halo" d="${MAPA.almeria}"/><path class="m-tierra" d="${MAPA.almeria}"/>
-        <g class="m-rot" aria-hidden="true">${ROTULOS.map(([t, la, lo, c, an]) => { const [x, y] = proy(la, lo); return `<text class="${c}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${an || "middle"}">${esc(t)}</text>`; }).join("")}
-          <circle class="m-ciudad" cx="${ax}" cy="${ay}" r="6"/><text class="ciudad" x="${ax + 10}" y="${ay + 22}">Almería</text></g>
+        <g class="m-rot" aria-hidden="true">${ROT_POS.map(([t, x, y, c, an]) => `<text class="${c}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${an || "middle"}">${esc(t)}</text>`).join("")}
+          <circle class="m-ciudad" cx="${ax}" cy="${ay}" r="6"/><text class="ciudad" x="${ax + 12}" y="${ay + 6}">Almería</text></g>
         <g id="m-puntos"></g><g id="m-yo"></g></svg>
       <div class="mapa-zoom" role="group" aria-label="Mover el mapa">
         <button type="button" id="z-mas" aria-label="Acercar">${ico("mas")}</button><button type="button" id="z-menos" aria-label="Alejar">${ico("menos")}</button>
@@ -70,6 +71,8 @@ function pintarMapa(m){
   </section>`;
   VB = store.get("senderos-vb", null) || [0, 0, MAPA.W, MAPA.H];
   puntosMapa(); gestosMapa(); pintarSel();
+  deslizable($(".chips"));
+  const elegido = $('.chips [aria-pressed="true"]'); if (elegido && elegido.offsetLeft > $(".chips").clientWidth - 60) $(".chips").scrollLeft = elegido.offsetLeft - 20;
 }
 function escalaPx(){ const svg = $("#mapa-svg"); return svg && svg.clientWidth ? svg.clientWidth / VB[2] : 0.4; }
 const escalaPunto = () => PREF.letra === "muy" ? 1.25 : 1;
@@ -94,9 +97,11 @@ function puntosMapa(){
   svg.setAttribute("viewBox", VB.join(" "));
   const k = escalaPx(), ms = escalaPunto(), rPx = (VB[2] > MAPA.W / 1.6 ? 7.5 : 9.5) * ms, r = rPx / k;
   const L = rutasMapa().sort((a, b) => hecha(a) - hecha(b));
-  const nombres = VB[2] <= MAPA.W / 3.2;
+  const nombres = VB[2] <= MAPA.W / 2;
   const dentro = p => p.x > VB[0] - 30 && p.x < VB[0] + VB[2] + 30 && p.y > VB[1] - 30 && p.y < VB[1] + VB[3] + 30;
-  gruposMapa = agrupar(L, rPx, k);
+  // Las rutas hechas y las que quieres hacer no se agrupan nunca: siempre se ve su ✓ o su ★ (se pintan encima)
+  const marcadas = L.filter(r => hecha(r) || quiero(r));
+  gruposMapa = agrupar(L.filter(r => !hecha(r) && !quiero(r)), rPx, k).concat(marcadas.map(r => [r]));
   const sueltos = [];
   const dib = gruposMapa.map(g => {
     if (g.length === 1){ sueltos.push(g[0]); return punto(g[0]); }
@@ -107,10 +112,33 @@ function puntosMapa(){
   });
   function punto(p){
     const sel = SEL === p.id ? " sel" : "", w = 2.2 / k;
-    if (hecha(p)) return `<g class="m-p h${sel}"><circle class="f" cx="${p.x}" cy="${p.y}" r="${r * 1.1}" style="stroke-width:${w}"/><path class="ck" d="M${p.x - r * .5} ${p.y} l${r * .33} ${r * .35} l${r * .6} -${r * .66}" style="stroke-width:${2.4 / k}"/></g>`;
-    if (quiero(p)){ const s = r * 1.45; return `<g class="m-p q${sel}"><path class="f" transform="translate(${p.x} ${p.y}) scale(${s / 10})" d="M0-10 2.6-3.6 9.5-2.9 4.3 1.8 5.9 8.6 0 5.1-5.9 8.6-4.3 1.8-9.5-2.9-2.6-3.6z" style="stroke-width:${w / (s / 10)}"/></g>`; }
+    if (hecha(p)){ const rh = r * 1.4; return `<g class="m-p h${sel}"><circle class="f" cx="${p.x}" cy="${p.y}" r="${rh}" style="stroke-width:${w}"/><path class="ck" d="M${p.x - rh * .5} ${p.y} l${rh * .33} ${rh * .35} l${rh * .6} -${rh * .66}" style="stroke-width:${2.6 / k}"/></g>`; }
+    if (quiero(p)){ const s = r * 1.85; return `<g class="m-p q${sel}"><path class="f" transform="translate(${p.x} ${p.y}) scale(${s / 10})" d="M0-10 2.6-3.6 9.5-2.9 4.3 1.8 5.9 8.6 0 5.1-5.9 8.6-4.3 1.8-9.5-2.9-2.6-3.6z" style="stroke-width:${w / (s / 10)}"/></g>`; }
     return `<g class="m-p${sel}"><circle class="f" cx="${p.x}" cy="${p.y}" r="${r}" style="stroke-width:${w}"/></g>`;
   }
+  // Rótulos con el mismo tamaño en pantalla, colocados donde no pisan puntos ni se salen del mapa
+  const TAM = {z: 13, vec: 11, mar: 13, ciudad: 12.5};
+  const obst = gruposMapa.map(g => { const cx = g.reduce((t, p) => t + p.x, 0) / g.length, cy = g.reduce((t, p) => t + p.y, 0) / g.length;
+    return [cx, cy, (g.length > 1 ? radioGrupo(g.length) * ms : rPx * 1.5) / k]; });
+  $$(".m-rot text").forEach(t => {
+    const c = t.getAttribute("class"), fs = (TAM[c] || 12) * ms / k;
+    t.style.fontSize = fs + "px";
+    if (c === "z") t.style.strokeWidth = 3 / k + "px";
+    if (c !== "z" && c !== "ciudad") return;
+    if (!t.dataset.x){ t.dataset.x = t.getAttribute("x"); t.dataset.y = t.getAttribute("y"); }
+    const x0 = +t.dataset.x, y0 = +t.dataset.y, w = t.textContent.length * fs * .52, h = fs;
+    const izq = c === "ciudad";                       // «Almería» se escribe a la derecha de su punto
+    let mejor = [x0, y0], pm = 1e9;
+    for (const [dx, dy] of [[0, 0], [0, -22], [0, 22], [-38, 0], [38, 0], [-34, -20], [34, -20], [-34, 20], [34, 20], [0, -42], [0, 42], [-60, 0], [60, 0]]){
+      const cx = x0 + dx / k, cy = y0 + dy / k;
+      const L = izq ? cx : cx - w / 2, Rr = L + w, T = cy - h * .8, B = cy + h * .25;
+      let n = obst.filter(([ox, oy, orr]) => ox + orr > L && ox - orr < Rr && oy + orr > T && oy - orr < B).length * 10;
+      if (L < VB[0] + 6 / k || Rr > VB[0] + VB[2] - 54 / k || T < VB[1] + 4 / k || B > VB[1] + VB[3] - 4 / k) n += 25;   // fuera, o bajo los botones
+      n += Math.hypot(dx, dy) / 30;
+      if (n < pm){ pm = n; mejor = [cx, cy]; }
+    }
+    t.setAttribute("x", mejor[0].toFixed(1)); t.setAttribute("y", mejor[1].toFixed(1));
+  });
   $("#m-puntos").innerHTML = dib.join("") + (nombres ? sueltos.filter(dentro).map(p => `<text class="m-t" x="${p.x + r * 1.3}" y="${p.y + 4.5 / k}" font-size="${12.5 * ms / k}" stroke-width="${3.5 / k}" aria-hidden="true">${esc(p.nombre)}</text>`).join("") : "");
   pintarYo();
   // lista de las que se ven

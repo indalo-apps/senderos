@@ -1,6 +1,7 @@
 /* ---------- Ficha de una ruta ---------- */
 function pintarFicha(m, r){
   const f = fotoUrl(r, 960), d = aMiKm(r);
+  const cifra = (i, t, v, nota) => v ? `<div class="cifra">${ico(i)}<span class="cf-t">${t}</span><b>${v}</b>${nota ? `<span class="cf-n">${esc(nota)}</span>` : ""}</div>` : "";
   const fila = (i, t, v, nota) => v ? `<div class="dato">${ico(i)}<span><span class="dt-t">${t}</span><b>${v}</b>${nota ? `<span class="dt-n">${esc(nota)}</span>` : ""}</span></div>` : "";
   const enlace = (u, i, t, sub) => u ? `<a class="enl" href="${esc(u)}" target="_blank" rel="noopener">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</a>` : "";
   const boton = (id, i, t, sub) => `<button type="button" class="enl" id="${id}">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</button>`;
@@ -17,27 +18,25 @@ function pintarFicha(m, r){
     </div>
     <p class="ayuda" id="f-off-msg" aria-live="polite">${sinConexion(r) ? "Guardada para usarla sin conexión: descripción, foto, mapa y perfil." : ""}</p>
     <div class="marcar">
-      <button type="button" class="btn ${h ? "btn-1" : "btn-2"}" id="f-hecha" aria-pressed="${!!h}">${ico("check")}${h ? "Hecha" : "La he hecho"}</button>
-      <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}${quiero(r) ? "En mi lista" : "La quiero hacer"}</button>
+      <button type="button" class="btn ${h ? "btn-1" : "btn-2"}" id="f-hecha" aria-pressed="${!!h}">${ico("check")}<span>${h ? "Hecha" : "La he hecho"}</span></button>
+      <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}<span>${quiero(r) ? "En mi lista" : "Quiero hacerla"}</span></button>
     </div>
     ${h ? `<div class="mi-nota"><p><b>${h.f ? "La hiciste el " + esc(fechaTexto(h.f)) : "La has hecho"}</b>${h.con ? " con " + esc(h.con) : ""}.</p>${h.nota ? `<p class="nota">${esc(h.nota)}</p>` : ""}<button type="button" class="btn btn-3" id="f-editar">${ico("lapiz")}Cambiar la fecha o la nota</button></div>` : ""}
-    <div class="etis">${dificultad(r, true)}${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}${r.codigo ? `<span class="eti eti-t">${ico("track")}Sendero ${esc(r.codigo)}</span>` : ""}</div>
+    <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}${r.codigo ? `<span class="eti eti-t">${ico("track")}Sendero ${esc(r.codigo)}</span>` : ""}</div>
     <h2 class="seccion">Ficha</h2>
-    <div class="datos">
-      ${fila("regla", "Distancia", km(r), r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt) ? r.distanciaTxt : "")}
-      ${fila("subida", "Desnivel acumulado", desn(r), r.desnivelTxt && r.desnivelTxt.length > 12 ? r.desnivelTxt : "")}
-      ${fila("reloj", "Duración", horas(r.horas), r.duracionTxt && /ida|vuelta|aprox|parada|sin contar/i.test(r.duracionTxt) ? r.duracionTxt : "")}
-      ${fila("perfil", "Dificultad", esc(r.dificultadTxt || NIVELES[r.nivel] || ""), r.dificultadNota)}
-      ${fila("track", "Tipo de camino", esc(r.camino || ""))}
-      ${fila("casa", "Población más cercana", esc(r.poblacion || ""))}
-      ${fila("mapa", "Mapa IGN", esc(r.ign || ""))}
+    <div class="cifras-ruta">
+      ${cifra("regla", "Distancia", km(r), r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt) ? r.distanciaTxt : "")}
+      ${cifra("subida", "Desnivel", desn(r) ? "↑ " + desn(r) : "", r.desnivelTxt && r.desnivelTxt.length > 12 ? r.desnivelTxt : "")}
+      ${cifra("reloj", "Duración", horas(r.horas), r.duracionTxt && /ida|vuelta|parada|sin contar/i.test(r.duracionTxt) ? r.duracionTxt : "")}
+      ${r.dificultadTxt || r.nivel ? `<div class="cifra">${nivelSvg(r.nivel) || ico("perfil")}<span class="cf-t">Dificultad</span><b>${esc(r.dificultadTxt || NIVELES[r.nivel])}</b>${r.dificultadNota ? `<span class="cf-n">${esc(r.dificultadNota)}</span>` : ""}</div>` : ""}
     </div>
+    ${r.camino || r.poblacion || r.ign ? `<dl class="datos-txt">${r.camino ? `<div><dt>Tipo de camino</dt><dd>${esc(r.camino)}</dd></div>` : ""}${r.poblacion ? `<div><dt>Población más cercana</dt><dd>${esc(r.poblacion)}</dd></div>` : ""}${r.ign ? `<div><dt>Mapa IGN</dt><dd>${esc(r.ign)}</dd></div>` : ""}</dl>` : ""}
     <h2 class="seccion">Para preparar la ruta</h2>
     <div class="enlaces">
-      ${r.mapa ? boton("f-mapa", "mapa", "Mapa de la ruta", sinConexion(r) ? "Guardado para verlo sin conexión" : "Imagen de senderosdealmeria.es") : ""}
+      ${r.mapa ? boton("f-mapa", "mapa", "Mapa de la ruta", sinConexion(r) ? "Guardado para verlo sin conexión" : "") : ""}
       ${r.perfil ? boton("f-perfil", "perfil", "Perfil de la ruta", "Las subidas y bajadas") : ""}
       ${enlace(r.aemet, "tiempo", "El tiempo (AEMET)", "Previsión en el pueblo más cercano")}
-      ${enlace(r.album, "fotos", "Álbum de fotos", "De senderosdealmeria.es")}
+      ${enlace(r.album, "fotos", "Álbum de fotos", "")}
     </div>
     ${r.resumen ? `<h2 class="seccion">En pocas palabras</h2>${r.resumen.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}` : ""}
     <h2 class="seccion">Descripción</h2>

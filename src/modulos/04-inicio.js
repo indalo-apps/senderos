@@ -4,17 +4,18 @@ function pintarInicio(m){
   const delDia = R.filter(r => r.f)[hash(hoyISO()) % R.filter(r => r.f).length];
   const ultimas = R.slice().sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).slice(0, 3);
   const rapido = [
-    ["nino", "Aptas para niños", {ninos: true}, R.filter(r => r.ninos).length],
-    ["mar", "Junto al mar", {mar: true}, R.filter(r => r.mar).length],
-    ["rio", "Junto a un río", {rio: true}, R.filter(r => r.rio).length],
-    ["cine", "Escenarios de cine", {cine: true}, R.filter(r => r.cine).length],
-    ["reloj", "Paseos de menos de 5 km", {franja: "paseo"}, R.filter(r => r.franja === "paseo").length],
-    ["subida", "Rutas largas", {franja: "larga"}, R.filter(r => r.franja === "larga").length],
+    ["nino", "Para niños", {ninos: true}, R.filter(r => r.ninos).length, "aptas"],
+    ["mar", "Junto al mar", {mar: true}, R.filter(r => r.mar).length, ""],
+    ["rio", "Junto a un río", {rio: true}, R.filter(r => r.rio).length, ""],
+    ["cine", "De cine", {cine: true}, R.filter(r => r.cine).length, "escenarios"],
+    ["reloj", "Paseos cortos", {franja: "paseo"}, R.filter(r => r.franja === "paseo").length, "menos de 5 km"],
+    ["subida", "Rutas largas", {franja: "larga"}, R.filter(r => r.franja === "larga").length, "más de 15 km"],
   ].filter(x => x[3]);
   const limpio = JSON.stringify(Object.assign({}, FILTRO_VACIO));
   m.innerHTML = `<section class="pantalla">
     <h1 class="hola">Rutas a pie por Almería</h1>
-    <p class="sub">${R.length} senderos de <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">senderosdealmeria.es</a>${nH ? ` · llevas <b>${nH}</b> ${nH === 1 ? "hecha" : "hechas"}` : ""}.</p>
+    <p class="sub">${R.length} senderos de <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">senderosdealmeria.es</a>.</p>
+    ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span>${ico("sigue", "fl")}</button>` : ""}
     <form class="buscador" id="ini-buscar" role="search"><label class="sr-only" for="ini-q">Buscar una ruta</label>
       ${ico("buscar", "lupa")}<input id="ini-q" type="search" placeholder="Nombre, pueblo o sierra" enterkeyhint="search" autocomplete="off"></form>
     <button type="button" class="btn btn-2 btn-ancho" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
@@ -25,7 +26,7 @@ function pintarInicio(m){
       <span class="dt"><b>${esc(delDia.nombre)}</b><span>${esc(delDia.zona)} · ${esc([km(delDia), horas(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
     <h2 class="seccion">Para elegir rápido</h2>
-    <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${n} rutas</span></span></button>`).join("")}</div>
+    <div class="rapido">${rapido.map(([i, t, f, n, d]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${d ? d + " · " : ""}${n} rutas</span></span></button>`).join("")}</div>
     <h2 class="seccion">Por zonas</h2>
     <div class="zonas">${ZONAS.map(z => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: z})))}'><b>${esc(z)}</b><span>${R.filter(r => r.zona === z).length} rutas</span></button>`).join("")}</div>
     <h2 class="seccion">Las últimas publicadas</h2>

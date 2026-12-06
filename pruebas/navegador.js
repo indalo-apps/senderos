@@ -63,7 +63,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   await p.waitForTimeout(200);
   ok(await p.$eval("#f-hecha", b => b.getAttribute("aria-pressed") === "true"), "la ruta no queda marcada como hecha");
   await ir("#mis");
-  ok(await p.$eval(".cifras", e => /1\s*ruta hecha/.test(e.textContent)).catch(() => false), "Mis rutas no cuenta la ruta hecha");
+  ok(await p.$eval(".cifras div", e => /^\s*1\s*de \d+ rutas/.test(e.textContent)).catch(() => false), "Mis rutas no cuenta la ruta hecha");
 
   // 4. El mapa pinta puntos y abre una ruta al tocar un punto suelto
   await ir("#mapa");

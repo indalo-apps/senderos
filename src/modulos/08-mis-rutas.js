@@ -7,14 +7,14 @@ function pintarMis(m){
   const huerfanas = Object.keys(S.h).filter(id => !RID[id]).length;
   m.innerHTML = `<section class="pantalla"><h1>Mis rutas</h1>
     ${H.length ? `<div class="cifras">
-      <div><b>${H.length}</b><span>${H.length === 1 ? "ruta hecha" : "rutas hechas"} de ${R.length}</span></div>
+      <div><b>${H.length}</b><span>de ${R.length} rutas</span></div>
       <div><b>${nf(suma("km"), 0)}</b><span>km andados</span></div>
       <div><b>${nf(suma("desnivel"), 0)}</b><span>m de subida</span></div>
       <div><b>${nf(suma("horas"), 0)}</b><span>horas de camino</span></div></div>
       <p class="ayuda">Las cifras salen de las fichas de las rutas, no de lo que hayas andado de verdad.</p>`
       : `<div class="vacio-grande">${ico("mochila")}<p><b>Aún no has marcado ninguna ruta.</b></p><p>En la ficha de cada ruta puedes marcar <b>«La he hecho»</b> (con la fecha y una nota) o <b>«La quiero hacer»</b>.</p><button type="button" class="btn btn-1" data-ir="#rutas">${ico("lista")}Ver las rutas</button></div>`}
     ${H.length ? `<h2 class="seccion">Por zonas</h2><ul class="zonas-prog">${ZONAS.map(z => { const t = R.filter(r => r.zona === z).length, n = H.filter(r => r.zona === z).length;
-      return `<li><span class="zp-t"><b>${esc(z)}</b><span>${n} de ${t}</span></span><span class="barra" role="img" aria-label="${n} de ${t}"><i style="width:${Math.round(n / t * 100)}%"></i></span></li>`; }).join("")}</ul>` : ""}
+      return `<li><span class="zp-t"><b>${esc(z)}</b><span>${n} de ${t}</span></span><span class="barra" aria-hidden="true"><i style="width:${Math.max(n ? 3 : 0, Math.round(n / t * 100))}%"></i></span></li>`; }).join("")}</ul>` : ""}
     ${Q.length ? `<h2 class="seccion">Las que quiero hacer (${Q.length})</h2><ul class="tarjetas">${Q.map(r => tarjeta(r, "#mis")).join("")}</ul>` : ""}
     ${H.length ? `<h2 class="seccion">Hechas (${H.length})</h2><ul class="tarjetas">${H.map(r => { const h = S.h[r.id];
       return tarjeta(r, "#mis", `<span class="tj-f">${h.f ? esc(fechaTexto(h.f)) : "Sin fecha"}${h.con ? " · con " + esc(h.con) : ""}</span>`); }).join("")}</ul>` : ""}

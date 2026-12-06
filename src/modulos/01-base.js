@@ -96,3 +96,10 @@ const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform 
 const urlApple = r => `https://maps.apple.com/?daddr=${r.lat},${r.lng}&dirflg=d`;
 const urlGoogle = r => `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`;
 const fotoUrl = (r, w) => r.f ? `fotos/${r.id}-${w}.webp` : null;
+
+/* ---------- Filas que se deslizan: se difuminan por el lado en que hay más ---------- */
+function deslizable(el){
+  if (!el) return;
+  const marca = () => { const max = el.scrollWidth - el.clientWidth; el.classList.toggle("mas-izq", el.scrollLeft > 4); el.classList.toggle("mas-dcha", el.scrollLeft < max - 4); };
+  el.addEventListener("scroll", marca, {passive: true}); addEventListener("resize", marca); marca();
+}
