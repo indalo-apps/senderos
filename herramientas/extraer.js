@@ -31,12 +31,16 @@ function titulo(s){
   s = sinTags(s);
   if (s !== s.toUpperCase()) return s;
   const PEQ = new Set(["de", "del", "la", "las", "el", "los", "y", "a", "al", "en", "por", "o", "e", "con", "desde", "hasta"]);
-  return s.toLowerCase().split(/(\s+|-|–|\(|\))/).map((w, i) => {
-    if (/^(pr|gr|sl|gr-a|pr-a|sl-a|ign|cn|pn|p\.n\.)$/i.test(w)) return w.toUpperCase();
+  const partes = s.toLowerCase().split(/(\s+|-|–|\(|\)|\/)/);
+  let previo = "";
+  return partes.map((w, i) => {
+    if (!w || /^\s+$/.test(w) || /^[-–()\/]$/.test(w)){ if (w && !/^\s+$/.test(w)) previo = w; return w; }
+    const tras = previo; previo = w;
+    if (/^(pr|gr|sl|ign|cn|pn|p\.n\.)$/i.test(w)) return w.toUpperCase();
     if (/^[ivx]+$/i.test(w) && w.length > 1) return w.toUpperCase();
-    if (i > 0 && PEQ.has(w)) return w;
+    if (i > 0 && PEQ.has(w) && !/^[–(\/]$/.test(tras)) return w;
     return w.charAt(0).toUpperCase() + w.slice(1);
-  }).join("").replace(/\b(Pr|Gr|Sl)-a\b/gi, m => m.toUpperCase());
+  }).join("").replace(/\b(PR|GR|SL)-a\b/g, m => m.slice(0, -1) + "A");
 }
 
 // ---- Ficha técnica
@@ -66,12 +70,18 @@ function ficha(html){
     if ((m = d.match(/(\d+)\s*:\s*(\d{2})/))) h = +m[1] + +m[2] / 60;
     else if ((m = d.match(/([\d.,]+)\s*(h|horas?)\b\s*(?:y\s*)?(?:(\d+)\s*(min|m\b))?/))) h = num(m[1]) + (m[3] ? +m[3] / 60 : 0);
     else if ((m = d.match(/(\d+)\s*min/))) h = +m[1] / 60;
+    else if (/hora y media/.test(d)) h = 1.5;
+    else if (/media hora/.test(d)) h = 0.5;
+    else if (/menos de una hora/.test(d)) h = 0.75;
+    else if (/una hora/.test(d)) h = 1;
     if (h != null) out.horas = Math.round(h * 100) / 100;
     out.duracionTxt = f.duracion;
   }
   if (f.dificultad){
     const d = normal(f.dificultad);
-    out.dificultadTxt = f.dificultad.charAt(0).toUpperCase() + f.dificultad.slice(1);
+    const corta = f.dificultad.split(/[,.;:(]| por | tan solo| solo /)[0].trim();
+    out.dificultadTxt = corta.charAt(0).toUpperCase() + corta.slice(1).toLowerCase();
+    if (corta.length < f.dificultad.length - 2) out.dificultadNota = f.dificultad.charAt(0).toUpperCase() + f.dificultad.slice(1);
     out.nivel = /muy alta|muy dificil|extrem/.test(d) ? 5 : /media alta|moderada alta/.test(d) ? 4 : /alta|dificil/.test(d) ? 5 :
       /media baja|baja media/.test(d) ? 2 : /baja|facil/.test(d) ? 1 : /media|moderad/.test(d) ? 3 : null;
     if (/media alta|moderada alta/.test(d)) out.nivel = 4;
@@ -79,8 +89,9 @@ function ficha(html){
   if (f.camino) out.camino = f.camino;
   if (f.poblacion) out.poblacion = f.poblacion;
   if (f.ign) out.ign = f.ign;
+  if (f.tipo) out.tipo = f.tipo;
   const tipo = normal((f.tipo || "") + " " + (f.camino || ""));
-  out.circular = /circular/.test(tipo) ? true : /lineal|ida y vuelta/.test(tipo) ? false : null;
+  if (/circular/.test(tipo)) out.circular = true; else if (/lineal|ida y vuelta/.test(tipo)) out.circular = false;
   return out;
 }
 
@@ -89,6 +100,7 @@ function enlaces(html){
   const e = {};
   for (const m of String(html).matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)){
     const href = des(m[1]), txt = normal(sinTags(m[2])), tit = normal((m[0].match(/title="([^"]*)"/) || [])[1] || "");
+    if (/^http:\/\/(www\.)?aemet/.test(href)) { if (!e.aemet) e.aemet = href.replace(/^http:/, "https:"); continue; }
     if (!e.wikiloc && /wikiloc\.com/.test(href)) e.wikiloc = href;
     else if (!e.album && /photos\.app\.goo\.gl|photos\.google\.com|flickr\.com/.test(href)) e.album = href;
     else if (!e.aemet && /aemet\.es/.test(href)) e.aemet = href;
@@ -111,7 +123,7 @@ const PERMITIDAS = new Set(["h2", "h3", "h4", "p", "ul", "ol", "li", "strong", "
 function textoLimpio(html){
   let h = String(html || "");
   // empieza en la descripción si la hay; si no, después de la tabla de enlaces o de la ficha
-  const iDesc = h.search(/<h2[^>]*>\s*(descripci|el sendero|la ruta|recorrido)/i);
+  const iDesc = h.search(/<h[23][^>]*>\s*(descripci|el sendero|la ruta|recorrido)/i);
   if (iDesc > 0) h = h.slice(iDesc);
   else { const iT = h.lastIndexOf("</table>"); if (iT > 0 && iT < h.length * 0.5) h = h.slice(iT + 8); }
   h = h.replace(/<(script|style|iframe|noscript|form)[\s\S]*?<\/\1>/gi, "")
@@ -157,6 +169,7 @@ function puntosMyMaps(htmlEmbed){
   return out;
 }
 
+const ZONAS = {"sierra-nevada": "Sierra Nevada", "cabo-de-gata": "Cabo de Gata", "sierra-de-los-filabres": "Filabres", "sierra-de-gador": "Sierra de Gádor", "sierra-de-maria-los-velez": "Sierra de María – Los Vélez", "otras-zonas": "Otras zonas"};
 const slugUrl = u => String(u || "").replace(/^https?:\/\/(www\.)?senderosdealmeria\.es/, "").replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
 function franja(km){ return km == null ? null : km < 5 ? "paseo" : km <= 15 ? "corta" : "larga"; }
 
@@ -169,13 +182,28 @@ function extraer({pages, posts, cats, embed}){
   const puntoPorSlug = new Map(); for (const p of puntos) if (p.url) puntoPorSlug.set(slugUrl(p.url), p);
   const puntoPorNombre = new Map(); for (const p of puntos) puntoPorNombre.set(normal(p.nombre), p);
   const usados = new Set();
+  // qué entrada enlaza a cada página (por data-id, por la dirección completa o por el último tramo de la dirección)
+  const pagPorSlug = new Map(pages.map(p => [p.slug, p]));
+  const postPorPagina = new Map();
+  for (const p of posts){
+    const h = p.content.rendered;
+    for (const m of h.matchAll(/data-id="(\d+)"/g)){ const id = +m[1]; if (porId.has(id) && !postPorPagina.has(id)) postPorPagina.set(id, p); }
+    for (const m of h.matchAll(/href="([^"]+)"/g)){
+      const u = des(m[1]); if (!/senderosdealmeria\.es|^\//.test(u)) continue;
+      const pid = (u.match(/[?&]page_id=(\d+)/) || [])[1];
+      const pg = pid ? porId.get(+pid) : pagPorSlug.get(slugUrl(u));
+      if (pg && pg.parent && !postPorPagina.has(pg.id)) postPorPagina.set(pg.id, p);
+    }
+  }
   const rutas = [], textos = {}, avisos = [];
   for (const pg of pages){
     const html = pg.content.rendered;
     const fi = ficha(html);
     if (fi.km == null && fi.horas == null && fi.desnivel == null) continue;   // no es una ruta (portada, zona, página de mapa…)
     const padre = porId.get(pg.parent);
-    const post = posts.find(p => p.content.rendered.includes(pg.link) || p.content.rendered.includes(`data-id="${pg.id}"`) || slugUrl(p.link) === pg.slug);
+    let zonaSlug = padre ? padre.slug : "otras-zonas";
+    for (let a = padre, n = 0; a && n < 4; a = porId.get(a.parent), n++) if (ZONAS[a.slug]){ zonaSlug = a.slug; break; }
+    const post = postPorPagina.get(pg.id) || posts.find(p => slugUrl(p.link) === pg.slug) || posts.find(p => normal(sinTags(p.title.rendered)) === normal(sinTags(pg.title.rendered)));
     const cs = post ? post.categories.map(id => catPorId.get(id)).filter(Boolean) : [];
     const slugs = new Set(cs.map(c => c.slug));
     const comarcas = cs.filter(c => catPorId.get(c.parent) && catPorId.get(c.parent).slug === "por-zonas").map(c => sinTags(c.name));
@@ -184,12 +212,13 @@ function extraer({pages, posts, cats, embed}){
     if (pt) usados.add(pt);
     // foto de portada: la destacada de la entrada; si no, la primera foto de la entrada o de la página que no sea mapa ni perfil
     const fotos = [post && post.jetpack_featured_media_url, ...[post && post.content.rendered, html].flatMap(h => [...String(h || "").matchAll(/<img\b[^>]*\ssrc="([^"]+)"/gi)].map(m => m[1]))]
-      .filter(Boolean).map(u => abs(des(u))).filter(u => /\/wp-content\/uploads\//.test(u) && !/mapa|perfil|croquis|\/2015\/01\/|track/i.test(u.split("/").pop()));
-    const resumen = post ? lineas(post.content.rendered).filter(l => !/^ver (la )?descripci|recuerda que nos puedes seguir/i.test(l) && l.length > 40).slice(0, 3).join("\n") : "";
+      .filter(Boolean).map(u => abs(des(u)).replace(/\?.*$/, "")).filter(u => /\/wp-content\/uploads\//.test(u) && !/mapa|perfil|croquis|\/2015\/01\/|track/i.test(u.split("/").pop()));
+    const parrafos = h => [...String(h || "").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => sinTags(m[1]));
+    const resumen = post ? parrafos(post.content.rendered).filter(l => !/^ver (la )?descripci|recuerda que nos puedes seguir/i.test(l) && l.length > 40).slice(0, 3).join("\n") : "";
     const nombre = post ? sinTags(post.title.rendered) : titulo(pg.title.rendered);
     const r = {
       id: pg.id, slug: pg.slug, nombre,
-      zona: padre ? titulo(padre.title.rendered) : "Otras zonas", zonaSlug: padre ? padre.slug : "otras-zonas",
+      zona: ZONAS[zonaSlug] || "Otras zonas", zonaSlug: ZONAS[zonaSlug] ? zonaSlug : "otras-zonas",
       comarcas,
       ...fi,
       franja: franja(fi.km),
