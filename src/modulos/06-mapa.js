@@ -1,0 +1,169 @@
+/* ---------- Mapa de la provincia ---------- */
+// Proyección sencilla (equirectangular corregida a la latitud de Almería), la misma con la que se hizo datos/mapa.json
+const proy = (lat, lng) => [(lng - MAPA.L0) * MAPA.c * MAPA.k, (MAPA.B1 - lat) * MAPA.k];
+for (const r of R) if (r.lat != null){ [r.x, r.y] = proy(r.lat, r.lng); }
+const CON_PUNTO = R.filter(r => r.x != null);
+let VB = null, VER_MAPA = store.get("senderos-ver-mapa", ""), SEL = null;
+const ROTULOS = [
+  ["Mar Mediterráneo", 36.66, -2.70, "mar"], ["GRANADA", 37.62, -3.16, "vec", "start"], ["MURCIA", 37.88, -1.60, "vec", "end"],
+  ["Sierra Nevada", 37.11, -2.97, "z"], ["Filabres", 37.27, -2.48, "z"], ["Sierra de Gádor", 36.92, -2.74, "z"], ["Cabo de Gata", 36.80, -2.13, "z"], ["Los Vélez", 37.67, -2.17, "z"], ["Tabernas", 37.06, -2.36, "z"],
+];
+function rutasMapa(){ return CON_PUNTO.filter(r => !VER_MAPA || (VER_MAPA === "pendientes" ? !hecha(r) : VER_MAPA === "hechas" ? hecha(r) : VER_MAPA === "quiero" ? quiero(r) : r.zona === VER_MAPA)); }
+function pintarMapa(m){
+  const [ax, ay] = proy(36.8403, -2.4679);
+  m.innerHTML = `<section class="pantalla"><h1>Mapa</h1>
+    <p class="sub">Cada punto es la salida de una ruta. Toca uno para verla; los números son varias juntas (toca para acercar).</p>
+    <label class="campo" for="mapa-ver"><span>Ver</span><select id="mapa-ver">
+      <option value="">Todas las rutas</option><option value="pendientes">Las que no he hecho</option><option value="quiero">Las que quiero hacer</option><option value="hechas">Las que he hecho</option>
+      <optgroup label="Una zona">${ZONAS.map(z => `<option value="${esc(z)}">${esc(z)}</option>`).join("")}</optgroup></select></label>
+    <div class="mapa-caja" id="mapa-caja">
+      <svg id="mapa-svg" viewBox="0 0 ${MAPA.W} ${MAPA.H}" role="img" aria-label="Mapa de la provincia de Almería con la salida de cada ruta. Debajo está la lista de las rutas que se ven.">
+        <defs><pattern id="olas" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 8h16" class="m-ola"/></pattern></defs>
+        <rect x="-500" y="-500" width="${MAPA.W + 1000}" height="${MAPA.H + 1000}" class="m-mar"/><rect x="-500" y="-500" width="${MAPA.W + 1000}" height="${MAPA.H + 1000}" fill="url(#olas)"/>
+        <path class="m-vec" d="${MAPA.vecinas}"/>
+        <path class="m-halo" d="${MAPA.almeria}"/><path class="m-tierra" d="${MAPA.almeria}"/>
+        <g class="m-rot" aria-hidden="true">${ROTULOS.map(([t, la, lo, c, an]) => { const [x, y] = proy(la, lo); return `<text class="${c}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${an || "middle"}">${esc(t)}</text>`; }).join("")}
+          <circle class="m-ciudad" cx="${ax}" cy="${ay}" r="6"/><text class="ciudad" x="${ax + 10}" y="${ay + 22}">Almería</text></g>
+        <g id="m-puntos"></g><g id="m-yo"></g></svg>
+    </div>
+    <div class="mapa-zoom" role="group" aria-label="Acercar o alejar el mapa">
+      <button type="button" id="z-mas">${ico("mas")}Acercar</button><button type="button" id="z-menos">${ico("menos")}Alejar</button>
+      <button type="button" id="z-todo">Toda la provincia</button><button type="button" id="z-yo">${ico("ubicacion")}Dónde estoy</button></div>
+    <p class="ayuda" id="mapa-msg" aria-live="polite"></p>
+    <div id="mapa-sel" aria-live="polite"></div>
+    <div class="leyenda">
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" class="lg-p"/></svg>Por hacer</span>
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" class="lg-h"/><path d="m6.5 11 3 3 6-6.5" class="lg-ck"/></svg>Hecha</span>
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m11 1.8 2.6 5.6 6.1.7-4.5 4.2 1.2 6L11 15.3l-5.4 3 1.2-6L2.3 8.1l6.1-.7z" class="lg-q"/></svg>La quiero hacer</span>
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" class="lg-g"/><text x="11" y="15" text-anchor="middle" class="lg-n">4</text></svg>Varias juntas</span>
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" class="lg-yo1"/><circle cx="11" cy="11" r="4" class="lg-yo2"/></svg>Tú</span>
+    </div>
+    <details class="en-mapa"><summary id="mapa-n">Rutas que se ven en el mapa</summary><ul class="tarjetas" id="mapa-lista"></ul></details>
+    <p class="credito">Límites provinciales: Code for America (click_that_hood, licencia MIT). Situación de las rutas: mapa de senderosdealmeria.es.</p>
+  </section>`;
+  $("#mapa-ver").value = VER_MAPA;
+  VB = store.get("senderos-vb", null) || [0, 0, MAPA.W, MAPA.H];
+  puntosMapa(); gestosMapa(); pintarSel();
+}
+function escalaPx(){ const svg = $("#mapa-svg"); return svg && svg.clientWidth ? svg.clientWidth / VB[2] : 0.4; }
+const escalaPunto = () => PREF.letra === "muy" ? 1.25 : 1;
+let gruposMapa = [];
+const radioGrupo = n => 14 + Math.min(n, 12) * .45;
+function agrupar(L, rPx, k){
+  const lim = 2 * rPx / k, grupos = [];
+  for (const p of L){ const g = grupos.find(g => Math.hypot(g[0].x - p.x, g[0].y - p.y) < lim); g ? g.push(p) : grupos.push([p]); }
+  const centro = g => [g.reduce((t, p) => t + p.x, 0) / g.length, g.reduce((t, p) => t + p.y, 0) / g.length];
+  const radio = g => g.length === 1 ? rPx * 1.2 : radioGrupo(g.length) * escalaPunto();
+  for (let cambio = true; cambio;){
+    cambio = false;
+    for (let i = 0; i < grupos.length && !cambio; i++) for (let j = i + 1; j < grupos.length && !cambio; j++){
+      const a = centro(grupos[i]), b = centro(grupos[j]);
+      if (Math.hypot(a[0] - b[0], a[1] - b[1]) * k < radio(grupos[i]) + radio(grupos[j])){ grupos[i] = grupos[i].concat(grupos.splice(j, 1)[0]); cambio = true; }
+    }
+  }
+  return grupos;
+}
+function puntosMapa(){
+  const svg = $("#mapa-svg"); if (!svg) return;
+  svg.setAttribute("viewBox", VB.join(" "));
+  const k = escalaPx(), ms = escalaPunto(), rPx = (VB[2] > MAPA.W / 1.6 ? 7.5 : 9.5) * ms, r = rPx / k;
+  const L = rutasMapa().sort((a, b) => hecha(a) - hecha(b));
+  const nombres = VB[2] <= MAPA.W / 3.2;
+  const dentro = p => p.x > VB[0] - 30 && p.x < VB[0] + VB[2] + 30 && p.y > VB[1] - 30 && p.y < VB[1] + VB[3] + 30;
+  gruposMapa = agrupar(L, rPx, k);
+  const sueltos = [];
+  const dib = gruposMapa.map(g => {
+    if (g.length === 1){ sueltos.push(g[0]); return punto(g[0]); }
+    const cx = g.reduce((t, p) => t + p.x, 0) / g.length, cy = g.reduce((t, p) => t + p.y, 0) / g.length;
+    const R0 = radioGrupo(g.length) * ms / k, fs = 14 * ms / k, nh = g.filter(hecha).length;
+    const marca = nh ? `<path class="g-ck" d="M${cx + R0 * .45} ${cy - R0 * .95} l${R0 * .22} ${R0 * .24} l${R0 * .42} -${R0 * .46}" style="stroke-width:${2.4 / k}"/>` : "";
+    return `<g class="m-g${nh === g.length ? " todo" : ""}"><circle class="f" cx="${cx}" cy="${cy}" r="${R0}" style="stroke-width:${2.6 / k}"/><text class="cn" x="${cx}" y="${cy + fs * .36}" font-size="${fs}">${g.length}</text>${marca}</g>`;
+  });
+  function punto(p){
+    const sel = SEL === p.id ? " sel" : "", w = 2.2 / k;
+    if (hecha(p)) return `<g class="m-p h${sel}"><circle class="f" cx="${p.x}" cy="${p.y}" r="${r * 1.1}" style="stroke-width:${w}"/><path class="ck" d="M${p.x - r * .5} ${p.y} l${r * .33} ${r * .35} l${r * .6} -${r * .66}" style="stroke-width:${2.4 / k}"/></g>`;
+    if (quiero(p)){ const s = r * 1.45; return `<g class="m-p q${sel}"><path class="f" transform="translate(${p.x} ${p.y}) scale(${s / 10})" d="M0-10 2.6-3.6 9.5-2.9 4.3 1.8 5.9 8.6 0 5.1-5.9 8.6-4.3 1.8-9.5-2.9-2.6-3.6z" style="stroke-width:${w / (s / 10)}"/></g>`; }
+    return `<g class="m-p${sel}"><circle class="f" cx="${p.x}" cy="${p.y}" r="${r}" style="stroke-width:${w}"/></g>`;
+  }
+  $("#m-puntos").innerHTML = dib.join("") + (nombres ? sueltos.filter(dentro).map(p => `<text class="m-t" x="${p.x + r * 1.3}" y="${p.y + 4.5 / k}" font-size="${12.5 * ms / k}" stroke-width="${3.5 / k}" aria-hidden="true">${esc(p.nombre)}</text>`).join("") : "");
+  pintarYo();
+  // lista de las que se ven
+  const vis = L.filter(dentro).sort((a, b) => ordenAZ(a.nombre, b.nombre));
+  $("#mapa-n").textContent = `Rutas que se ven en el mapa (${vis.length})`;
+  const lista = $("#mapa-lista"); if (lista && lista.closest("details").open) lista.innerHTML = vis.map(p => tarjeta(p, "#mapa")).join("");
+}
+function pintarYo(){
+  const g = $("#m-yo"); if (!g) return;
+  if (!POS){ g.innerHTML = ""; return; }
+  const [x, y] = proy(POS.lat, POS.lng), k = escalaPx();
+  g.innerHTML = `<circle class="yo1" cx="${x}" cy="${y}" r="${12 / k}" style="stroke-width:${2.5 / k}"/><circle class="yo2" cx="${x}" cy="${y}" r="${5 / k}"/>`;
+}
+function pintarSel(){
+  const c = $("#mapa-sel"); if (!c) return;
+  const r = SEL && RID[SEL];
+  c.innerHTML = r ? `<div class="sel-caja"><ul class="tarjetas">${tarjeta(r, "#mapa")}</ul><button type="button" class="btn btn-3" id="sel-x">Cerrar</button></div>` : "";
+  const x = $("#sel-x"); if (x) x.onclick = () => { SEL = null; pintarSel(); puntosMapa(); };
+}
+function gestosMapa(){
+  const svg = $("#mapa-svg");
+  const pts = new Map(); let mov = 0, pinch = null;
+  const aSvg = (cx, cy) => { const b = svg.getBoundingClientRect(); return [VB[0] + (cx - b.left) / b.width * VB[2], VB[1] + (cy - b.top) / b.height * VB[3]]; };
+  function limitar(){
+    const minW = MAPA.W / 10; VB[2] = Math.min(MAPA.W, Math.max(minW, VB[2])); VB[3] = VB[2] * MAPA.H / MAPA.W;
+    VB[0] = Math.min(MAPA.W - VB[2], Math.max(0, VB[0])); VB[1] = Math.min(MAPA.H - VB[3], Math.max(0, VB[1]));
+    store.set("senderos-vb", VB); puntosMapa();
+  }
+  function zoom(f, cx, cy){ const [x, y] = cx == null ? [VB[0] + VB[2] / 2, VB[1] + VB[3] / 2] : aSvg(cx, cy);
+    const nw = VB[2] / f; VB = [x - (x - VB[0]) / f, y - (y - VB[1]) / f, nw, nw * MAPA.H / MAPA.W]; limitar(); }
+  function acercarA(L){
+    if (!L.length){ VB = [0, 0, MAPA.W, MAPA.H]; return limitar(); }
+    const xs = L.map(p => p.x), ys = L.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const w = Math.max((x1 - x0) * 1.6 + 80, ((y1 - y0) * 1.6 + 80) * MAPA.W / MAPA.H, MAPA.W / 10);
+    VB = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - w * MAPA.H / MAPA.W / 2, w, w * MAPA.H / MAPA.W]; limitar();
+  }
+  $("#mapa-ver").onchange = e => { VER_MAPA = e.target.value; store.set("senderos-ver-mapa", VER_MAPA); SEL = null; pintarSel();
+    if (ZONAS.includes(VER_MAPA)) acercarA(rutasMapa()); else puntosMapa(); };
+  $("#z-mas").onclick = () => zoom(1.6); $("#z-menos").onclick = () => zoom(1 / 1.6); $("#z-todo").onclick = () => { VB = [0, 0, MAPA.W, MAPA.H]; limitar(); };
+  $("#z-yo").onclick = async () => {
+    const msg = $("#mapa-msg"); msg.textContent = "Buscando dónde estás…";
+    try {
+      await pedirPosicion();
+      const [x, y] = proy(POS.lat, POS.lng);
+      if (x < 0 || y < 0 || x > MAPA.W || y > MAPA.H){ msg.textContent = "Estás fuera de la provincia de Almería."; puntosMapa(); return; }
+      const w = MAPA.W / 3.5; VB = [x - w / 2, y - w * MAPA.H / MAPA.W / 2, w, w * MAPA.H / MAPA.W]; limitar();
+      const cerca = CON_PUNTO.map(r => [r, aMiKm(r)]).sort((a, b) => a[1] - b[1])[0];
+      msg.textContent = cerca ? `La ruta más cercana es ${cerca[0].nombre}, a ${nf(cerca[1], cerca[1] < 10 ? 1 : 0)} km en línea recta.` : "";
+    } catch(e){ msg.textContent = e.message; }
+  };
+  $(".en-mapa").addEventListener("toggle", puntosMapa);
+  svg.addEventListener("pointerdown", e => { svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); mov = 0;
+    if (pts.size === 2){ const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), vb: VB.slice(), c: aSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)}; } });
+  svg.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return;
+    const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2 && pinch){
+      const [a, b] = [...pts.values()], f = Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, nw = pinch.vb[2] / f;
+      VB = [pinch.c[0] - (pinch.c[0] - pinch.vb[0]) / f, pinch.c[1] - (pinch.c[1] - pinch.vb[1]) / f, nw, nw * MAPA.H / MAPA.W]; mov = 99; limitar(); return;
+    }
+    const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; mov += Math.abs(dx) + Math.abs(dy);
+    if (mov > 8){ const k = escalaPx(); VB[0] -= dx / k; VB[1] -= dy / k; limitar(); }
+  });
+  const fin = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+    if (e.type === "pointerup" && mov <= 8 && pts.size === 0){
+      const [x, y] = aSvg(e.clientX, e.clientY), k = escalaPx(), rad = 26 * escalaPunto() / k;
+      const cerca = rutasMapa().map(p => [p, Math.hypot(p.x - x, p.y - y)]).filter(([, d]) => d < rad).sort((a, b) => a[1] - b[1]).map(([p]) => p);
+      const grupo = cerca.length ? gruposMapa.find(g => g.length > 1 && g.includes(cerca[0])) : null;
+      if (grupo && VB[2] > MAPA.W / 10 * 1.05) acercarA(grupo);
+      else if (cerca.length === 1 || (cerca.length && grupo == null)){ SEL = cerca[0].id; puntosMapa(); pintarSel(); }
+      else if (cerca.length > 1) elegirCerca(cerca.slice(0, 8));
+    }
+  };
+  svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
+  svg.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.25 : 0.8, e.clientX, e.clientY); }, {passive: false});
+}
+addEventListener("resize", () => { if (ruta() === "#mapa") puntosMapa(); });
+function elegirCerca(L){
+  ventana(`<h2>¿Cuál de estas?</h2><p class="sub">Ahí salen varias rutas desde casi el mismo sitio.</p>
+    <ul class="tarjetas" data-cierra-al-ir>${L.map(r => tarjeta(r, "#mapa")).join("")}</ul>`, "Rutas cercanas");
+}

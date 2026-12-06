@@ -1,0 +1,46 @@
+// © 2026 Carlos Moreno Otto. Pruebas de los datos y de los archivos de la app (sin navegador).
+const fs = require("fs"), path = require("path"), assert = require("assert");
+const R = p => path.join(__dirname, "..", p);
+const leer = p => fs.readFileSync(R(p), "utf8");
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
+
+const rutas = JSON.parse(leer("datos/rutas.json"));
+ok(rutas.length >= 80, `hay pocas rutas (${rutas.length})`);
+const ids = new Set();
+const FOTOS = JSON.parse(leer("fotos/indice.json"));
+for (const r of rutas){
+  ok(!ids.has(r.id), "ruta repetida " + r.id); ids.add(r.id);
+  ok(r.nombre && r.nombre.length > 3, "ruta sin nombre " + r.id);
+  ok(r.zona, "ruta sin zona " + r.nombre);
+  ok(r.km > 0 && r.km < 80, "distancia rara en " + r.nombre + ": " + r.km);
+  if (r.desnivel != null) ok(r.desnivel >= 0 && r.desnivel < 4000, "desnivel raro en " + r.nombre);
+  if (r.horas != null) ok(r.horas > 0 && r.horas < 15, "duración rara en " + r.nombre);
+  if (r.nivel != null) ok([1, 2, 3, 4, 5].includes(r.nivel), "nivel raro en " + r.nombre);
+  if (r.lat != null) ok(r.lat > 36.6 && r.lat < 38 && r.lng > -3.3 && r.lng < -1.5, "punto fuera de Almería: " + r.nombre);
+  ok(/^https:\/\/senderosdealmeria\.es\//.test(r.web), "enlace a la web raro en " + r.nombre);
+  for (const k of ["mapa", "perfil", "wikiloc", "aemet", "album"]) if (r[k]) ok(/^https:\/\//.test(r[k]), `enlace ${k} sin https en ${r.nombre}`);
+  ok(fs.existsSync(R(`textos/${r.id}.html`)), "falta el texto de " + r.nombre);
+  if (r.f){ ok(fs.existsSync(R(`fotos/${r.id}-480.webp`)) && fs.existsSync(R(`fotos/${r.id}-960.webp`)), "falta la foto de " + r.nombre); const fi = FOTOS[r.id]; ok(fi && fi.an >= 300 && fi.an / fi.al < 2.6, "la foto de " + r.nombre + " no es una foto (icono o perfil)"); }
+  // Los nombres que ya han salido mal una vez
+  ok(!/^(Sierra Nevada|Cabo de Gata|Otras Zonas|Sierra de Gádor|Sierra de los Filabres|Sierra de María – Los Vélez)$/.test(r.nombre), "una página de zona se ha colado como ruta: " + r.nombre);
+  ok(!/senderos por almer|almendros en flor en almer|m[aá]s visitadas|despertado m[aá]s inter/i.test(r.nombre), "una entrada recopilatoria se ha colado como nombre: " + r.nombre);
+}
+ok(rutas.filter(r => r.lat != null).length >= rutas.length * 0.9, "faltan muchos puntos en el mapa");
+ok(rutas.filter(r => r.entrada).length >= rutas.length * 0.8, "muchas rutas sin su entrada (sin categorías)");
+// Los textos no llevan nada peligroso
+for (const f of fs.readdirSync(R("textos")).filter(f => f.endsWith(".html"))){
+  const t = leer("textos/" + f);
+  ok(!/<script|<iframe|\son\w+=|javascript:/i.test(t), "texto con código: " + f);
+}
+// La app: construida y al día, con la versión en todos los sitios
+const v = leer("src/version.txt").trim();
+const idx = leer("index.html");
+ok(idx.includes(`<meta name="app-version" content="${v}">`), "index.html sin la versión " + v);
+for (const m of ['name="author"', 'name="copyright"', 'name="theme-color"', "viewport-fit=cover", 'rel="manifest"', "og:image"]) ok(idx.includes(m), "index.html sin " + m);
+ok(leer("sw.js").includes(`const CACHE = "senderos-${v}"`), "sw.js sin la versión " + v);
+ok(/const ARCHIVOS = \["index\.html",/.test(leer("sw.js")), "sw.js sin la lista de archivos");
+ok(JSON.parse(leer("src/novedades.json"))[0][0] === v, "falta la novedad de la versión " + v);
+const man = JSON.parse(leer("manifest.webmanifest"));
+for (const i of man.icons) ok(fs.existsSync(R(i.src)), "falta el icono " + i.src);
+for (const f of ["apple-touch-icon.png", "favicon-32.png", "icon-152.png", "icon-167.png", "og.png", "README.md", "LICENSE", ".nojekyll"]) ok(fs.existsSync(R(f)), "falta " + f);
+console.log(`datos: ${n} comprobaciones bien (${rutas.length} rutas)`);

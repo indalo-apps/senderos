@@ -1,0 +1,44 @@
+// © 2026 Carlos Moreno Otto. Todos los derechos reservados.
+// Junta las partes de src/ y los datos y deja en la raíz: index.html (pequeña), app.<huella>.css, app.<huella>.js y datos.<huella>.js.
+// Cada archivo lleva en el nombre la huella de su contenido: si no cambia, el móvil no lo vuelve a bajar al actualizar.
+// También pone la versión y la lista de archivos en sw.js.  Uso: node herramientas/construir.js [--ver]
+const fs = require("fs"), path = require("path"), crypto = require("crypto");
+const R = p => path.join(__dirname, "..", p);
+const leer = p => fs.readFileSync(R(p), "utf8");
+const huella = s => crypto.createHash("sha1").update(s).digest("hex").slice(0, 8);
+
+const VERSION = leer("src/version.txt").trim();
+const NOV = JSON.parse(leer("src/novedades.json"));
+
+const modulos = fs.readdirSync(R("src/modulos")).filter(f => f.endsWith(".js")).sort();
+const codigoApp = modulos.map(f => leer("src/modulos/" + f)).join("\n");
+
+// ---- Datos: las rutas (sin el texto largo, que va en textos/<id>.html) y el mapa
+const RUTAS = JSON.parse(leer("datos/rutas.json"));
+const M = JSON.parse(leer("datos/mapa.json"));
+const ACT = (fs.existsSync(R("crudo/informe.txt")) ? leer("crudo/informe.txt").slice(0, 10) : "").trim();
+const datosJs = "const RUTAS = " + JSON.stringify(RUTAS) + ";\nconst MAPA = " + JSON.stringify(M) + ";\nconst DATOS_FECHA = " + JSON.stringify(ACT) + ";\n";
+
+// ---- Archivos que salen
+const css = leer("src/kit.css") + "\n" + leer("src/app.css");
+const js = `const VERSION = ${JSON.stringify(VERSION)};\nconst NOVEDADES = ${JSON.stringify(NOV)};\n` + leer("src/kit.js") + "\n" + codigoApp;
+const nCss = `app.${huella(css)}.css`, nJs = `app.${huella(js)}.js`, nDatos = `datos.${huella(datosJs)}.js`;
+const html = leer("src/plantilla.html")
+  .replace(/@VERSION@/g, VERSION)
+  .replace("@CSS@", nCss).replace("@JS@", nJs).replace("@DATOS@", nDatos);
+const archivos = {[nCss]: css, [nJs]: js, [nDatos]: datosJs, "index.html": html};
+const ARCHIVOS = ["index.html", nCss, nDatos, nJs];
+const sw = leer("sw.js")
+  .replace(/const CACHE = "senderos-[^"]+"/, `const CACHE = "senderos-${VERSION}"`)
+  .replace(/const ARCHIVOS = \[.*?\];/, `const ARCHIVOS = ${JSON.stringify(ARCHIVOS)};`);
+archivos["sw.js"] = sw;
+
+const viejos = () => fs.readdirSync(R(".")).filter(f => /^(app|datos)\.[0-9a-f]{8}\.(css|js)$/.test(f) && !(f in archivos));
+if (process.argv.includes("--ver")){
+  const mal = Object.entries(archivos).filter(([n, c]) => !fs.existsSync(R(n)) || leer(n) !== c).map(([n]) => n).concat(viejos().map(n => "sobra " + n));
+  console.log(mal.length ? "NO está al día: " + mal.join(", ") : "los archivos están al día"); process.exit(mal.length ? 1 : 0);
+}
+for (const f of viejos()) fs.unlinkSync(R(f));
+for (const [n, c] of Object.entries(archivos)) fs.writeFileSync(R(n), c);
+const kb = s => (Buffer.byteLength(s) / 1024).toFixed(0) + " KB";
+console.log(`versión ${VERSION}: index.html ${kb(html)}, ${nCss} ${kb(css)}, ${nJs} ${kb(js)}, ${nDatos} ${kb(datosJs)} (${RUTAS.length} rutas)`);

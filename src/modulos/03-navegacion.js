@@ -1,0 +1,79 @@
+/* ---------- Navegación ---------- */
+let desde = store.get("senderos-desde", "#inicio");
+const NOMBRE_RUTA = {"#inicio": "Inicio", "#rutas": "Rutas", "#mapa": "Mapa", "#mis": "Mis rutas"};
+const TABS = [["#inicio", "Inicio", "casa"], ["#rutas", "Rutas", "lista"], ["#mapa", "Mapa", "mapa"], ["#mis", "Mis rutas", "mochila"]];
+function ruta(){ return location.hash || "#inicio"; }
+function ir(h){ if (location.hash === h) render(); else location.hash = h; }
+addEventListener("hashchange", render);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ir]");
+  if (!b) return;
+  if (b.dataset.desde){ desde = b.dataset.desde; store.set("senderos-desde", desde); }
+  if (b.dataset.filtro){ try { Object.assign(FILTRO, JSON.parse(b.dataset.filtro)); } catch(e){} }
+  ir(b.dataset.ir);
+});
+
+function cabecera(atras){
+  const c = $("#cab");
+  const aj = `<button type="button" class="btn-ajustes" id="abrir-ajustes">${ico("ajustes")}Ajustes</button>`;
+  c.innerHTML = atras
+    ? `<button type="button" class="volver" data-ir="${atras}" aria-label="Volver a ${esc(NOMBRE_RUTA[atras] || "Inicio")}">${ico("atras")}${esc(NOMBRE_RUTA[atras] || "Inicio")}</button><span class="esp"></span>${aj}`
+    : `<span class="marca"><img src="icon-192.png" alt="" width="34" height="34">Senderos</span><span class="esp"></span>${aj}`;
+  $("#abrir-ajustes").onclick = abrirAjustes;
+}
+function tabActual(r){
+  if (TABS.some(t => t[0] === r)) return r;
+  if (r.startsWith("#r/")) return TABS.some(t => t[0] === desde) ? desde : "#rutas";
+  return "#inicio";
+}
+function pintarTabs(actual){
+  $("#tabs").innerHTML = TABS.map(([h, t, i]) => `<button type="button" data-ir="${h}"${h === actual ? ' class="act" aria-current="page"' : ""}>${ico(i)}<span>${t}</span></button>`).join("");
+}
+function ajustarCab(){ document.documentElement.style.setProperty("--cab-h", ($("#cab").offsetHeight || 60) + "px"); }
+addEventListener("resize", ajustarCab);
+
+// Transición suave al entrar en una ficha y al volver (sin movimiento si el móvil tiene «Reducir movimiento»)
+let rutaPintada = null, primeraVez = true;
+const profundidad = r => r.startsWith("#r/") ? 1 : 0;
+const scrollGuardado = {};
+function render(){
+  const r = ruta(), antes = rutaPintada;
+  if (antes && !antes.startsWith("#r/")) scrollGuardado[antes] = scrollY;
+  rutaPintada = r;
+  if (!antes || antes === r || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return pintarPantalla(antes);
+  const a = profundidad(antes), b = profundidad(r), D = document.documentElement;
+  if (a === b) return pintarPantalla(antes);
+  D.dataset.dir = b > a ? "adelante" : "atras";
+  try { const t = document.startViewTransition(() => pintarPantalla(antes)); t.finished.finally(() => { delete D.dataset.dir; }); }
+  catch(e){ pintarPantalla(antes); }
+}
+function pintarPantalla(antes){
+  const r = ruta(), m = $("#main");
+  if (r === "#rutas"){ cabecera(null); pintarLista(m); }
+  else if (r === "#mapa"){ cabecera(null); pintarMapa(m); }
+  else if (r === "#mis"){ cabecera(null); pintarMis(m); }
+  else if (r.startsWith("#r/") && RID[r.slice(3)]){ cabecera(NOMBRE_RUTA[desde] ? desde : "#rutas"); pintarFicha(m, RID[r.slice(3)]); }
+  else { cabecera(null); pintarInicio(m); }
+  pintarTabs(tabActual(r));
+  ajustarCab();
+  const h = m.querySelector("h1");
+  if (h && !primeraVez){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); }
+  primeraVez = false;
+  // Al volver de una ficha a la lista, se queda donde estaba
+  const volviendo = antes && antes.startsWith("#r/") && scrollGuardado[r] != null;
+  scrollTo(0, volviendo ? scrollGuardado[r] : 0);
+}
+
+/* ---------- Tarjeta de ruta (lista, inicio, mis rutas) ---------- */
+function tarjeta(r, origen, extra = ""){
+  const f = fotoUrl(r, 480), d = aMiKm(r);
+  const datos = [km(r), desn(r) && "↑ " + desn(r), horas(r.horas)].filter(Boolean).join(" · ");
+  return `<li><button type="button" class="tj" data-ir="#r/${r.id}" data-desde="${origen}">
+    ${f ? `<img src="${f}" alt="" width="96" height="96" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
+    <span class="tj-t"><b>${esc(r.nombre)}</b>
+      <span class="tj-z">${esc(r.zona)}${r.poblacion ? " · " + esc(r.poblacion) : ""}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km de ti` : ""}</span>
+      <span class="tj-d">${esc(datos)}</span>
+      <span class="tj-e">${dificultad(r)}${etiquetas(r).map(([i, t]) => `<span class="eti" title="${t}">${ico(i)}<span class="sr-only">${t}</span></span>`).join("")}${estado(r)}</span>
+      ${extra}</span></button></li>`;
+}
+const ICO_SIN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 18l8 10 6-8 12 20z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';

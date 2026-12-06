@@ -1,0 +1,44 @@
+# Senderos · Rutas a pie por Almería
+
+Las rutas de senderismo de [senderosdealmeria.es](https://senderosdealmeria.es/) en una app para el móvil: buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río, escenarios de cine), mapa de la provincia con la salida de cada ruta y «Dónde estoy», fichas ordenadas (distancia, desnivel, duración, dificultad), enlaces para llegar en coche, al track de Wikiloc y al tiempo de AEMET, fichas que se leen sin cobertura y «Mis rutas» (hechas con fecha y nota, las que quiero hacer y las guardadas para sin conexión).
+
+Publicada en **https://indalo-apps.github.io/senderos/**
+
+## Cómo funciona
+
+- **Rutas al día** (`.github/workflows/datos.yml`): cada lunes GitHub baja la web con `node herramientas/datos.js` (API de WordPress y mapa de Google My Maps de la portada), saca las rutas con `herramientas/extraer.js` y deja `datos/rutas.json`, `textos/<id>.html` (la descripción limpia) y `fotos/<id>-480.webp` y `-960.webp`. Si algo ha cambiado, sube la versión (con su novedad: rutas nuevas, cambiadas o quitadas), reconstruye y publica. Si salen menos de 80 rutas no toca nada.
+- `crudo/` guarda lo que da la web tal cual: `node herramientas/datos.js --sin-red` repite la extracción sin internet (para probar cambios en el extractor). `crudo/informe.txt` dice qué rutas no tienen punto en el mapa o entrada, y cuáles se han omitido por repetidas.
+- **Publicar** (`.github/workflows/publicar.yml`): con cada subida comprueba que `index.html` está al día con `src/`, pasa las pruebas y solo entonces publica en GitHub Pages (sin `src/`, `herramientas/`, `pruebas/` ni `crudo/`). Si una prueba falla, la web sigue con la versión anterior.
+
+## Estructura
+
+- `src/modulos/01…10-*.js`: el código, por temas (base, iconos, navegación, inicio, lista, mapa, ficha, mis rutas, ventanas y ajustes, arranque). `src/kit.js` y `src/kit.css`: el kit común de instalar y actualizar.
+- `node herramientas/construir.js` junta todo en `index.html` (2 KB), `app.<huella>.css`, `app.<huella>.js` y `datos.<huella>.js`, y pone la versión y la lista de archivos en `sw.js`.
+- `datos/mapa.json`: límites de Almería y sus vecinas (Code for America, MIT), ya proyectados.
+- `python3 herramientas/iconos.py`: dibuja los iconos y `og.png`.
+
+## Cómo sacar una versión nueva
+
+1. Cambiar el código en `src/`.
+2. `node herramientas/version.js 1.1 "✨ lo nuevo" "🛠️ lo arreglado"` (cambia `src/version.txt`, añade la novedad y reconstruye).
+3. `npm install` (una vez) y `npm test`: datos y archivos, y navegador (axe en claro y oscuro con Ajustes abierto, buscar, filtrar, marcar una ruta, mapa y sin conexión).
+4. Commit que empiece por la versión (`v1.1: …`) y subir. GitHub publica si pasan las pruebas.
+
+## Autor
+
+Carlos Moreno Otto.
+
+## Fuentes
+
+- Rutas (textos, fichas, fotos, mapas y perfiles): **Senderos de Almería**, [senderosdealmeria.es](https://senderosdealmeria.es/), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). La app quita el diseño de la web, ordena los datos de la ficha y reduce las fotos de portada; lo dice en cada ficha y en Ajustes.
+- Puntos de salida: el mapa de Google My Maps de senderosdealmeria.es.
+- Límites provinciales: Code for America, [click_that_hood](https://github.com/codeforgermany/click_that_hood) (MIT).
+- Tracks (Wikiloc) y tiempo (AEMET): solo enlaces.
+
+## Licencia
+
+El código: todos los derechos reservados (ver `LICENSE`). Uso personal gratuito. El contenido de las rutas conserva su licencia CC BY 4.0.
+
+## Aviso
+
+Esta app no es de Senderos de Almería ni de ninguna administración. Puede contener errores o estar desactualizada. El senderismo tiene riesgos: comprueba el estado de los caminos y la previsión antes de salir.
