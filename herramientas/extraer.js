@@ -180,6 +180,8 @@ function puntosMyMaps(htmlEmbed){
   return out;
 }
 
+// Lo que la web no tiene bien etiquetado (se comprueba en pruebas/datos.js)
+const CORRECCIONES = {2780: {mar: true}};   // Playazo de Rodalquilar – Cerro de los Lobos: sale y llega al Playazo
 const ZONAS = {"sierra-nevada": "Sierra Nevada", "cabo-de-gata": "Cabo de Gata", "sierra-de-los-filabres": "Filabres", "sierra-de-gador": "Sierra de Gádor", "sierra-de-maria-los-velez": "Sierra de María – Los Vélez", "otras-zonas": "Otras zonas"};
 const slugUrl = u => String(u || "").replace(/^https?:\/\/(www\.)?senderosdealmeria\.es/, "").replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
 function franja(km){ return km == null ? null : km < 5 ? "paseo" : km <= 15 ? "corta" : "larga"; }
@@ -256,6 +258,7 @@ function extraer({pages, posts, cats, embed}){
       web: pg.link, entrada: post ? post.link : null,
       fecha: (post ? post.date : pg.modified || "").slice(0, 10), mod: (pg.modified || "").slice(0, 10),
     };
+    Object.assign(r, CORRECCIONES[pg.id] || {});
     const codigo = (nombre.match(/\b((?:PR|GR|SL)-?A?\s?-?\d+)/i) || [])[1]; if (codigo) r.codigo = codigo.toUpperCase().replace(/\s+/g, " ");
     for (const k of Object.keys(r)) if (r[k] == null || r[k] === "" || (Array.isArray(r[k]) && !r[k].length)) delete r[k];
     rutas.push(r);

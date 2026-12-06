@@ -34,6 +34,21 @@ for (const f of fs.readdirSync(R("textos")).filter(f => f.endsWith(".html"))){
   const t = leer("textos/" + f);
   ok(!/<script|<iframe|\son\w+=|javascript:/i.test(t), "texto con código: " + f);
 }
+// Recorridos (trazados/<id>.json): de una ruta que existe, que salen donde la ruta y miden lo que dice la ficha
+const rad = x => x * Math.PI / 180, mts = (a, b) => 6371000 * 2 * Math.asin(Math.sqrt(Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2));
+const conTr = fs.existsSync(R("trazados")) ? fs.readdirSync(R("trazados")).filter(f => /^\d+\.json$/.test(f)) : [];
+for (const f of conTr){
+  const t = JSON.parse(leer("trazados/" + f)), r = rutas.find(r => r.id === t.id);
+  ok(r && f === t.id + ".json", "recorrido de una ruta que no existe: " + f);
+  ok(t.p.length >= 50 && t.p.every(q => q.length === 4 && q[2] >= 0 && q[2] < 3500), "trazado raro en " + f);
+  ok(t.p.every((q, i) => !i || q[3] >= t.p[i - 1][3]), "distancias que no crecen en " + f);
+  if (r.km) ok(Math.abs(t.km - r.km) / r.km < 0.2, `el recorrido de ${r.nombre} mide ${t.km} km y la ficha dice ${r.km}`);
+  if (r.lat != null) ok(mts([r.lat, r.lng], t.p[0]) < 1500, "el recorrido de " + r.nombre + " no sale donde la ruta");
+  ok(t.w.length && t.w.every((w, i) => w.n && w.km >= 0 && w.km <= t.km + 0.01 && (!i || w.km >= t.w[i - 1].km)), "puntos de paso desordenados en " + r.nombre);
+  ok(fs.existsSync(R(`crudo/kml/${t.id}.kml`)), "falta el KML original de " + r.nombre);
+}
+ok(conTr.includes("2780.json"), "falta el recorrido del Playazo de Rodalquilar – Cerro de los Lobos");
+ok(rutas.find(r => r.id === 2780).mar === true, "el Playazo de Rodalquilar – Cerro de los Lobos debe salir junto al mar (CORRECCIONES en extraer.js)");
 // La app: construida y al día, con la versión en todos los sitios
 const v = leer("src/version.txt").trim();
 const idx = leer("index.html");
@@ -45,4 +60,5 @@ ok(JSON.parse(leer("src/novedades.json"))[0][0] === v, "falta la novedad de la v
 const man = JSON.parse(leer("manifest.webmanifest"));
 for (const i of man.icons) ok(fs.existsSync(R(i.src)), "falta el icono " + i.src);
 for (const f of ["apple-touch-icon.png", "favicon-32.png", "icon-152.png", "icon-167.png", "og.png", "README.md", "LICENSE", ".nojekyll"]) ok(fs.existsSync(R(f)), "falta " + f);
-console.log(`datos: ${n} comprobaciones bien (${rutas.length} rutas)`);
+ok(leer("sw.js").includes("trazados\\/\\d+\\.json"), "sw.js no guarda los recorridos");
+console.log(`datos: ${n} comprobaciones bien (${rutas.length} rutas, ${conTr.length} con recorrido)`);

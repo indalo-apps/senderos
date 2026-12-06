@@ -3,14 +3,14 @@
 // - Cada versión tiene su caché (CACHE): la página, los archivos con huella en el nombre y los iconos. Se baja todo junto o no se instala.
 //   La página se pide primero a internet (cuando se busca versión nueva) y solo se guarda si llega bien (r.ok). Se borran las cachés viejas.
 // - Fotos de portada (fotos/*.webp): caché aparte que no se borra al actualizar. Solo se guardan las respuestas buenas.
-// - Textos de las rutas (textos/*.html): se sirven al momento desde la caché y se ponen al día por detrás (así se leen sin cobertura).
+// - Textos y recorridos de las rutas (textos/*.html, trazados/*.json): se sirven al momento desde la caché y se ponen al día por detrás (así se leen sin cobertura).
 // - Mapas, perfiles y fotos de senderosdealmeria.es: solo se guardan los de las rutas que se guardan «para sin conexión» (lo hace la app).
-const CACHE = "senderos-1.4";
+const CACHE = "senderos-1.5";
 const FOTOS = "senderos-fotos-1";
 const TEXTOS = "senderos-textos-1";
 const WEB = "senderos-web-1";
 const GUARDAR = [FOTOS, TEXTOS, WEB];
-const ARCHIVOS = ["index.html","app.c8aea91d.css","datos.5f4029d4.js","app.097a564b.js","fuentes/barlow-sc-600.woff2","fuentes/barlow-sc-700.woff2"];
+const ARCHIVOS = ["index.html","app.64899dec.css","datos.f488d782.js","app.2a1d0806.js","fuentes/barlow-sc-600.woff2","fuentes/barlow-sc-700.woff2"];
 const ICONOS = ["manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-152.png", "icon-167.png", "icon-maskable-512.png", "favicon-32.png"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
@@ -46,7 +46,7 @@ self.addEventListener("fetch", e => {
     }))).catch(() => Response.error()));
     return;
   }
-  if (propio && /\/textos\/\d+\.html$/.test(url.pathname)){
+  if (propio && /\/(textos\/\d+\.html|trazados\/\d+\.json)$/.test(url.pathname)){
     e.respondWith(caches.open(TEXTOS).then(async c => {
       const hit = await c.match(req.url, {ignoreSearch: true});
       const red = fetch(req.url, {cache: "no-cache"}).then(r => { if (r && r.ok) c.put(req.url.split("?")[0], r.clone()).catch(() => {}); return r; });

@@ -15,6 +15,8 @@ const codigoApp = modulos.map(f => leer("src/modulos/" + f)).join("\n");
 
 // ---- Datos: las rutas (sin el texto largo, que va en textos/<id>.html) y el mapa
 const RUTAS = JSON.parse(leer("datos/rutas.json"));
+// Rutas con recorrido (trazados/<id>.json, de herramientas/trazado.js): la ficha lo enseña
+for (const r of RUTAS) if (fs.existsSync(R(`trazados/${r.id}.json`))) r.tr = 1;
 const M = JSON.parse(leer("datos/mapa.json"));
 const ACT = (fs.existsSync(R("crudo/informe.txt")) ? leer("crudo/informe.txt").slice(0, 10) : "").trim();
 const datosJs = "const RUTAS = " + JSON.stringify(RUTAS) + ";\nconst MAPA = " + JSON.stringify(M) + ";\nconst DATOS_FECHA = " + JSON.stringify(ACT) + ";\n";

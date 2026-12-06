@@ -67,7 +67,7 @@ function abrirAjustes(){
         <li><b>Los puntos de salida</b> son los del mapa de senderosdealmeria.es (Google My Maps).</li>
         <li><b>Letra de las cifras</b>: Barlow Semi Condensed, de The Barlow Project Authors (licencia SIL Open Font 1.1).</li>
         <li><b>El mapa de la provincia</b>: límites de Code for America (click_that_hood, licencia MIT). Los nombres de las sierras están puestos a mano, de forma aproximada.</li>
-        <li><b>Los tracks</b> están en Wikiloc y <b>el tiempo</b> en AEMET: la app solo enlaza con ellos.</li>
+        <li><b>Los tracks</b> son de Senderos de Almería en Wikiloc. En las rutas que tienen el apartado «El recorrido», el track (trazado, altitudes y puntos de paso) va dentro de la app; en las demás, la app solo enlaza con Wikiloc. <b>El tiempo</b> está en AEMET: solo un enlace.</li>
       </ul></section>
     <section class="aj-sec"><h3>Aviso</h3>
       <p class="ayuda">Esta app no es de Senderos de Almería ni de ninguna administración: es una forma cómoda de consultar su contenido. Puede contener errores o estar desactualizada. El senderismo tiene riesgos: comprueba el estado de los caminos y la previsión, y en caso de duda consulta <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">senderosdealmeria.es</a>. En una emergencia, llama al <b>112</b>.</p></section>

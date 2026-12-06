@@ -16,7 +16,7 @@ function pintarFicha(m, r){
       ${r.lat != null ? `<button type="button" id="f-enmapa">${ico("mapa")}<span>En el mapa</span></button>` : ""}
       <button type="button" id="f-off" aria-pressed="${sinConexion(r)}"${sinConexion(r) ? ' class="on"' : ""}>${ico("nube")}<span>${sinConexion(r) ? "Guardada" : "Sin conexión"}</span></button>
     </div>
-    <p class="ayuda" id="f-off-msg" aria-live="polite">${sinConexion(r) ? "Guardada para usarla sin conexión: descripción, foto, mapa y perfil." : ""}</p>
+    <p class="ayuda" id="f-off-msg" aria-live="polite">${sinConexion(r) ? `Guardada para usarla sin conexión: descripción, foto, mapa${r.tr ? ", perfil y recorrido (con «¿Dónde estoy en la ruta?»)" : " y perfil"}.` : ""}</p>
     <div class="marcar">
       <button type="button" class="btn ${h ? "btn-1" : "btn-2"}" id="f-hecha" aria-pressed="${!!h}">${ico("check")}<span>${h ? "Hecha" : "La he hecho"}</span></button>
       <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}<span>${quiero(r) ? "En mi lista" : "Quiero hacerla"}</span></button>
@@ -31,6 +31,7 @@ function pintarFicha(m, r){
       ${r.dificultadTxt || r.nivel ? `<div class="cifra">${nivelSvg(r.nivel) || ico("perfil")}<span class="cf-t">Dificultad</span><b>${esc(r.dificultadTxt || NIVELES[r.nivel])}</b>${r.dificultadNota ? `<span class="cf-n">${esc(r.dificultadNota)}</span>` : ""}</div>` : ""}
     </div>
     ${r.camino || r.poblacion || r.ign ? `<dl class="datos-txt">${r.camino ? `<div><dt>Tipo de camino</dt><dd>${esc(r.camino)}</dd></div>` : ""}${r.poblacion ? `<div><dt>Población más cercana</dt><dd>${esc(r.poblacion)}</dd></div>` : ""}${r.ign ? `<div><dt>Mapa IGN</dt><dd>${esc(r.ign)}</dd></div>` : ""}</dl>` : ""}
+    ${r.tr ? `<h2 class="seccion">El recorrido</h2><div class="recorrido" id="f-rec"><p class="ayuda">Cargando el recorrido…</p></div>` : ""}
     <h2 class="seccion">Para preparar la ruta</h2>
     <div class="enlaces">
       ${r.mapa ? boton("f-mapa", "mapa", "Mapa de la ruta", sinConexion(r) ? "Guardado para verlo sin conexión" : "") : ""}
@@ -56,6 +57,7 @@ function pintarFicha(m, r){
   const pf = $("#f-perfil"); if (pf) pf.onclick = () => verImagen(r.perfil, "Perfil de " + r.nombre);
   const cp = $("#f-compartir"); if (cp) cp.onclick = () => navigator.share({title: r.nombre, text: `${r.nombre} (${r.zona}) · ${[km(r), horas(r.horas)].filter(Boolean).join(" · ")}`, url: r.web}).catch(() => {});
   cargarTexto(r);
+  if (r.tr) cargarRecorrido(r); else REC = null;
 }
 // Palabras de 4 letras o más del resumen que aparecen en el primer tramo de la descripción
 function resumenRepetido(res, texto){
@@ -139,6 +141,7 @@ async function guardarSinConexion(r){
     const t = await caches.open("senderos-textos-1"), fo = await caches.open("senderos-fotos-1"), w = await caches.open("senderos-web-1");
     const tu = new URL(`textos/${r.id}.html`, location.href).href;
     const rt = await fetch(tu, {cache: "no-cache"}); if (rt.ok) await t.put(tu, rt); else mal++;
+    if (r.tr){ const ju = new URL(`trazados/${r.id}.json`, location.href).href; const rj = await fetch(ju, {cache: "no-cache"}); if (rj.ok) await t.put(ju, rj); else mal++; }
     for (const wd of [480, 960]) if (r.f){ const u = new URL(fotoUrl(r, wd), location.href).href; const rf = await fetch(u); if (rf.ok) await fo.put(u, rf); else mal++; }
     for (const u of [r.mapa, r.perfil].filter(Boolean)){
       try { const ri = await fetch(u, {mode: "no-cors"}); if (ri.type === "opaque" || ri.ok) await w.put(u, ri); else mal++; } catch(e){ mal++; }

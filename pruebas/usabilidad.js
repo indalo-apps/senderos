@@ -92,13 +92,21 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     await p.waitForSelector("#f-indice:not([hidden])", {timeout: 3000}).catch(() => {});
     ok(await p.$$eval("#f-indice [data-ap]", L => L.length >= 3), `${T}: la descripción no tiene índice de apartados`);
     ok(await p.$("#f-resumen") == null, `${T}: «En pocas palabras» repite el principio de la descripción`);
+    ok(await p.$("#f-rec") == null, `${T}: una ruta sin track enseña «El recorrido»`);
+    // Ficha con recorrido: plano, perfil, 23 pasos; al tocar un paso se marca en el plano y en el perfil
+    await ir("#r/2780"); await p.waitForSelector(".pasos [data-paso]", {timeout: 4000}).catch(() => {});
+    ok(await p.$$eval(".pasos [data-paso]", L => L.length === 23), `${T}: el recorrido no tiene sus 23 puntos de paso`);
+    ok(await p.evaluate(() => { const s = document.querySelectorAll("#f-rec svg[role=img]"); return s.length === 2 && [...s].every(e => e.getBoundingClientRect().width > innerWidth * 0.75 && e.getAttribute("aria-label").length > 40); }), `${T}: faltan el plano o el perfil, o son estrechos o sin descripción`);
+    await p.click('[data-paso="8"]');
+    ok(await p.evaluate(() => !!document.querySelector(".m-anillo") && !!document.querySelector(".p-sel") && document.querySelector('[data-paso="8"]').getAttribute("aria-pressed") === "true" && /Cerro de los Lobos/.test(document.querySelector("#rec-sel").textContent)), `${T}: tocar un paso no lo marca en el plano y el perfil`);
+    await ir("#r/5719");
     await p.click("#f-enmapa"); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(300);
     ok(await aLaVista("#mapa-sel .tj") || await p.evaluate(() => !!document.querySelector("#mapa-sel .tj")), `${T}: «En el mapa» no enseña la ruta en el mapa`);
 
     // Nada de menos de 44 px ni nada que se salga, también con letra muy grande
     for (const letra of ["grande", "muy"]){
       await p.evaluate(l => localStorage.setItem("senderos-pref", JSON.stringify({letra: l, tema: "auto", orden: "nombre"})), letra);
-      for (const h of ["", "#rutas", "#mapa", "#mis", "#r/5719"]){
+      for (const h of ["", "#rutas", "#mapa", "#mis", "#r/5719", "#r/2780"]){
         await ir(h);
         const r = await p.evaluate(() => ({
           peq: [...document.querySelectorAll("button, a[href], input:not(.sr-only), select, summary")].filter(e => { const b = e.getBoundingClientRect(); return b.width && !e.closest(".texto, .creditos, .credito, .ayuda, p") && (b.height < 43.5 || b.width < 43.5); }).map(e => (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 25)),

@@ -41,6 +41,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     for (const h of ["", "#rutas", "#mapa", "#mis"]){ await ir(h); await axe(`${h || "#inicio"} (${tema})`); }
     await ir("#rutas"); const id = await p.$eval(".tj", b => b.dataset.ir); await ir(id);
     await p.waitForSelector("#f-texto h3, #f-texto p:not(.ayuda)"); await axe(`ficha (${tema})`);
+    await ir("#r/2780"); await p.waitForSelector(".pasos [data-paso]"); await p.click('[data-paso="8"]'); await axe(`ficha con recorrido (${tema})`);
     await p.click("#abrir-ajustes"); await p.waitForSelector("#dlg h2"); await axe(`Ajustes (${tema})`);
     await p.keyboard.press("Escape");
   }

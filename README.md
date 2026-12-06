@@ -1,6 +1,6 @@
 # Senderos · Rutas a pie por Almería
 
-Las rutas de senderismo de [senderosdealmeria.es](https://senderosdealmeria.es/) en una app para el móvil: buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río, escenarios de cine), mapa de la provincia con la salida de cada ruta y «Dónde estoy», fichas ordenadas (distancia, desnivel, duración, dificultad), enlaces para llegar en coche, al track de Wikiloc y al tiempo de AEMET, fichas que se leen sin cobertura y «Mis rutas» (hechas con fecha y nota, las que quiero hacer y las guardadas para sin conexión).
+Las rutas de senderismo de [senderosdealmeria.es](https://senderosdealmeria.es/) en una app para el móvil: buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río, escenarios de cine), mapa de la provincia con la salida de cada ruta y «Dónde estoy», fichas ordenadas (distancia, desnivel, duración, dificultad), enlaces para llegar en coche, al track de Wikiloc (y, en las rutas que lo tienen, el recorrido dentro de la app: plano, perfil de altitud, puntos de paso y «¿Dónde estoy en la ruta?») y al tiempo de AEMET, fichas que se leen sin cobertura y «Mis rutas» (hechas con fecha y nota, las que quiero hacer y las guardadas para sin conexión).
 
 Publicada en **https://indalo-apps.github.io/senderos/**
 
@@ -14,6 +14,7 @@ Publicada en **https://indalo-apps.github.io/senderos/**
 
 - `src/modulos/01…10-*.js`: el código, por temas (base, iconos, navegación, inicio, lista, mapa, ficha, mis rutas, ventanas y ajustes, arranque). `src/kit.js` y `src/kit.css`: el kit común de instalar y actualizar.
 - `node herramientas/construir.js` junta todo en `index.html` (2 KB), `app.<huella>.css`, `app.<huella>.js` y `datos.<huella>.js`, y pone la versión y la lista de archivos en `sw.js`.
+- `trazados/<id>.json`: recorridos pasados desde el KML de Wikiloc con `node herramientas/trazado.js archivo.kml` (sin archivos, rehace los de `crudo/kml/`). `construir.js` marca esas rutas (`tr`) y la ficha enseña plano, perfil y paso a paso.
 - `datos/mapa.json`: límites de Almería y sus vecinas (Code for America, MIT), ya proyectados.
 - `python3 herramientas/iconos.py`: dibuja los iconos y `og.png`.
 
@@ -34,7 +35,8 @@ Carlos Moreno Otto.
 - Puntos de salida: el mapa de Google My Maps de senderosdealmeria.es.
 - Límites provinciales: Code for America, [click_that_hood](https://github.com/codeforgermany/click_that_hood) (MIT).
 - Letra de las cifras: Barlow Semi Condensed, The Barlow Project Authors ([SIL Open Font License 1.1](fuentes/OFL.txt)).
-- Tracks (Wikiloc) y tiempo (AEMET): solo enlaces.
+- Tracks: los de Senderos de Almería en Wikiloc. Los que se han pasado a la app (`node herramientas/trazado.js ruta.kml`, que guarda el KML en `crudo/kml/` y deja `trazados/<id>.json`) se ven en el apartado «El recorrido»; los demás, solo enlace.
+- Tiempo (AEMET): solo enlaces.
 
 ## Licencia
 
