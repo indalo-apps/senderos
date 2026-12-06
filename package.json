@@ -5,7 +5,7 @@
   "scripts": {
     "construir": "node herramientas/construir.js",
     "datos": "node herramientas/datos.js",
-    "test": "node pruebas/datos.js && node pruebas/navegador.js"
+    "test": "node pruebas/datos.js && node pruebas/navegador.js && node pruebas/usabilidad.js"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",

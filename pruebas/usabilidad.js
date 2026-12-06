@@ -1,0 +1,99 @@
+// © 2026 Carlos Moreno Otto. Prueba de usabilidad en el móvil (auditoría de la 1.0.1): mide lo que axe no ve.
+// iPhone SE (375×667) y un iPhone con las barras de Safari (390×664), como quien entra por primera vez, con el aviso de instalar puesto.
+// Uso: node pruebas/usabilidad.js   (CHROME=/ruta/a/chrome para usar otro navegador)
+const http = require("http"), fs = require("fs"), path = require("path");
+const {chromium} = require("playwright");
+const RAIZ = path.join(__dirname, "..");
+const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".webp": "image/webp"};
+const srv = http.createServer((q, s) => {
+  let p = decodeURIComponent(q.url.split("?")[0]); if (p.endsWith("/")) p += "index.html";
+  const f = path.join(RAIZ, p);
+  if (!f.startsWith(RAIZ) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ s.writeHead(404); return s.end(); }
+  s.writeHead(200, {"Content-Type": TIPOS[path.extname(f)] || "application/octet-stream"}); fs.createReadStream(f).pipe(s);
+});
+const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+let fallos = 0, bien = 0;
+const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m); } };
+
+(async () => {
+  await new Promise(r => srv.listen(0, "127.0.0.1", r));
+  const U = `http://localhost:${srv.address().port}/`;
+  const nav = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {});
+  for (const [W, H] of [[375, 667], [390, 664]]){
+    const ctx = await nav.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA, serviceWorkers: "block"});
+    await ctx.route(/senderosdealmeria\.es/, r => r.abort());
+    const p = await ctx.newPage(), T = `${W}×${H}`;
+    // límite de lo que se ve: la barra de abajo (y el aviso de instalar, si está)
+    const limite = () => p.evaluate(() => { const t = document.querySelector("#tabs").getBoundingClientRect().top; const ik = document.querySelector(".ik-banner"); const b = ik && ik.getBoundingClientRect(); return b && b.height ? Math.min(t, b.top) : t; });
+    const aLaVista = async sel => { const lim = await limite(); return p.evaluate(([s, lim]) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= lim + 1; }, [sel, lim]); };
+    const ir = async h => { await p.goto(U + h); await p.waitForSelector("main h1"); await p.waitForTimeout(300); };
+
+    await ir(""); await p.waitForSelector(".ik-banner", {timeout: 3000}).catch(() => {});
+    ok(await p.$(".ik-banner") != null, `${T}: no sale el aviso de instalar en el inicio (la prueba debe hacerse con él)`);
+    ok(await p.evaluate(() => { const r = document.querySelector("#ini-cerca").getBoundingClientRect(), b = document.querySelector(".ik-banner").getBoundingClientRect(); return r.bottom <= b.top; }), `${T}: el aviso de instalar tapa «Rutas cerca de mí»`);
+    ok(await p.evaluate(() => document.querySelector(".destacada").getBoundingClientRect().top < innerHeight), `${T}: «Una ruta para hoy» no empieza en la primera pantalla`);
+    ok(await p.evaluate(() => { const i = document.querySelector("#ini-q"); return i.scrollWidth <= i.clientWidth + 2 && i.getBoundingClientRect().width > innerWidth * 0.75; }), `${T}: el buscador del inicio es estrecho`);
+
+    // Rutas: varias tarjetas a la vista y compactas
+    await ir("#rutas");
+    const lim = await limite();
+    const enteras = await p.evaluate(l => [...document.querySelectorAll(".tj")].filter(e => e.getBoundingClientRect().bottom <= l).length, lim);
+    ok(enteras >= 3, `${T}: solo se ven ${enteras} rutas enteras al entrar en Rutas`);
+    const altos = await p.$$eval(".tj", L => L.map(e => e.getBoundingClientRect().height));
+    ok(Math.max(...altos) <= 132, `${T}: hay tarjetas de ${Math.round(Math.max(...altos))} px (máximo 132)`);
+    ok(await p.$$eval(".tj-e .eti", L => L.every(e => e.textContent.trim().length > 1)), `${T}: etiquetas de tarjeta sin palabra`);
+    // Filtros: el botón del pie se ve y lleva el número al día
+    await p.click("#l-filtros"); await p.waitForSelector("#dlg #f-ver");
+    ok(await aLaVista("#f-ver") || await p.evaluate(() => { const r = document.querySelector("#f-ver").getBoundingClientRect(); return r.bottom <= innerHeight && r.top >= 0; }), `${T}: el botón «Ver N rutas» no se ve`);
+    await p.click('#dlg [data-t="mar"]'); await p.waitForTimeout(100);
+    const [txt, n] = await p.evaluate(() => [document.querySelector("#f-ver").textContent, filtrar().length]);
+    ok(txt.includes(String(n)), `${T}: el pie dice «${txt}» y salen ${n}`);
+    ok(await p.evaluate(() => { const r = document.querySelector("#f-ver").getBoundingClientRect(); return r.bottom <= innerHeight && r.top >= 0; }), `${T}: tras tocar un filtro, «Ver N rutas» no se ve`);
+    // con el botón atrás del móvil y una ventana abierta, la ventana se cierra
+    await p.evaluate(() => { location.hash = "#inicio"; }); await p.waitForTimeout(250);
+    ok(await p.$("#dlg") == null, `${T}: al cambiar de pantalla se queda una ventana abierta`);
+    await p.evaluate(() => { location.hash = "#rutas"; }); await p.waitForTimeout(250);
+    ok(await p.$eval("#l-cuantas", e => /14|rutas de/.test(e.textContent)), `${T}: la lista no se ha filtrado`);
+    // Rutas → mapa con los filtros
+    await p.click("#l-mapa"); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(300);
+    ok(await p.$eval('.chips [data-ver="filtros"]', b => b.getAttribute("aria-pressed") === "true").catch(() => false), `${T}: «Ver en el mapa» no usa los filtros de Rutas`);
+    await p.evaluate(() => { localStorage.removeItem("senderos-filtro"); localStorage.removeItem("senderos-ver-mapa"); localStorage.removeItem("senderos-vb"); });
+    await p.evaluate(() => { Object.assign(FILTRO, FILTRO_VACIO); });
+
+    // Mapa: entero a la vista al entrar, y al tocar un punto se ve su ruta
+    await ir("#mapa");
+    const mapa = await p.evaluate(() => { const r = document.querySelector("#mapa-caja").getBoundingClientRect(); return {top: r.top, bottom: r.bottom, h: r.height}; });
+    ok(mapa.top < 260, `${T}: el mapa empieza a ${Math.round(mapa.top)} px`);
+    ok(mapa.bottom <= await p.evaluate(() => document.querySelector("#tabs").getBoundingClientRect().top) + 1, `${T}: el mapa queda cortado por la barra de abajo`);
+    const pt = await p.evaluate(() => { const g = [...document.querySelectorAll(".m-p .f")].find(e => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight - 150; }); if (!g) return null; const r = g.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+    ok(pt, `${T}: no hay ningún punto suelto que tocar`);
+    if (pt){ await p.mouse.click(pt[0], pt[1]); await p.waitForTimeout(300);
+      ok(await p.evaluate(() => { const e = document.querySelector("#mapa-sel .tj"); if (!e) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= document.querySelector("#tabs").getBoundingClientRect().top; }), `${T}: tras tocar un punto no se ve la tarjeta de la ruta`); }
+
+    // Ficha: acciones en la primera pantalla y «En el mapa»
+    await ir("#r/5719");
+    ok(await p.evaluate(() => { const e = document.querySelector("#f-llegar"); return e && e.getBoundingClientRect().top < innerHeight; }), `${T}: «Cómo llegar» no está en la primera pantalla de la ficha`);
+    ok(await p.$("#f-off") != null && await p.$("#f-enmapa") != null, `${T}: faltan botones en la barra de la ficha`);
+    await p.waitForSelector("#f-indice:not([hidden])", {timeout: 3000}).catch(() => {});
+    ok(await p.$$eval("#f-indice [data-ap]", L => L.length >= 3), `${T}: la descripción no tiene índice de apartados`);
+    await p.click("#f-enmapa"); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(300);
+    ok(await aLaVista("#mapa-sel .tj") || await p.evaluate(() => !!document.querySelector("#mapa-sel .tj")), `${T}: «En el mapa» no enseña la ruta en el mapa`);
+
+    // Nada de menos de 44 px ni nada que se salga, también con letra muy grande
+    for (const letra of ["grande", "muy"]){
+      await p.evaluate(l => localStorage.setItem("senderos-pref", JSON.stringify({letra: l, tema: "auto", orden: "nombre"})), letra);
+      for (const h of ["", "#rutas", "#mapa", "#mis", "#r/5719"]){
+        await ir(h);
+        const r = await p.evaluate(() => ({
+          peq: [...document.querySelectorAll("button, a[href], input:not(.sr-only), select, summary")].filter(e => { const b = e.getBoundingClientRect(); return b.width && !e.closest(".texto, .creditos, .credito, .ayuda, p") && (b.height < 43.5 || b.width < 43.5); }).map(e => (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 25)),
+          sale: document.documentElement.scrollWidth > innerWidth + 1}));
+        ok(!r.peq.length, `${T} letra ${letra} ${h || "#inicio"}: menos de 44 px: ${r.peq.slice(0, 4).join(" · ")}`);
+        ok(!r.sale, `${T} letra ${letra} ${h || "#inicio"}: algo se sale por la derecha`);
+      }
+    }
+    await ctx.close();
+  }
+  await nav.close(); srv.close();
+  console.log(`usabilidad: ${bien} comprobaciones bien, ${fallos} mal`);
+  process.exit(fallos ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

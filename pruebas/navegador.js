@@ -51,11 +51,11 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   await p.fill("#l-q", "calar alto"); await p.waitForTimeout(150);
   const nCalar = await p.$$eval("#l-lista .tj", L => L.length);
   ok(nCalar >= 1 && nCalar <= 5, "buscar «calar alto» da " + nCalar);
-  await p.fill("#l-q", ""); await p.click("#l-filtros"); await p.click('#l-panel [data-t="ninos"]'); await p.waitForTimeout(100);
+  await p.fill("#l-q", ""); await p.click("#l-filtros"); await p.click('#dlg [data-t="ninos"]'); await p.click("#f-ver"); await p.waitForTimeout(150);
   const nNinos = await p.$$eval("#l-lista .tj", L => L.length);
   ok(nNinos > 5 && nNinos < 100, "filtro «apta niños» da " + nNinos);
   ok(await p.$eval("#l-puestos", e => /Apta niños/.test(e.textContent)), "el filtro puesto no sale como etiqueta");
-  await p.click("#l-limpiar");
+  await p.evaluate(() => { Object.assign(FILTRO, FILTRO_VACIO); pintarResultados(); });
 
   // 3. Marcar una ruta como hecha y verla en Mis rutas
   await ir("#rutas"); const id1 = await p.$eval(".tj", b => b.dataset.ir); await ir(id1);

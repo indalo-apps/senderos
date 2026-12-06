@@ -49,6 +49,7 @@ function render(){
 }
 function pintarPantalla(antes){
   const r = ruta(), m = $("#main");
+  if ($("#dlg")) cerrarVentana(true);              // al cambiar de pantalla (también con el botón atrás) no se queda una ventana encima
   if (r === "#rutas"){ cabecera(null); pintarLista(m); }
   else if (r === "#mapa"){ cabecera(null); pintarMapa(m); }
   else if (r === "#mis"){ cabecera(null); pintarMis(m); }
@@ -56,6 +57,8 @@ function pintarPantalla(antes){
   else { cabecera(null); pintarInicio(m); }
   pintarTabs(tabActual(r));
   ajustarCab();
+  // El aviso de instalar solo va en el inicio: el kit lo revisa cuando cambia una clase, así que se marca la pantalla en <body>
+  document.body.className = "en-" + (tabActual(r).slice(1) || "inicio") + (r.startsWith("#r/") ? " en-ficha" : "");
   const h = m.querySelector("h1");
   if (h && !primeraVez){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); }
   primeraVez = false;
@@ -65,15 +68,18 @@ function pintarPantalla(antes){
 }
 
 /* ---------- Tarjeta de ruta (lista, inicio, mis rutas) ---------- */
+// Compacta: nombre (dos líneas como mucho), zona, datos en una línea y dificultad con etiquetas (icono + palabra)
+const ETI_CORTA = {nino: "Niños", mar: "Mar", rio: "Río", cine: "Cine"};
+function horasCorto(h){ if (h == null) return ""; const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh && mm ? `${hh} h ${mm}` : hh ? `${hh} h` : `${mm} min`; }
 function tarjeta(r, origen, extra = ""){
   const f = fotoUrl(r, 480), d = aMiKm(r);
-  const datos = [km(r), desn(r) && "↑ " + desn(r), horas(r.horas)].filter(Boolean).join(" · ");
+  const datos = [km(r), r.desnivel != null && "↑" + nf(r.desnivel, 0) + " m", horasCorto(r.horas)].filter(Boolean).join(" · ");
   return `<li><button type="button" class="tj" data-ir="#r/${r.id}" data-desde="${origen}">
-    ${f ? `<img src="${f}" alt="" width="96" height="96" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
+    ${f ? `<img src="${f}" alt="" width="76" height="76" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
     <span class="tj-t"><b>${esc(r.nombre)}</b>
-      <span class="tj-z">${esc(r.zona)}${r.poblacion ? " · " + esc(r.poblacion) : ""}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km de ti` : ""}</span>
+      <span class="tj-z">${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
       <span class="tj-d">${esc(datos)}</span>
-      <span class="tj-e">${dificultad(r)}${etiquetas(r).map(([i, t]) => `<span class="eti" title="${t}">${ico(i)}<span class="sr-only">${t}</span></span>`).join("")}${estado(r)}</span>
+      <span class="tj-e">${dificultad(r)}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}${estado(r)}</span>
       ${extra}</span></button></li>`;
 }
 const ICO_SIN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 18l8 10 6-8 12 20z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';

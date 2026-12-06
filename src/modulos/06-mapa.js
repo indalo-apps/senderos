@@ -4,18 +4,45 @@ const proy = (lat, lng) => [(lng - MAPA.L0) * MAPA.c * MAPA.k, (MAPA.B1 - lat) *
 for (const r of R) if (r.lat != null){ [r.x, r.y] = proy(r.lat, r.lng); }
 const CON_PUNTO = R.filter(r => r.x != null);
 let VB = null, VER_MAPA = store.get("senderos-ver-mapa", ""), SEL = null;
+const VER_OPC = {"": "Todas", pendientes: "Sin hacer", quiero: "Las que quiero hacer", hechas: "Hechas", filtros: "Con mis filtros"};
+if (!(VER_MAPA in VER_OPC)) VER_MAPA = "";
 const ROTULOS = [
   ["Mar Mediterráneo", 36.66, -2.70, "mar"], ["GRANADA", 37.62, -3.16, "vec", "start"], ["MURCIA", 37.88, -1.60, "vec", "end"],
   ["Sierra Nevada", 37.11, -2.97, "z"], ["Filabres", 37.27, -2.48, "z"], ["Sierra de Gádor", 36.92, -2.74, "z"], ["Cabo de Gata", 36.80, -2.13, "z"], ["Los Vélez", 37.67, -2.17, "z"], ["Tabernas", 37.06, -2.36, "z"],
 ];
-function rutasMapa(){ return CON_PUNTO.filter(r => !VER_MAPA || (VER_MAPA === "pendientes" ? !hecha(r) : VER_MAPA === "hechas" ? hecha(r) : VER_MAPA === "quiero" ? quiero(r) : r.zona === VER_MAPA)); }
+function rutasMapa(){
+  if (VER_MAPA === "filtros"){ const ok = new Set(filtrar().map(r => r.id)); return CON_PUNTO.filter(r => ok.has(r.id)); }
+  return CON_PUNTO.filter(r => !VER_MAPA || (VER_MAPA === "pendientes" ? !hecha(r) : VER_MAPA === "hechas" ? hecha(r) : quiero(r)));
+}
+// Encuadre que deja a la vista unas rutas (o toda la provincia)
+function encuadre(L, minW = MAPA.W / 10){
+  if (!L.length) return [0, 0, MAPA.W, MAPA.H];
+  const xs = L.map(p => p.x), ys = L.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const w = Math.min(MAPA.W, Math.max((x1 - x0) * 1.6 + 80, ((y1 - y0) * 1.6 + 80) * MAPA.W / MAPA.H, minW)), h = w * MAPA.H / MAPA.W;
+  return [Math.min(MAPA.W - w, Math.max(0, (x0 + x1) / 2 - w / 2)), Math.min(MAPA.H - h, Math.max(0, (y0 + y1) / 2 - h / 2)), w, h];
+}
+// Desde la ficha: el mapa acercado a esa ruta, con su tarjeta
+function verEnMapa(r){
+  if (!rutasMapa().includes(r)) VER_MAPA = "";
+  store.set("senderos-ver-mapa", VER_MAPA);
+  SEL = r.id; VB = encuadre([r], MAPA.W / 3.5);
+  VB[1] = Math.min(MAPA.H - VB[3], Math.max(0, VB[1] + VB[3] * 0.18));   // la ruta, en la parte de arriba: abajo va su tarjeta
+  store.set("senderos-vb", VB);
+  desde = "#mapa"; store.set("senderos-desde", desde); ir("#mapa");
+}
+// Desde Rutas: las rutas que salen con los filtros puestos
+function verFiltradasEnMapa(){
+  VER_MAPA = hayFiltros() ? "filtros" : ""; store.set("senderos-ver-mapa", VER_MAPA);
+  SEL = null; VB = encuadre(rutasMapa(), MAPA.W / 6); store.set("senderos-vb", VB);
+  ir("#mapa");
+}
 function pintarMapa(m){
   const [ax, ay] = proy(36.8403, -2.4679);
-  m.innerHTML = `<section class="pantalla"><h1>Mapa</h1>
-    <p class="sub">Cada punto es la salida de una ruta. Toca uno para verla; los números son varias juntas (toca para acercar).</p>
-    <label class="campo" for="mapa-ver"><span>Ver</span><select id="mapa-ver">
-      <option value="">Todas las rutas</option><option value="pendientes">Las que no he hecho</option><option value="quiero">Las que quiero hacer</option><option value="hechas">Las que he hecho</option>
-      <optgroup label="Una zona">${ZONAS.map(z => `<option value="${esc(z)}">${esc(z)}</option>`).join("")}</optgroup></select></label>
+  if (VER_MAPA === "filtros" && !hayFiltros()) VER_MAPA = "";
+  const opc = Object.entries(VER_OPC).filter(([v]) => v !== "filtros" || hayFiltros());
+  m.innerHTML = `<section class="pantalla pantalla-mapa"><h1>Mapa</h1>
+    <p class="sub sub-1">Toca un punto para ver su ruta; un número son varias juntas.</p>
+    <div class="chips" role="group" aria-label="Qué rutas se ven">${opc.map(([v, t]) => `<button type="button" data-ver="${v}" aria-pressed="${VER_MAPA === v}">${esc(t)}${v === "filtros" ? ` (${filtrar().filter(r => r.x != null).length})` : ""}</button>`).join("")}</div>
     <div class="mapa-caja" id="mapa-caja">
       <svg id="mapa-svg" viewBox="0 0 ${MAPA.W} ${MAPA.H}" role="img" aria-label="Mapa de la provincia de Almería con la salida de cada ruta. Debajo está la lista de las rutas que se ven.">
         <defs><pattern id="olas" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 8h16" class="m-ola"/></pattern></defs>
@@ -25,12 +52,12 @@ function pintarMapa(m){
         <g class="m-rot" aria-hidden="true">${ROTULOS.map(([t, la, lo, c, an]) => { const [x, y] = proy(la, lo); return `<text class="${c}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${an || "middle"}">${esc(t)}</text>`; }).join("")}
           <circle class="m-ciudad" cx="${ax}" cy="${ay}" r="6"/><text class="ciudad" x="${ax + 10}" y="${ay + 22}">Almería</text></g>
         <g id="m-puntos"></g><g id="m-yo"></g></svg>
+      <div class="mapa-zoom" role="group" aria-label="Mover el mapa">
+        <button type="button" id="z-mas" aria-label="Acercar">${ico("mas")}</button><button type="button" id="z-menos" aria-label="Alejar">${ico("menos")}</button>
+        <button type="button" id="z-todo" aria-label="Ver toda la provincia">${ico("ampliar")}</button><button type="button" id="z-yo" aria-label="Dónde estoy">${ico("ubicacion")}</button></div>
+      <div class="mapa-sel" id="mapa-sel" aria-live="polite"></div>
     </div>
-    <div class="mapa-zoom" role="group" aria-label="Acercar o alejar el mapa">
-      <button type="button" id="z-mas">${ico("mas")}Acercar</button><button type="button" id="z-menos">${ico("menos")}Alejar</button>
-      <button type="button" id="z-todo">Toda la provincia</button><button type="button" id="z-yo">${ico("ubicacion")}Dónde estoy</button></div>
     <p class="ayuda" id="mapa-msg" aria-live="polite"></p>
-    <div id="mapa-sel" aria-live="polite"></div>
     <div class="leyenda">
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" class="lg-p"/></svg>Por hacer</span>
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" class="lg-h"/><path d="m6.5 11 3 3 6-6.5" class="lg-ck"/></svg>Hecha</span>
@@ -41,7 +68,6 @@ function pintarMapa(m){
     <details class="en-mapa"><summary id="mapa-n">Rutas que se ven en el mapa</summary><ul class="tarjetas" id="mapa-lista"></ul></details>
     <p class="credito">Límites provinciales: Code for America (click_that_hood, licencia MIT). Situación de las rutas: mapa de senderosdealmeria.es.</p>
   </section>`;
-  $("#mapa-ver").value = VER_MAPA;
   VB = store.get("senderos-vb", null) || [0, 0, MAPA.W, MAPA.H];
   puntosMapa(); gestosMapa(); pintarSel();
 }
@@ -101,8 +127,9 @@ function pintarYo(){
 function pintarSel(){
   const c = $("#mapa-sel"); if (!c) return;
   const r = SEL && RID[SEL];
-  c.innerHTML = r ? `<div class="sel-caja"><ul class="tarjetas">${tarjeta(r, "#mapa")}</ul><button type="button" class="btn btn-3" id="sel-x">Cerrar</button></div>` : "";
-  const x = $("#sel-x"); if (x) x.onclick = () => { SEL = null; pintarSel(); puntosMapa(); };
+  c.innerHTML = r ? `<ul class="tarjetas">${tarjeta(r, "#mapa")}</ul><button type="button" class="sel-x" id="sel-x" aria-label="Cerrar la ruta elegida">${ico("cerrar")}</button>` : "";
+  c.classList.toggle("con", !!r);
+  const x = $("#sel-x"); if (x) x.onclick = () => { SEL = null; pintarSel(); puntosMapa(); $("#mapa-svg").focus?.(); };
 }
 function gestosMapa(){
   const svg = $("#mapa-svg");
@@ -115,14 +142,11 @@ function gestosMapa(){
   }
   function zoom(f, cx, cy){ const [x, y] = cx == null ? [VB[0] + VB[2] / 2, VB[1] + VB[3] / 2] : aSvg(cx, cy);
     const nw = VB[2] / f; VB = [x - (x - VB[0]) / f, y - (y - VB[1]) / f, nw, nw * MAPA.H / MAPA.W]; limitar(); }
-  function acercarA(L){
-    if (!L.length){ VB = [0, 0, MAPA.W, MAPA.H]; return limitar(); }
-    const xs = L.map(p => p.x), ys = L.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const w = Math.max((x1 - x0) * 1.6 + 80, ((y1 - y0) * 1.6 + 80) * MAPA.W / MAPA.H, MAPA.W / 10);
-    VB = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - w * MAPA.H / MAPA.W / 2, w, w * MAPA.H / MAPA.W]; limitar();
-  }
-  $("#mapa-ver").onchange = e => { VER_MAPA = e.target.value; store.set("senderos-ver-mapa", VER_MAPA); SEL = null; pintarSel();
-    if (ZONAS.includes(VER_MAPA)) acercarA(rutasMapa()); else puntosMapa(); };
+  function acercarA(L){ VB = encuadre(L); limitar(); }
+  $$(".chips [data-ver]").forEach(b => b.onclick = () => { VER_MAPA = b.dataset.ver; store.set("senderos-ver-mapa", VER_MAPA);
+    $$(".chips [data-ver]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (SEL && !rutasMapa().some(r => r.id === SEL)){ SEL = null; pintarSel(); }
+    if (VER_MAPA === "filtros") acercarA(rutasMapa()); else puntosMapa(); });
   $("#z-mas").onclick = () => zoom(1.6); $("#z-menos").onclick = () => zoom(1 / 1.6); $("#z-todo").onclick = () => { VB = [0, 0, MAPA.W, MAPA.H]; limitar(); };
   $("#z-yo").onclick = async () => {
     const msg = $("#mapa-msg"); msg.textContent = "Buscando dónde estás…";
@@ -156,6 +180,7 @@ function gestosMapa(){
       const grupo = cerca.length ? gruposMapa.find(g => g.length > 1 && g.includes(cerca[0])) : null;
       if (grupo && VB[2] > MAPA.W / 10 * 1.05) acercarA(grupo);
       else if (cerca.length === 1 || (cerca.length && grupo == null)){ SEL = cerca[0].id; puntosMapa(); pintarSel(); }
+      else if (!cerca.length && SEL){ SEL = null; puntosMapa(); pintarSel(); }
       else if (cerca.length > 1) elegirCerca(cerca.slice(0, 8));
     }
   };

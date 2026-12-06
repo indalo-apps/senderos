@@ -1,5 +1,5 @@
-const VERSION = "1.0.1";
-const NOVEDADES = [["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
+const VERSION = "1.1";
+const NOVEDADES = [["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
 /* ===== Kit común de las apps de indalo-apps (copiado de la Tabla periódica) =====
    Ayuda para instalar según el móvil, aviso para instalar y búsqueda de versión.
    Uso: IK.init({nombre, clave, version, onBuscar, esInicio})                        */
@@ -370,6 +370,7 @@ const ICO = {
   cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
   mas: '<path d="M12 5v14M5 12h14"/>',
   menos: '<path d="M5 12h14"/>',
+  ampliar: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   dado: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>',
   papelera: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   lapiz: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
@@ -457,6 +458,7 @@ function render(){
 }
 function pintarPantalla(antes){
   const r = ruta(), m = $("#main");
+  if ($("#dlg")) cerrarVentana(true);              // al cambiar de pantalla (también con el botón atrás) no se queda una ventana encima
   if (r === "#rutas"){ cabecera(null); pintarLista(m); }
   else if (r === "#mapa"){ cabecera(null); pintarMapa(m); }
   else if (r === "#mis"){ cabecera(null); pintarMis(m); }
@@ -464,6 +466,8 @@ function pintarPantalla(antes){
   else { cabecera(null); pintarInicio(m); }
   pintarTabs(tabActual(r));
   ajustarCab();
+  // El aviso de instalar solo va en el inicio: el kit lo revisa cuando cambia una clase, así que se marca la pantalla en <body>
+  document.body.className = "en-" + (tabActual(r).slice(1) || "inicio") + (r.startsWith("#r/") ? " en-ficha" : "");
   const h = m.querySelector("h1");
   if (h && !primeraVez){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); }
   primeraVez = false;
@@ -473,15 +477,18 @@ function pintarPantalla(antes){
 }
 
 /* ---------- Tarjeta de ruta (lista, inicio, mis rutas) ---------- */
+// Compacta: nombre (dos líneas como mucho), zona, datos en una línea y dificultad con etiquetas (icono + palabra)
+const ETI_CORTA = {nino: "Niños", mar: "Mar", rio: "Río", cine: "Cine"};
+function horasCorto(h){ if (h == null) return ""; const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh && mm ? `${hh} h ${mm}` : hh ? `${hh} h` : `${mm} min`; }
 function tarjeta(r, origen, extra = ""){
   const f = fotoUrl(r, 480), d = aMiKm(r);
-  const datos = [km(r), desn(r) && "↑ " + desn(r), horas(r.horas)].filter(Boolean).join(" · ");
+  const datos = [km(r), r.desnivel != null && "↑" + nf(r.desnivel, 0) + " m", horasCorto(r.horas)].filter(Boolean).join(" · ");
   return `<li><button type="button" class="tj" data-ir="#r/${r.id}" data-desde="${origen}">
-    ${f ? `<img src="${f}" alt="" width="96" height="96" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
+    ${f ? `<img src="${f}" alt="" width="76" height="76" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
     <span class="tj-t"><b>${esc(r.nombre)}</b>
-      <span class="tj-z">${esc(r.zona)}${r.poblacion ? " · " + esc(r.poblacion) : ""}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km de ti` : ""}</span>
+      <span class="tj-z">${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
       <span class="tj-d">${esc(datos)}</span>
-      <span class="tj-e">${dificultad(r)}${etiquetas(r).map(([i, t]) => `<span class="eti" title="${t}">${ico(i)}<span class="sr-only">${t}</span></span>`).join("")}${estado(r)}</span>
+      <span class="tj-e">${dificultad(r)}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}${estado(r)}</span>
       ${extra}</span></button></li>`;
 }
 const ICO_SIN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 18l8 10 6-8 12 20z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
@@ -504,19 +511,18 @@ function pintarInicio(m){
     <h1 class="hola">Rutas a pie por Almería</h1>
     <p class="sub">${R.length} senderos de <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">senderosdealmeria.es</a>${nH ? ` · llevas <b>${nH}</b> ${nH === 1 ? "hecha" : "hechas"}` : ""}.</p>
     <form class="buscador" id="ini-buscar" role="search"><label class="sr-only" for="ini-q">Buscar una ruta</label>
-      <input id="ini-q" type="search" placeholder="Nombre, pueblo, sierra…" enterkeyhint="search" autocomplete="off">
-      <button type="submit" class="btn btn-1">${ico("buscar")}Buscar</button></form>
+      ${ico("buscar", "lupa")}<input id="ini-q" type="search" placeholder="Nombre, pueblo o sierra" enterkeyhint="search" autocomplete="off"></form>
     <button type="button" class="btn btn-2 btn-ancho" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
     <p class="ayuda" id="ini-msg" aria-live="polite"></p>
-    <h2 class="seccion">Para elegir rápido</h2>
-    <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${n} rutas</span></span></button>`).join("")}</div>
-    <h2 class="seccion">Por zonas</h2>
-    <div class="zonas">${ZONAS.map(z => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: z})))}'><b>${esc(z)}</b><span>${R.filter(r => r.zona === z).length} rutas</span></button>`).join("")}</div>
     ${delDia ? `<h2 class="seccion">Una ruta para hoy</h2>
     <button type="button" class="destacada" data-ir="#r/${delDia.id}" data-desde="#inicio">
       <img src="${fotoUrl(delDia, 960)}" alt="" width="960" height="${Math.round(960 / (delDia.fa || 1.5))}" decoding="async">
       <span class="dt"><b>${esc(delDia.nombre)}</b><span>${esc(delDia.zona)} · ${esc([km(delDia), horas(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
+    <h2 class="seccion">Para elegir rápido</h2>
+    <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${n} rutas</span></span></button>`).join("")}</div>
+    <h2 class="seccion">Por zonas</h2>
+    <div class="zonas">${ZONAS.map(z => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: z})))}'><b>${esc(z)}</b><span>${R.filter(r => r.zona === z).length} rutas</span></button>`).join("")}</div>
     <h2 class="seccion">Las últimas publicadas</h2>
     <ul class="tarjetas">${ultimas.map(r => tarjeta(r, "#inicio", r.fecha ? `<span class="tj-f">Publicada el ${esc(fechaTexto(r.fecha))}</span>` : "")).join("")}</ul>
     <p class="pie"><button type="button" id="ini-ajustes">Ajustes · Versión ${VERSION} · Novedades</button></p>
@@ -535,7 +541,6 @@ const FILTRO_VACIO = {q: "", zona: "", franja: "", nivel: "", ninos: false, mar:
 const FILTRO = Object.assign({}, FILTRO_VACIO, store.get("senderos-filtro", {}));
 const ORDENES = {nombre: "Nombre", km: "Más cortas", desnivel: "Menos desnivel", recientes: "Más recientes", cerca: "Más cerca de mí"};
 const ESTADOS = {"": "Todas", pendientes: "Sin hacer", quiero: "Las que quiero hacer", hechas: "Hechas"};
-let panelAbierto = false;
 
 function filtrar(F = FILTRO){
   const q = normal(F.q).split(" ").filter(Boolean);
@@ -567,35 +572,21 @@ function filtrosPuestos(){
   return L;
 }
 function pintarLista(m){
-  const op = (g, v, t, act) => `<button type="button" data-g="${g}" data-v="${esc(v)}" aria-pressed="${act}">${t}</button>`;
   m.innerHTML = `<section class="pantalla"><h1>Rutas</h1>
-    <div class="buscador"><label class="sr-only" for="l-q">Buscar una ruta</label>
-      <input id="l-q" type="search" placeholder="Nombre, pueblo, sierra, PR-A…" value="${esc(FILTRO.q)}" enterkeyhint="search" autocomplete="off"></div>
-    <div class="fila-filtros">
-      <button type="button" class="btn btn-2" id="l-filtros" aria-expanded="${panelAbierto}" aria-controls="l-panel">${ico("filtro")}Filtros<span id="l-nf"></span></button>
-      <label class="orden"><span>Ordenar</span><select id="l-orden">${Object.entries(ORDENES).map(([v, t]) => `<option value="${v}"${PREF.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
-    </div>
-    <div class="panel" id="l-panel"${panelAbierto ? "" : " hidden"}>
-      <fieldset><legend>Zona</legend><div class="opciones">${op("zona", "", "Todas", !FILTRO.zona)}${ZONAS.map(z => op("zona", z, esc(z), FILTRO.zona === z)).join("")}</div></fieldset>
-      <fieldset><legend>Distancia</legend><div class="opciones">${op("franja", "", "Todas", !FILTRO.franja)}${op("franja", "paseo", "Menos de 5 km", FILTRO.franja === "paseo")}${op("franja", "corta", "5 a 15 km", FILTRO.franja === "corta")}${op("franja", "larga", "Más de 15 km", FILTRO.franja === "larga")}</div></fieldset>
-      <fieldset><legend>Dificultad</legend><div class="opciones">${op("nivel", "", "Todas", !FILTRO.nivel)}${op("nivel", "baja", nivelSvg(1) + "Baja", FILTRO.nivel === "baja")}${op("nivel", "media", nivelSvg(3) + "Media", FILTRO.nivel === "media")}${op("nivel", "alta", nivelSvg(5) + "Alta", FILTRO.nivel === "alta")}</div></fieldset>
-      <fieldset><legend>Que sea…</legend><div class="opciones">${[["ninos", "nino", "Apta niños"], ["mar", "mar", "Junto al mar"], ["rio", "rio", "Junto a un río"], ["cine", "cine", "Escenario de cine"]].map(([k, i, t]) => `<button type="button" data-t="${k}" aria-pressed="${!!FILTRO[k]}">${ico(i)}${t}</button>`).join("")}</div></fieldset>
-      <fieldset><legend>Mis rutas</legend><div class="opciones">${Object.entries(ESTADOS).map(([v, t]) => op("estado", v, t, FILTRO.estado === v)).join("")}</div></fieldset>
-      <div class="acciones"><button type="button" class="btn btn-3" id="l-limpiar">Quitar todos los filtros</button><button type="button" class="btn btn-1" id="l-ver">Ver las rutas</button></div>
-    </div>
+    <div class="fila-busca"><div class="buscador"><label class="sr-only" for="l-q">Buscar una ruta</label>
+      ${ico("buscar", "lupa")}<input id="l-q" type="search" placeholder="Buscar ruta" value="${esc(FILTRO.q)}" enterkeyhint="search" autocomplete="off"></div>
+      <button type="button" class="btn btn-2" id="l-filtros" aria-haspopup="dialog">${ico("filtro")}Filtros<span id="l-nf"></span></button></div>
     <div class="puestos" id="l-puestos"></div>
-    <p class="cuantas" id="l-cuantas" role="status" aria-live="polite"></p>
+    <div class="cuantas-fila"><p class="cuantas" id="l-cuantas" role="status" aria-live="polite"></p>
+      <label class="orden"><span class="sr-only">Ordenar</span><select id="l-orden" aria-label="Ordenar">${Object.entries(ORDENES).map(([v, t]) => `<option value="${v}"${PREF.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+      <button type="button" class="btn btn-3" id="l-mapa" aria-label="Mapa: ver estas rutas en el mapa">${ico("mapa")}Mapa</button></div>
     <ul class="tarjetas" id="l-lista"></ul>
   </section>`;
   const q = $("#l-q");
   q.oninput = () => { FILTRO.q = q.value; pintarResultados(); };
   q.onkeydown = e => { if (e.key === "Enter") q.blur(); };
-  $("#l-filtros").onclick = () => { panelAbierto = !panelAbierto; $("#l-panel").hidden = !panelAbierto; $("#l-filtros").setAttribute("aria-expanded", panelAbierto); };
-  $("#l-ver").onclick = () => { panelAbierto = false; $("#l-panel").hidden = true; $("#l-filtros").setAttribute("aria-expanded", "false"); $("#l-cuantas").scrollIntoView({block: "start"}); $("#l-filtros").focus({preventScroll: true}); };
-  $("#l-limpiar").onclick = () => { Object.assign(FILTRO, FILTRO_VACIO, {q: FILTRO.q}); pintarLista(m); };
-  $$("#l-panel [data-g]").forEach(b => b.onclick = () => { FILTRO[b.dataset.g] = b.dataset.v;
-    $$(`#l-panel [data-g="${b.dataset.g}"]`).forEach(x => x.setAttribute("aria-pressed", x === b)); pintarResultados(); });
-  $$("#l-panel [data-t]").forEach(b => b.onclick = () => { FILTRO[b.dataset.t] = !FILTRO[b.dataset.t]; b.setAttribute("aria-pressed", FILTRO[b.dataset.t]); pintarResultados(); });
+  $("#l-filtros").onclick = abrirFiltros;
+  $("#l-mapa").onclick = () => verFiltradasEnMapa();
   $("#l-orden").onchange = async e => {
     const v = e.target.value;
     if (v === "cerca" && !POS){
@@ -607,17 +598,38 @@ function pintarLista(m){
   if (PREF.orden === "cerca" && !POS) pedirPosicion().then(pintarResultados).catch(() => {});
   pintarResultados();
 }
+// Los filtros, en una ventana desde abajo; el botón del pie dice cuántas rutas salen y se pone al día con cada toque
+function abrirFiltros(){
+  const op = (g, v, t, act) => `<button type="button" data-g="${g}" data-v="${esc(v)}" aria-pressed="${act}">${t}</button>`;
+  ventana(`<h2>Filtros</h2>
+    <label class="campo"><span>Zona</span><select id="fz">${["", ...ZONAS].map(z => `<option value="${esc(z)}"${FILTRO.zona === z ? " selected" : ""}>${z ? esc(z) : "Todas las zonas"}</option>`).join("")}</select></label>
+    <fieldset class="fset"><legend>Distancia</legend><div class="opciones">${op("franja", "", "Todas", !FILTRO.franja)}${op("franja", "paseo", "Menos de 5 km", FILTRO.franja === "paseo")}${op("franja", "corta", "5 a 15 km", FILTRO.franja === "corta")}${op("franja", "larga", "Más de 15 km", FILTRO.franja === "larga")}</div></fieldset>
+    <fieldset class="fset"><legend>Dificultad</legend><div class="opciones">${op("nivel", "", "Todas", !FILTRO.nivel)}${op("nivel", "baja", nivelSvg(1) + "Baja", FILTRO.nivel === "baja")}${op("nivel", "media", nivelSvg(3) + "Media", FILTRO.nivel === "media")}${op("nivel", "alta", nivelSvg(5) + "Alta", FILTRO.nivel === "alta")}</div></fieldset>
+    <fieldset class="fset"><legend>Que sea…</legend><div class="opciones">${[["ninos", "nino", "Apta niños"], ["mar", "mar", "Junto al mar"], ["rio", "rio", "Junto a un río"], ["cine", "cine", "Escenario de cine"]].map(([k, i, t]) => `<button type="button" data-t="${k}" aria-pressed="${!!FILTRO[k]}">${ico(i)}${t}</button>`).join("")}</div></fieldset>
+    <fieldset class="fset"><legend>Mis rutas</legend><div class="opciones">${Object.entries(ESTADOS).map(([v, t]) => op("estado", v, t, FILTRO.estado === v)).join("")}</div></fieldset>
+    <div class="pie-fijo"><button type="button" class="btn btn-3" id="f-limpiar">Quitar filtros</button><button type="button" class="btn btn-1" id="f-ver" data-cierra></button></div>`, "Filtros");
+  const contar = () => { const n = filtrar().length; $("#f-ver").textContent = n === 1 ? "Ver 1 ruta" : n ? `Ver ${n} rutas` : "No sale ninguna ruta"; $("#f-ver").disabled = !n; pintarResultados(); };
+  $("#fz").onchange = e => { FILTRO.zona = e.target.value; contar(); };
+  $$("#dlg [data-g]").forEach(b => b.onclick = () => { FILTRO[b.dataset.g] = b.dataset.v;
+    $$(`#dlg [data-g="${b.dataset.g}"]`).forEach(x => x.setAttribute("aria-pressed", x === b)); contar(); });
+  $$("#dlg [data-t]").forEach(b => b.onclick = () => { FILTRO[b.dataset.t] = !FILTRO[b.dataset.t]; b.setAttribute("aria-pressed", FILTRO[b.dataset.t]); contar(); });
+  $("#f-limpiar").onclick = () => { Object.assign(FILTRO, FILTRO_VACIO, {q: FILTRO.q}); cerrarVentana(true); pintarResultados(); abrirFiltros(); };
+  contar();
+}
 function pintarResultados(){
   store.set("senderos-filtro", FILTRO);
+  if (!$("#l-lista")) return;
   const L = ordenar(filtrar()), puestos = filtrosPuestos();
   $("#l-nf").textContent = puestos.length ? ` (${puestos.length})` : "";
-  $("#l-puestos").innerHTML = puestos.map(([k, t]) => `<button type="button" data-quita="${k}" aria-label="Quitar el filtro ${esc(t)}">${esc(t)}${ico("cerrar")}</button>`).join("");
-  $$("#l-puestos [data-quita]").forEach(b => b.onclick = () => { const k = b.dataset.quita; FILTRO[k] = FILTRO_VACIO[k]; pintarLista($("#main")); });
+  $("#l-puestos").innerHTML = puestos.map(([k, t]) => `<button type="button" data-quita="${k}" aria-label="${esc(t)}: quitar este filtro">${esc(t)}${ico("cerrar")}</button>`).join("");
+  $$("#l-puestos [data-quita]").forEach(b => b.onclick = () => { const k = b.dataset.quita; FILTRO[k] = FILTRO_VACIO[k]; pintarResultados(); $("#l-filtros").focus(); });
   $("#l-cuantas").textContent = L.length === R.length ? `${L.length} rutas` : L.length === 1 ? "1 ruta" : L.length ? `${L.length} rutas de ${R.length}` : "";
+  $("#l-mapa").hidden = !L.length;
   $("#l-lista").innerHTML = L.length ? L.map(r => tarjeta(r, "#rutas")).join("")
     : `<li class="vacio"><p>No hay ninguna ruta así.</p><button type="button" class="btn btn-2" id="l-todo">Quitar los filtros y la búsqueda</button></li>`;
   const t = $("#l-todo"); if (t) t.onclick = () => { Object.assign(FILTRO, FILTRO_VACIO); pintarLista($("#main")); };
 }
+const hayFiltros = () => filtrosPuestos().length > 0 || !!normal(FILTRO.q);
 
 /* ---------- Mapa de la provincia ---------- */
 // Proyección sencilla (equirectangular corregida a la latitud de Almería), la misma con la que se hizo datos/mapa.json
@@ -625,18 +637,45 @@ const proy = (lat, lng) => [(lng - MAPA.L0) * MAPA.c * MAPA.k, (MAPA.B1 - lat) *
 for (const r of R) if (r.lat != null){ [r.x, r.y] = proy(r.lat, r.lng); }
 const CON_PUNTO = R.filter(r => r.x != null);
 let VB = null, VER_MAPA = store.get("senderos-ver-mapa", ""), SEL = null;
+const VER_OPC = {"": "Todas", pendientes: "Sin hacer", quiero: "Las que quiero hacer", hechas: "Hechas", filtros: "Con mis filtros"};
+if (!(VER_MAPA in VER_OPC)) VER_MAPA = "";
 const ROTULOS = [
   ["Mar Mediterráneo", 36.66, -2.70, "mar"], ["GRANADA", 37.62, -3.16, "vec", "start"], ["MURCIA", 37.88, -1.60, "vec", "end"],
   ["Sierra Nevada", 37.11, -2.97, "z"], ["Filabres", 37.27, -2.48, "z"], ["Sierra de Gádor", 36.92, -2.74, "z"], ["Cabo de Gata", 36.80, -2.13, "z"], ["Los Vélez", 37.67, -2.17, "z"], ["Tabernas", 37.06, -2.36, "z"],
 ];
-function rutasMapa(){ return CON_PUNTO.filter(r => !VER_MAPA || (VER_MAPA === "pendientes" ? !hecha(r) : VER_MAPA === "hechas" ? hecha(r) : VER_MAPA === "quiero" ? quiero(r) : r.zona === VER_MAPA)); }
+function rutasMapa(){
+  if (VER_MAPA === "filtros"){ const ok = new Set(filtrar().map(r => r.id)); return CON_PUNTO.filter(r => ok.has(r.id)); }
+  return CON_PUNTO.filter(r => !VER_MAPA || (VER_MAPA === "pendientes" ? !hecha(r) : VER_MAPA === "hechas" ? hecha(r) : quiero(r)));
+}
+// Encuadre que deja a la vista unas rutas (o toda la provincia)
+function encuadre(L, minW = MAPA.W / 10){
+  if (!L.length) return [0, 0, MAPA.W, MAPA.H];
+  const xs = L.map(p => p.x), ys = L.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const w = Math.min(MAPA.W, Math.max((x1 - x0) * 1.6 + 80, ((y1 - y0) * 1.6 + 80) * MAPA.W / MAPA.H, minW)), h = w * MAPA.H / MAPA.W;
+  return [Math.min(MAPA.W - w, Math.max(0, (x0 + x1) / 2 - w / 2)), Math.min(MAPA.H - h, Math.max(0, (y0 + y1) / 2 - h / 2)), w, h];
+}
+// Desde la ficha: el mapa acercado a esa ruta, con su tarjeta
+function verEnMapa(r){
+  if (!rutasMapa().includes(r)) VER_MAPA = "";
+  store.set("senderos-ver-mapa", VER_MAPA);
+  SEL = r.id; VB = encuadre([r], MAPA.W / 3.5);
+  VB[1] = Math.min(MAPA.H - VB[3], Math.max(0, VB[1] + VB[3] * 0.18));   // la ruta, en la parte de arriba: abajo va su tarjeta
+  store.set("senderos-vb", VB);
+  desde = "#mapa"; store.set("senderos-desde", desde); ir("#mapa");
+}
+// Desde Rutas: las rutas que salen con los filtros puestos
+function verFiltradasEnMapa(){
+  VER_MAPA = hayFiltros() ? "filtros" : ""; store.set("senderos-ver-mapa", VER_MAPA);
+  SEL = null; VB = encuadre(rutasMapa(), MAPA.W / 6); store.set("senderos-vb", VB);
+  ir("#mapa");
+}
 function pintarMapa(m){
   const [ax, ay] = proy(36.8403, -2.4679);
-  m.innerHTML = `<section class="pantalla"><h1>Mapa</h1>
-    <p class="sub">Cada punto es la salida de una ruta. Toca uno para verla; los números son varias juntas (toca para acercar).</p>
-    <label class="campo" for="mapa-ver"><span>Ver</span><select id="mapa-ver">
-      <option value="">Todas las rutas</option><option value="pendientes">Las que no he hecho</option><option value="quiero">Las que quiero hacer</option><option value="hechas">Las que he hecho</option>
-      <optgroup label="Una zona">${ZONAS.map(z => `<option value="${esc(z)}">${esc(z)}</option>`).join("")}</optgroup></select></label>
+  if (VER_MAPA === "filtros" && !hayFiltros()) VER_MAPA = "";
+  const opc = Object.entries(VER_OPC).filter(([v]) => v !== "filtros" || hayFiltros());
+  m.innerHTML = `<section class="pantalla pantalla-mapa"><h1>Mapa</h1>
+    <p class="sub sub-1">Toca un punto para ver su ruta; un número son varias juntas.</p>
+    <div class="chips" role="group" aria-label="Qué rutas se ven">${opc.map(([v, t]) => `<button type="button" data-ver="${v}" aria-pressed="${VER_MAPA === v}">${esc(t)}${v === "filtros" ? ` (${filtrar().filter(r => r.x != null).length})` : ""}</button>`).join("")}</div>
     <div class="mapa-caja" id="mapa-caja">
       <svg id="mapa-svg" viewBox="0 0 ${MAPA.W} ${MAPA.H}" role="img" aria-label="Mapa de la provincia de Almería con la salida de cada ruta. Debajo está la lista de las rutas que se ven.">
         <defs><pattern id="olas" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 8h16" class="m-ola"/></pattern></defs>
@@ -646,12 +685,12 @@ function pintarMapa(m){
         <g class="m-rot" aria-hidden="true">${ROTULOS.map(([t, la, lo, c, an]) => { const [x, y] = proy(la, lo); return `<text class="${c}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${an || "middle"}">${esc(t)}</text>`; }).join("")}
           <circle class="m-ciudad" cx="${ax}" cy="${ay}" r="6"/><text class="ciudad" x="${ax + 10}" y="${ay + 22}">Almería</text></g>
         <g id="m-puntos"></g><g id="m-yo"></g></svg>
+      <div class="mapa-zoom" role="group" aria-label="Mover el mapa">
+        <button type="button" id="z-mas" aria-label="Acercar">${ico("mas")}</button><button type="button" id="z-menos" aria-label="Alejar">${ico("menos")}</button>
+        <button type="button" id="z-todo" aria-label="Ver toda la provincia">${ico("ampliar")}</button><button type="button" id="z-yo" aria-label="Dónde estoy">${ico("ubicacion")}</button></div>
+      <div class="mapa-sel" id="mapa-sel" aria-live="polite"></div>
     </div>
-    <div class="mapa-zoom" role="group" aria-label="Acercar o alejar el mapa">
-      <button type="button" id="z-mas">${ico("mas")}Acercar</button><button type="button" id="z-menos">${ico("menos")}Alejar</button>
-      <button type="button" id="z-todo">Toda la provincia</button><button type="button" id="z-yo">${ico("ubicacion")}Dónde estoy</button></div>
     <p class="ayuda" id="mapa-msg" aria-live="polite"></p>
-    <div id="mapa-sel" aria-live="polite"></div>
     <div class="leyenda">
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" class="lg-p"/></svg>Por hacer</span>
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" class="lg-h"/><path d="m6.5 11 3 3 6-6.5" class="lg-ck"/></svg>Hecha</span>
@@ -662,7 +701,6 @@ function pintarMapa(m){
     <details class="en-mapa"><summary id="mapa-n">Rutas que se ven en el mapa</summary><ul class="tarjetas" id="mapa-lista"></ul></details>
     <p class="credito">Límites provinciales: Code for America (click_that_hood, licencia MIT). Situación de las rutas: mapa de senderosdealmeria.es.</p>
   </section>`;
-  $("#mapa-ver").value = VER_MAPA;
   VB = store.get("senderos-vb", null) || [0, 0, MAPA.W, MAPA.H];
   puntosMapa(); gestosMapa(); pintarSel();
 }
@@ -722,8 +760,9 @@ function pintarYo(){
 function pintarSel(){
   const c = $("#mapa-sel"); if (!c) return;
   const r = SEL && RID[SEL];
-  c.innerHTML = r ? `<div class="sel-caja"><ul class="tarjetas">${tarjeta(r, "#mapa")}</ul><button type="button" class="btn btn-3" id="sel-x">Cerrar</button></div>` : "";
-  const x = $("#sel-x"); if (x) x.onclick = () => { SEL = null; pintarSel(); puntosMapa(); };
+  c.innerHTML = r ? `<ul class="tarjetas">${tarjeta(r, "#mapa")}</ul><button type="button" class="sel-x" id="sel-x" aria-label="Cerrar la ruta elegida">${ico("cerrar")}</button>` : "";
+  c.classList.toggle("con", !!r);
+  const x = $("#sel-x"); if (x) x.onclick = () => { SEL = null; pintarSel(); puntosMapa(); $("#mapa-svg").focus?.(); };
 }
 function gestosMapa(){
   const svg = $("#mapa-svg");
@@ -736,14 +775,11 @@ function gestosMapa(){
   }
   function zoom(f, cx, cy){ const [x, y] = cx == null ? [VB[0] + VB[2] / 2, VB[1] + VB[3] / 2] : aSvg(cx, cy);
     const nw = VB[2] / f; VB = [x - (x - VB[0]) / f, y - (y - VB[1]) / f, nw, nw * MAPA.H / MAPA.W]; limitar(); }
-  function acercarA(L){
-    if (!L.length){ VB = [0, 0, MAPA.W, MAPA.H]; return limitar(); }
-    const xs = L.map(p => p.x), ys = L.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const w = Math.max((x1 - x0) * 1.6 + 80, ((y1 - y0) * 1.6 + 80) * MAPA.W / MAPA.H, MAPA.W / 10);
-    VB = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - w * MAPA.H / MAPA.W / 2, w, w * MAPA.H / MAPA.W]; limitar();
-  }
-  $("#mapa-ver").onchange = e => { VER_MAPA = e.target.value; store.set("senderos-ver-mapa", VER_MAPA); SEL = null; pintarSel();
-    if (ZONAS.includes(VER_MAPA)) acercarA(rutasMapa()); else puntosMapa(); };
+  function acercarA(L){ VB = encuadre(L); limitar(); }
+  $$(".chips [data-ver]").forEach(b => b.onclick = () => { VER_MAPA = b.dataset.ver; store.set("senderos-ver-mapa", VER_MAPA);
+    $$(".chips [data-ver]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (SEL && !rutasMapa().some(r => r.id === SEL)){ SEL = null; pintarSel(); }
+    if (VER_MAPA === "filtros") acercarA(rutasMapa()); else puntosMapa(); });
   $("#z-mas").onclick = () => zoom(1.6); $("#z-menos").onclick = () => zoom(1 / 1.6); $("#z-todo").onclick = () => { VB = [0, 0, MAPA.W, MAPA.H]; limitar(); };
   $("#z-yo").onclick = async () => {
     const msg = $("#mapa-msg"); msg.textContent = "Buscando dónde estás…";
@@ -777,6 +813,7 @@ function gestosMapa(){
       const grupo = cerca.length ? gruposMapa.find(g => g.length > 1 && g.includes(cerca[0])) : null;
       if (grupo && VB[2] > MAPA.W / 10 * 1.05) acercarA(grupo);
       else if (cerca.length === 1 || (cerca.length && grupo == null)){ SEL = cerca[0].id; puntosMapa(); pintarSel(); }
+      else if (!cerca.length && SEL){ SEL = null; puntosMapa(); pintarSel(); }
       else if (cerca.length > 1) elegirCerca(cerca.slice(0, 8));
     }
   };
@@ -800,6 +837,13 @@ function pintarFicha(m, r){
     <h1>${esc(r.nombre)}</h1>
     <p class="sub">${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
     ${f ? `<figure class="foto-ficha"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
+    <div class="barra-ruta" role="group" aria-label="Acciones de la ruta">
+      ${r.lat != null ? `<button type="button" id="f-llegar">${ico("coche")}<span>Cómo llegar</span></button>` : ""}
+      ${r.wikiloc ? `<a href="${esc(r.wikiloc)}" target="_blank" rel="noopener">${ico("track")}<span>Track</span></a>` : ""}
+      ${r.lat != null ? `<button type="button" id="f-enmapa">${ico("mapa")}<span>En el mapa</span></button>` : ""}
+      <button type="button" id="f-off" aria-pressed="${sinConexion(r)}"${sinConexion(r) ? ' class="on"' : ""}>${ico("nube")}<span>${sinConexion(r) ? "Guardada" : "Sin conexión"}</span></button>
+    </div>
+    <p class="ayuda" id="f-off-msg" aria-live="polite">${sinConexion(r) ? "Guardada para usarla sin conexión: descripción, foto, mapa y perfil." : ""}</p>
     <div class="marcar">
       <button type="button" class="btn ${h ? "btn-1" : "btn-2"}" id="f-hecha" aria-pressed="${!!h}">${ico("check")}${h ? "Hecha" : "La he hecho"}</button>
       <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}${quiero(r) ? "En mi lista" : "La quiero hacer"}</button>
@@ -816,25 +860,16 @@ function pintarFicha(m, r){
       ${fila("casa", "Población más cercana", esc(r.poblacion || ""))}
       ${fila("mapa", "Mapa IGN", esc(r.ign || ""))}
     </div>
-    ${r.lat != null ? `<h2 class="seccion">Cómo llegar a la salida</h2>
-    <div class="enlaces">
-      ${IOS ? enlace(urlApple(r), "coche", "Abrir en Mapas de Apple", d != null ? `A ${nf(d, d < 10 ? 1 : 0)} km de ti en línea recta` : "") + enlace(urlGoogle(r), "coche", "Abrir en Google Maps", "")
-            : enlace(urlGoogle(r), "coche", "Abrir en Google Maps", d != null ? `A ${nf(d, d < 10 ? 1 : 0)} km de ti en línea recta` : "") + enlace(urlApple(r), "coche", "Abrir en Mapas de Apple", "")}
-    </div><p class="ayuda">El punto de salida es el del mapa de senderosdealmeria.es. Lee en la descripción cómo llegar y dónde aparcar.</p>` : ""}
     <h2 class="seccion">Para preparar la ruta</h2>
     <div class="enlaces">
       ${r.mapa ? boton("f-mapa", "mapa", "Mapa de la ruta", sinConexion(r) ? "Guardado para verlo sin conexión" : "Imagen de senderosdealmeria.es") : ""}
       ${r.perfil ? boton("f-perfil", "perfil", "Perfil de la ruta", "Las subidas y bajadas") : ""}
-      ${enlace(r.wikiloc, "track", "Track en Wikiloc", "Para seguirlo con el GPS o el móvil")}
       ${enlace(r.aemet, "tiempo", "El tiempo (AEMET)", "Previsión en el pueblo más cercano")}
       ${enlace(r.album, "fotos", "Álbum de fotos", "De senderosdealmeria.es")}
     </div>
-    <div class="offline">
-      <button type="button" class="btn ${sinConexion(r) ? "btn-1" : "btn-2"} btn-ancho" id="f-off" aria-pressed="${sinConexion(r)}">${ico("nube")}${sinConexion(r) ? "Guardada para usarla sin conexión" : "Guardar para usarla sin conexión"}</button>
-      <p class="ayuda" id="f-off-msg" aria-live="polite">${sinConexion(r) ? "La descripción, la foto, el mapa y el perfil están en el móvil. El track de Wikiloc hay que bajarlo en Wikiloc." : "Guarda la descripción, la foto, el mapa y el perfil, por si no hay cobertura en el monte."}</p>
-    </div>
     ${r.resumen ? `<h2 class="seccion">En pocas palabras</h2>${r.resumen.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}` : ""}
     <h2 class="seccion">Descripción</h2>
+    <nav class="indice" id="f-indice" aria-label="Apartados de la descripción" hidden></nav>
     <div class="texto" id="f-texto"><p class="ayuda">Cargando la descripción…</p></div>
     <div class="aviso-monte"><p><b>Antes de salir:</b> mira la previsión, lleva agua, el track en el móvil y el mapa, y avisa de tu ruta. Los senderos cambian: un camino puede estar cortado o mal señalizado. Esta información es orientativa.</p></div>
     <p class="credito">Texto, fotos, mapa y perfil: <a href="${esc(r.web)}" target="_blank" rel="noopener">Senderos de Almería</a> (senderosdealmeria.es), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. En la app se ha quitado el diseño de la web y se han ordenado los datos de la ficha.${r.fecha ? ` Publicada el ${esc(fechaTexto(r.fecha))}` : ""}${r.mod && r.fecha && r.mod > r.fecha ? `; actualizada el ${esc(fechaTexto(r.mod))}` : ""}.</p>
@@ -844,6 +879,8 @@ function pintarFicha(m, r){
   const ed = $("#f-editar"); if (ed) ed.onclick = () => marcarHecha(r);
   $("#f-quiero").onclick = () => { if (quiero(r)) delete S.q[r.id]; else S.q[r.id] = 1; guardar(); pintarFicha(m, r); $("#f-quiero").focus(); aviso(quiero(r) ? "☆ Añadida a las que quieres hacer." : "Quitada de las que quieres hacer."); };
   $("#f-off").onclick = () => sinConexion(r) ? quitarSinConexion(r) : guardarSinConexion(r);
+  const ll = $("#f-llegar"); if (ll) ll.onclick = () => comoLlegar(r);
+  const em = $("#f-enmapa"); if (em) em.onclick = () => verEnMapa(r);
   const mp = $("#f-mapa"); if (mp) mp.onclick = () => verImagen(r.mapa, "Mapa de " + r.nombre);
   const pf = $("#f-perfil"); if (pf) pf.onclick = () => verImagen(r.perfil, "Perfil de " + r.nombre);
   const cp = $("#f-compartir"); if (cp) cp.onclick = () => navigator.share({title: r.nombre, text: `${r.nombre} (${r.zona}) · ${[km(r), horas(r.horas)].filter(Boolean).join(" · ")}`, url: r.web}).catch(() => {});
@@ -862,9 +899,25 @@ async function cargarTexto(r){
     $$("img", c).forEach(i => { i.alt = i.alt || ""; i.onerror = () => { const fig = i.closest("figure"); (fig || i).classList.add("sin-img"); }; });
     const prim = c.querySelector("h2, h3, h4"); if (prim && /^descripci[oó]n/i.test(prim.textContent.trim()) && prim === c.firstElementChild) prim.remove();   // ya está el título «Descripción»
     $$("h2, h3, h4", c).forEach(h => { const n = document.createElement(h.tagName === "H2" ? "h3" : "h4"); n.innerHTML = h.innerHTML; h.replaceWith(n); });
+    // Índice de apartados (si hay al menos tres), para saltar a «Punto de partida», «Tramo final»…
+    const tit = $$("h3, h4", c).filter(h => h.textContent.trim().length > 1);
+    const ind = $("#f-indice");
+    if (ind && tit.length >= 3){
+      tit.forEach((h, i) => { h.id = "ap-" + i; h.tabIndex = -1; });
+      ind.innerHTML = `<p class="ind-t">En esta descripción</p><div class="chips chips-ind">${tit.map((h, i) => `<button type="button" data-ap="${i}">${esc(h.textContent.trim().replace(/^descripci[oó]n de la ruta\s*/i, "").slice(0, 60))}</button>`).join("")}</div>`;
+      ind.hidden = false;
+      $$("[data-ap]", ind).forEach(b => b.onclick = () => { const h = $("#ap-" + b.dataset.ap); h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); h.focus({preventScroll: true}); });
+    }
   } catch(e){
     c.innerHTML = `<p>No se ha podido cargar la descripción${navigator.onLine === false ? " porque no hay conexión" : ""}. ${sinConexion(r) ? "" : "Guarda la ruta para usarla sin conexión la próxima vez."}</p><p><a href="${esc(r.web)}" target="_blank" rel="noopener">Leerla en senderosdealmeria.es</a></p>`;
   }
+}
+function comoLlegar(r){
+  const d = aMiKm(r);
+  const a = (u, t) => `<a class="enl" href="${esc(u)}" target="_blank" rel="noopener">${ico("coche")}<span><b>${t}</b></span>${ico("sigue", "fl")}</a>`;
+  ventana(`<h2>Cómo llegar a la salida</h2><p class="sub">${esc(r.nombre)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km de ti en línea recta` : ""}</p>
+    <div class="enlaces">${IOS ? a(urlApple(r), "Abrir en Mapas de Apple") + a(urlGoogle(r), "Abrir en Google Maps") : a(urlGoogle(r), "Abrir en Google Maps") + a(urlApple(r), "Abrir en Mapas de Apple")}</div>
+    <p class="ayuda">El punto de salida es el del mapa de senderosdealmeria.es. En la descripción de la ruta se explica cómo llegar y dónde aparcar.</p>`, "Cómo llegar");
 }
 function verImagen(url, titulo){
   ventana(`<h2>${esc(titulo)}</h2><div class="visor"><img src="${esc(url)}" alt="${esc(titulo)}" onerror="this.parentNode.innerHTML='<p>No se puede ver ahora (¿sin conexión?). Guarda la ruta para usarla sin conexión.</p>'"></div>

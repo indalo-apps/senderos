@@ -9,6 +9,13 @@ function pintarFicha(m, r){
     <h1>${esc(r.nombre)}</h1>
     <p class="sub">${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
     ${f ? `<figure class="foto-ficha"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
+    <div class="barra-ruta" role="group" aria-label="Acciones de la ruta">
+      ${r.lat != null ? `<button type="button" id="f-llegar">${ico("coche")}<span>Cómo llegar</span></button>` : ""}
+      ${r.wikiloc ? `<a href="${esc(r.wikiloc)}" target="_blank" rel="noopener">${ico("track")}<span>Track</span></a>` : ""}
+      ${r.lat != null ? `<button type="button" id="f-enmapa">${ico("mapa")}<span>En el mapa</span></button>` : ""}
+      <button type="button" id="f-off" aria-pressed="${sinConexion(r)}"${sinConexion(r) ? ' class="on"' : ""}>${ico("nube")}<span>${sinConexion(r) ? "Guardada" : "Sin conexión"}</span></button>
+    </div>
+    <p class="ayuda" id="f-off-msg" aria-live="polite">${sinConexion(r) ? "Guardada para usarla sin conexión: descripción, foto, mapa y perfil." : ""}</p>
     <div class="marcar">
       <button type="button" class="btn ${h ? "btn-1" : "btn-2"}" id="f-hecha" aria-pressed="${!!h}">${ico("check")}${h ? "Hecha" : "La he hecho"}</button>
       <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}${quiero(r) ? "En mi lista" : "La quiero hacer"}</button>
@@ -25,25 +32,16 @@ function pintarFicha(m, r){
       ${fila("casa", "Población más cercana", esc(r.poblacion || ""))}
       ${fila("mapa", "Mapa IGN", esc(r.ign || ""))}
     </div>
-    ${r.lat != null ? `<h2 class="seccion">Cómo llegar a la salida</h2>
-    <div class="enlaces">
-      ${IOS ? enlace(urlApple(r), "coche", "Abrir en Mapas de Apple", d != null ? `A ${nf(d, d < 10 ? 1 : 0)} km de ti en línea recta` : "") + enlace(urlGoogle(r), "coche", "Abrir en Google Maps", "")
-            : enlace(urlGoogle(r), "coche", "Abrir en Google Maps", d != null ? `A ${nf(d, d < 10 ? 1 : 0)} km de ti en línea recta` : "") + enlace(urlApple(r), "coche", "Abrir en Mapas de Apple", "")}
-    </div><p class="ayuda">El punto de salida es el del mapa de senderosdealmeria.es. Lee en la descripción cómo llegar y dónde aparcar.</p>` : ""}
     <h2 class="seccion">Para preparar la ruta</h2>
     <div class="enlaces">
       ${r.mapa ? boton("f-mapa", "mapa", "Mapa de la ruta", sinConexion(r) ? "Guardado para verlo sin conexión" : "Imagen de senderosdealmeria.es") : ""}
       ${r.perfil ? boton("f-perfil", "perfil", "Perfil de la ruta", "Las subidas y bajadas") : ""}
-      ${enlace(r.wikiloc, "track", "Track en Wikiloc", "Para seguirlo con el GPS o el móvil")}
       ${enlace(r.aemet, "tiempo", "El tiempo (AEMET)", "Previsión en el pueblo más cercano")}
       ${enlace(r.album, "fotos", "Álbum de fotos", "De senderosdealmeria.es")}
     </div>
-    <div class="offline">
-      <button type="button" class="btn ${sinConexion(r) ? "btn-1" : "btn-2"} btn-ancho" id="f-off" aria-pressed="${sinConexion(r)}">${ico("nube")}${sinConexion(r) ? "Guardada para usarla sin conexión" : "Guardar para usarla sin conexión"}</button>
-      <p class="ayuda" id="f-off-msg" aria-live="polite">${sinConexion(r) ? "La descripción, la foto, el mapa y el perfil están en el móvil. El track de Wikiloc hay que bajarlo en Wikiloc." : "Guarda la descripción, la foto, el mapa y el perfil, por si no hay cobertura en el monte."}</p>
-    </div>
     ${r.resumen ? `<h2 class="seccion">En pocas palabras</h2>${r.resumen.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}` : ""}
     <h2 class="seccion">Descripción</h2>
+    <nav class="indice" id="f-indice" aria-label="Apartados de la descripción" hidden></nav>
     <div class="texto" id="f-texto"><p class="ayuda">Cargando la descripción…</p></div>
     <div class="aviso-monte"><p><b>Antes de salir:</b> mira la previsión, lleva agua, el track en el móvil y el mapa, y avisa de tu ruta. Los senderos cambian: un camino puede estar cortado o mal señalizado. Esta información es orientativa.</p></div>
     <p class="credito">Texto, fotos, mapa y perfil: <a href="${esc(r.web)}" target="_blank" rel="noopener">Senderos de Almería</a> (senderosdealmeria.es), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. En la app se ha quitado el diseño de la web y se han ordenado los datos de la ficha.${r.fecha ? ` Publicada el ${esc(fechaTexto(r.fecha))}` : ""}${r.mod && r.fecha && r.mod > r.fecha ? `; actualizada el ${esc(fechaTexto(r.mod))}` : ""}.</p>
@@ -53,6 +51,8 @@ function pintarFicha(m, r){
   const ed = $("#f-editar"); if (ed) ed.onclick = () => marcarHecha(r);
   $("#f-quiero").onclick = () => { if (quiero(r)) delete S.q[r.id]; else S.q[r.id] = 1; guardar(); pintarFicha(m, r); $("#f-quiero").focus(); aviso(quiero(r) ? "☆ Añadida a las que quieres hacer." : "Quitada de las que quieres hacer."); };
   $("#f-off").onclick = () => sinConexion(r) ? quitarSinConexion(r) : guardarSinConexion(r);
+  const ll = $("#f-llegar"); if (ll) ll.onclick = () => comoLlegar(r);
+  const em = $("#f-enmapa"); if (em) em.onclick = () => verEnMapa(r);
   const mp = $("#f-mapa"); if (mp) mp.onclick = () => verImagen(r.mapa, "Mapa de " + r.nombre);
   const pf = $("#f-perfil"); if (pf) pf.onclick = () => verImagen(r.perfil, "Perfil de " + r.nombre);
   const cp = $("#f-compartir"); if (cp) cp.onclick = () => navigator.share({title: r.nombre, text: `${r.nombre} (${r.zona}) · ${[km(r), horas(r.horas)].filter(Boolean).join(" · ")}`, url: r.web}).catch(() => {});
@@ -71,9 +71,25 @@ async function cargarTexto(r){
     $$("img", c).forEach(i => { i.alt = i.alt || ""; i.onerror = () => { const fig = i.closest("figure"); (fig || i).classList.add("sin-img"); }; });
     const prim = c.querySelector("h2, h3, h4"); if (prim && /^descripci[oó]n/i.test(prim.textContent.trim()) && prim === c.firstElementChild) prim.remove();   // ya está el título «Descripción»
     $$("h2, h3, h4", c).forEach(h => { const n = document.createElement(h.tagName === "H2" ? "h3" : "h4"); n.innerHTML = h.innerHTML; h.replaceWith(n); });
+    // Índice de apartados (si hay al menos tres), para saltar a «Punto de partida», «Tramo final»…
+    const tit = $$("h3, h4", c).filter(h => h.textContent.trim().length > 1);
+    const ind = $("#f-indice");
+    if (ind && tit.length >= 3){
+      tit.forEach((h, i) => { h.id = "ap-" + i; h.tabIndex = -1; });
+      ind.innerHTML = `<p class="ind-t">En esta descripción</p><div class="chips chips-ind">${tit.map((h, i) => `<button type="button" data-ap="${i}">${esc(h.textContent.trim().replace(/^descripci[oó]n de la ruta\s*/i, "").slice(0, 60))}</button>`).join("")}</div>`;
+      ind.hidden = false;
+      $$("[data-ap]", ind).forEach(b => b.onclick = () => { const h = $("#ap-" + b.dataset.ap); h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); h.focus({preventScroll: true}); });
+    }
   } catch(e){
     c.innerHTML = `<p>No se ha podido cargar la descripción${navigator.onLine === false ? " porque no hay conexión" : ""}. ${sinConexion(r) ? "" : "Guarda la ruta para usarla sin conexión la próxima vez."}</p><p><a href="${esc(r.web)}" target="_blank" rel="noopener">Leerla en senderosdealmeria.es</a></p>`;
   }
+}
+function comoLlegar(r){
+  const d = aMiKm(r);
+  const a = (u, t) => `<a class="enl" href="${esc(u)}" target="_blank" rel="noopener">${ico("coche")}<span><b>${t}</b></span>${ico("sigue", "fl")}</a>`;
+  ventana(`<h2>Cómo llegar a la salida</h2><p class="sub">${esc(r.nombre)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km de ti en línea recta` : ""}</p>
+    <div class="enlaces">${IOS ? a(urlApple(r), "Abrir en Mapas de Apple") + a(urlGoogle(r), "Abrir en Google Maps") : a(urlGoogle(r), "Abrir en Google Maps") + a(urlApple(r), "Abrir en Mapas de Apple")}</div>
+    <p class="ayuda">El punto de salida es el del mapa de senderosdealmeria.es. En la descripción de la ruta se explica cómo llegar y dónde aparcar.</p>`, "Cómo llegar");
 }
 function verImagen(url, titulo){
   ventana(`<h2>${esc(titulo)}</h2><div class="visor"><img src="${esc(url)}" alt="${esc(titulo)}" onerror="this.parentNode.innerHTML='<p>No se puede ver ahora (¿sin conexión?). Guarda la ruta para usarla sin conexión.</p>'"></div>

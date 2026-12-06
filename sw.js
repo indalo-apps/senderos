@@ -5,12 +5,12 @@
 // - Fotos de portada (fotos/*.webp): caché aparte que no se borra al actualizar. Solo se guardan las respuestas buenas.
 // - Textos de las rutas (textos/*.html): se sirven al momento desde la caché y se ponen al día por detrás (así se leen sin cobertura).
 // - Mapas, perfiles y fotos de senderosdealmeria.es: solo se guardan los de las rutas que se guardan «para sin conexión» (lo hace la app).
-const CACHE = "senderos-1.0.1";
+const CACHE = "senderos-1.1";
 const FOTOS = "senderos-fotos-1";
 const TEXTOS = "senderos-textos-1";
 const WEB = "senderos-web-1";
 const GUARDAR = [FOTOS, TEXTOS, WEB];
-const ARCHIVOS = ["index.html","app.ea08aadf.css","datos.c29b9631.js","app.8c161946.js"];
+const ARCHIVOS = ["index.html","app.6d140724.css","datos.c29b9631.js","app.19f0928d.js"];
 const ICONOS = ["manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-152.png", "icon-167.png", "icon-maskable-512.png", "favicon-32.png"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
