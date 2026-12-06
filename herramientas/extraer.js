@@ -176,6 +176,7 @@ function franja(km){ return km == null ? null : km < 5 ? "paseo" : km <= 15 ? "c
 // ---- Todo junto
 // pages, posts: lo que da /wp-json/wp/v2/{pages,posts}; cats: /categories; embed: HTML de My Maps
 function extraer({pages, posts, cats, embed}){
+  posts = posts.slice();
   const porId = new Map(pages.map(p => [p.id, p]));
   const catPorId = new Map(cats.map(c => [c.id, c]));
   const puntos = puntosMyMaps(embed);
@@ -184,35 +185,40 @@ function extraer({pages, posts, cats, embed}){
   const usados = new Set();
   // qué entrada enlaza a cada página (por data-id, por la dirección completa o por el último tramo de la dirección)
   const pagPorSlug = new Map(pages.map(p => [p.slug, p]));
-  const postPorPagina = new Map();
-  for (const p of posts){
-    const h = p.content.rendered;
-    for (const m of h.matchAll(/data-id="(\d+)"/g)){ const id = +m[1]; if (porId.has(id) && !postPorPagina.has(id)) postPorPagina.set(id, p); }
-    for (const m of h.matchAll(/href="([^"]+)"/g)){
-      const u = des(m[1]); if (!/senderosdealmeria\.es|^\//.test(u)) continue;
-      const pid = (u.match(/[?&]page_id=(\d+)/) || [])[1];
-      const pg = pid ? porId.get(+pid) : pagPorSlug.get(slugUrl(u));
-      if (pg && pg.parent && !postPorPagina.has(pg.id)) postPorPagina.set(pg.id, p);
-    }
-  }
-  // emparejado aproximado (erratas en los nombres): por palabras comunes del nombre de la dirección
+  const pagPorSlug2 = pagPorSlug;
+  // Solo cuentan las entradas que hablan de una ruta (las recopilatorias, «General», enlazan a muchas)
+  const enlazadas = p => { const s = new Set(); const h = p.content.rendered;
+    for (const m of h.matchAll(/data-id="(\d+)"/g)) if (porId.has(+m[1])) s.add(+m[1]);
+    for (const m of h.matchAll(/href="([^"]+)"/g)){ const u = des(m[1]); if (!/senderosdealmeria\.es|^\//.test(u)) continue;
+      const pid = (u.match(/[?&]page_id=(\d+)/) || [])[1]; const pg = pid ? porId.get(+pid) : pagPorSlug2.get(slugUrl(u)); if (pg && pg.parent) s.add(pg.id); }
+    return s; };
+  posts = posts.filter(p => !p.categories.includes(6) && enlazadas(p).size <= 3);
+  // emparejado entrada ↔ página, de uno en uno y empezando por el más seguro: enlace + nombre parecido > enlace > solo nombre parecido (erratas)
   const pal = t => new Set(normal(t).split(" ").filter(w => w.length > 2 && !/^(sendero|senda|ruta|subida|del|las|los|por|pra|sla|de)$/.test(w)));
   const parecido = (a, b) => { const A = pal(a), B = pal(b); if (!A.size || !B.size) return 0; let c = 0; for (const w of A) if (B.has(w)) c++; return c / Math.max(A.size, B.size); };
-  const postsLibres = () => posts.filter(p => ![...postPorPagina.values()].includes(p) && !p.categories.includes(6));
+  const candidatas = [];
+  const rutasPag = pages.filter(p => p.parent);
+  for (const p of posts){
+    const enl = enlazadas(p);
+    for (const pg of rutasPag){
+      const par = Math.max(parecido(p.slug.replace(/-/g, " "), pg.slug.replace(/-/g, " ")), parecido(sinTags(p.title.rendered), sinTags(pg.title.rendered)));
+      const v = (enl.has(pg.id) ? 1 : 0) + par;
+      if (enl.has(pg.id) || par >= 0.6) candidatas.push([v, p, pg]);
+    }
+  }
+  candidatas.sort((x, y) => y[0] - x[0]);
+  const postPorPagina = new Map(), postUsado = new Set();
+  for (const [, p, pg] of candidatas) if (!postPorPagina.has(pg.id) && !postUsado.has(p)){ postPorPagina.set(pg.id, p); postUsado.add(p); }
   const rutas = [], textos = {}, avisos = [];
   for (const pg of pages){
+    if (!pg.parent) continue;                                      // portada y páginas de zona
     const html = pg.content.rendered;
     const fi = ficha(html);
     if (fi.km == null && fi.horas == null && fi.desnivel == null) continue;   // no es una ruta (portada, zona, página de mapa…)
     const padre = porId.get(pg.parent);
     let zonaSlug = padre ? padre.slug : "otras-zonas";
     for (let a = padre, n = 0; a && n < 4; a = porId.get(a.parent), n++) if (ZONAS[a.slug]){ zonaSlug = a.slug; break; }
-    let post = postPorPagina.get(pg.id) || posts.find(p => slugUrl(p.link) === pg.slug) || posts.find(p => normal(sinTags(p.title.rendered)) === normal(sinTags(pg.title.rendered)));
-    if (!post){
-      let mejor = null, pm = 0;
-      for (const p of postsLibres()){ const v = Math.max(parecido(p.slug.replace(/-/g, " "), pg.slug.replace(/-/g, " ")), parecido(sinTags(p.title.rendered), sinTags(pg.title.rendered))); if (v > pm){ pm = v; mejor = p; } }
-      if (mejor && pm >= 0.6){ post = mejor; postPorPagina.set(pg.id, mejor); }
-    }
+    const post = postPorPagina.get(pg.id);
     const cs = post ? post.categories.map(id => catPorId.get(id)).filter(Boolean) : [];
     const slugs = new Set(cs.map(c => c.slug));
     const comarcas = cs.filter(c => catPorId.get(c.parent) && catPorId.get(c.parent).slug === "por-zonas").map(c => sinTags(c.name));
@@ -224,7 +230,7 @@ function extraer({pages, posts, cats, embed}){
       .filter(Boolean).map(u => abs(des(u)).replace(/\?.*$/, "")).filter(u => /\/wp-content\/uploads\//.test(u) && !/mapa|perfil|croquis|\/2015\/01\/|track/i.test(u.split("/").pop()));
     const parrafos = h => [...String(h || "").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => sinTags(m[1]));
     const resumen = post ? parrafos(post.content.rendered).filter(l => !/^ver (la )?descripci|recuerda que nos puedes seguir/i.test(l) && l.length > 40).slice(0, 3).join("\n") : "";
-    const nombre = post ? sinTags(post.title.rendered) : titulo(pg.title.rendered);
+    const nombre = titulo(pg.title.rendered);
     const r = {
       id: pg.id, slug: pg.slug, nombre,
       zona: ZONAS[zonaSlug] || "Otras zonas", zonaSlug: ZONAS[zonaSlug] ? zonaSlug : "otras-zonas",

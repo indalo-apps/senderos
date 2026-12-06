@@ -1,42 +1,15 @@
-2026-12-06 · 85 rutas · 104 puntos en el mapa · 85 fotos nuevas · 85 textos cambiados
-nuevas: 85 · quitadas: 0 · con datos cambiados: 0
+2026-12-06 · 105 rutas · 104 puntos en el mapa · 0 fotos nuevas · 0 textos cambiados
+nuevas: 0 · quitadas: 0 · con datos cambiados: 37
 · sin punto en el mapa: Aldeire – Los Canos
 · sin entrada (categorías): Aldeire – Los Canos
-· sin punto en el mapa: Sierra de María – Los Vélez
-· sin entrada (categorías): Sierra de María – Los Vélez
-· sin punto en el mapa: Cabo de Gata
-· sin entrada (categorías): Cabo de Gata
-· sin punto en el mapa: Otras Zonas
-· sin entrada (categorías): Otras Zonas
-· sin punto en el mapa: Sierra de los Filabres
-· sin entrada (categorías): Sierra de los Filabres
-· sin punto en el mapa: Sierra de Gádor
-· sin entrada (categorías): Sierra de Gádor
-· sin punto en el mapa: Sierra Nevada
-· sin entrada (categorías): Sierra Nevada
-· repetida (se omite): Uleila del Campo – Cerro de Monteagud · https://senderosdealmeria.es/sierra-de-gador/la-puente-de-alhama-de-almeria/
-· repetida (se omite): Rutas de senderismo de almendros en flor en Almería · https://senderosdealmeria.es/sierra-de-los-filabres/de-bacares-al-barrancon-pr-a-454/
-· repetida (se omite): Rutas de senderismo de almendros en flor en Almería · https://senderosdealmeria.es/sierra-de-gador/sendero-de-la-igualdad-sl-a-296/
-· repetida (se omite): Rutas de senderismo de almendros en flor en Almería · https://senderosdealmeria.es/sierra-de-gador/fuente-del-lentisco-sl-a-196/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/camino-del-nacimiento-medias-fanegas-sl-a-172/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/tejar-llanillo-del-majuelo-sl-a-42/
-· repetida (se omite): Rutas de senderismo de almendros en flor en Almería · https://senderosdealmeria.es/sierra-de-los-filabres/almendros-en-flor-de-lubrin/
-· repetida (se omite): Rutas de senderismo de almendros en flor en Almería · https://senderosdealmeria.es/sierra-de-los-filabres/atalayon-sl-a-61/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/alcolea-guarros/
-· repetida (se omite): Rutas de senderismo de almendros en flor en Almería · https://senderosdealmeria.es/sierra-de-los-filabres/el-carrascal-pr-a-362/
-· repetida (se omite): Rutas de senderismo de almendros en flor en Almería · https://senderosdealmeria.es/sierra-de-maria-los-velez/la-umbria-del-maimon/
-· repetida (se omite): Rutas de senderismo de almendros en flor en Almería · https://senderosdealmeria.es/sierra-de-los-filabres/circular-de-tahal-pr-a-121/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/sendero-rio-molinos-sl-a-148/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/ruta-de-los-molinos/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/sendero-cortijo-rosal/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/las-acequias-del-rio-sl-a-181/
-· repetida (se omite): Los cinco senderos de Almería que han despertado más interés en 2016 · https://senderosdealmeria.es/otras-zonas/rio-aguas/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-de-los-filabres/barranco-de-las-morcillas/
-· repetida (se omite): Los cinco senderos de Almería que han despertado más interés en 2016 · https://senderosdealmeria.es/sierra-nevada/sendero-de-almocita-pr-a-360-almocita-las-canales-padules-beires/
-· repetida (se omite): Senda Minera de Lucainena (SL-A 62) · https://senderosdealmeria.es/otras-zonas/via-verde-de-lucainena-de-las-torres/
-· repetida (se omite): Las rutas de Senderosdealmería.es más visitadas del 2012 · https://senderosdealmeria.es/cabo-de-gata/agua-amarga-las-negras/
-· repetida (se omite): Los cinco senderos de Almería que han despertado más interés en 2016 · https://senderosdealmeria.es/otras-zonas/sendero-del-desierto-pr-a-269/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/sendero-del-aguadero-pr-a-37/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-de-los-filabres/senda-de-las-menas/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/subida-a-ubeire/
-· repetida (se omite): Senderos por Almería en otoño · https://senderosdealmeria.es/sierra-nevada/bayarcal-puerto-de-la-ragua-gr-7gr-140/
+· sin entrada (categorías): Playazo de Rodalquilar- Cerro de los Lobos
+· sin entrada (categorías): Alcolea – Guarros
+· sin entrada (categorías): Pinar de la Muela y Hoya de Taibena
+· sin entrada (categorías): Las Menas – Pozo de las Nieves
+· sin entrada (categorías): Sendero de Monterrey (PR-A 35)
+· sin entrada (categorías): La Jairola – El Castillejo (PR-A 303)
+· sin entrada (categorías): Sendero de la Molata (SL-A 102)
+· sin entrada (categorías): Sendero del Cortijo del Rosal
+· sin entrada (categorías): Sendero de los Genoveses
+· sin entrada (categorías): Barranco de los Cazadores (Sendero PR-A 359 los Barranquillos)
+· sin entrada (categorías): Senda de la Hidroeléctrica (PR-A 36)
