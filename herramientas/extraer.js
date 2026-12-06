@@ -114,6 +114,7 @@ function enlaces(html){
     else if (!e.mapaImg && (/^mapa/.test(fichero) || /^mapa/.test(alt)) && !/uploads\/20\d\d\/\d\d\/mapa\.png$/.test(src) && !/2015\/01\/mapa/.test(src)) e.mapaImg = abs(src);
   }
   if (!e.mapa && e.mapaImg) e.mapa = e.mapaImg.replace(/-\d+x\d+(\.\w+)$/, "$1");
+  for (const k of Object.keys(e)) e[k] = e[k].replace(/^http:\/\//, "https://");
   return e;
 }
 const abs = u => u.startsWith("/") ? "https://senderosdealmeria.es" + u : u.replace(/^http:\/\//, "https://");
@@ -227,7 +228,7 @@ function extraer({pages, posts, cats, embed}){
     if (pt) usados.add(pt);
     // foto de portada: la destacada de la entrada; si no, la primera foto de la entrada o de la página que no sea mapa ni perfil
     const fotos = [post && post.jetpack_featured_media_url, ...[post && post.content.rendered, html].flatMap(h => [...String(h || "").matchAll(/<img\b[^>]*\ssrc="([^"]+)"/gi)].map(m => m[1]))]
-      .filter(Boolean).map(u => abs(des(u)).replace(/\?.*$/, "")).filter(u => /\/wp-content\/uploads\//.test(u) && !/mapa|perfil|croquis|\/2015\/01\/|track/i.test(u.split("/").pop()));
+      .filter(Boolean).map(u => abs(des(u)).replace(/\?.*$/, "")).filter(u => /\/wp-content\/uploads\//.test(u) && !/\/2015\/01\/|\/2020\/10\//.test(u) && !/mapa|perfil|croquis|track|icono|logo/i.test(u.split("/").pop()) && !/\.gif$/i.test(u));
     const parrafos = h => [...String(h || "").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => sinTags(m[1]));
     const resumen = post ? parrafos(post.content.rendered).filter(l => !/^ver (la )?descripci|recuerda que nos puedes seguir/i.test(l) && l.length > 40).slice(0, 3).join("\n") : "";
     const nombre = titulo(pg.title.rendered);
@@ -240,7 +241,7 @@ function extraer({pages, posts, cats, embed}){
       ninos: slugs.has("apta-ninos"), rio: slugs.has("junto-a-un-rio"), mar: slugs.has("junto-al-mar"), cine: slugs.has("escenarios-de-peliculas"),
       lat: pt ? +pt.lat.toFixed(5) : null, lng: pt ? +pt.lng.toFixed(5) : null,
       ...en,
-      foto: fotos[0] || null,
+      foto: fotos[0] || null, fotos: [...new Set(fotos)].slice(0, 6),
       resumen,
       web: pg.link, entrada: post ? post.link : null,
       fecha: (post ? post.date : pg.modified || "").slice(0, 10), mod: (pg.modified || "").slice(0, 10),

@@ -63,20 +63,30 @@ async function todo(tipo, campos){
   const indice = fs.existsSync(indiceF) ? JSON.parse(fs.readFileSync(indiceF, "utf8")) : {};
   let sharp = null; try { sharp = require("sharp"); } catch (e){ if (!SIN_RED) console.warn("AVISO: falta sharp; no se hacen fotos"); }
   let nuevasF = 0;
+  // Una foto vale si es una foto de verdad: al menos 300 px de ancho y sin formas raras (iconos, perfiles alargados)
+  const vale = m => m.width >= 300 && m.height >= 200 && m.width / m.height < 2.6 && m.height / m.width < 2.6;
   for (const r of rutas){
-    const prev = indice[r.id];
-    if (r.foto && sharp && !SIN_RED && (!prev || prev.url !== r.foto || !fs.existsSync(R(`fotos/${r.id}-480.webp`)))){
-      try {
-        const bin = await pedir(r.foto, "bin");
-        const img = sharp(bin).rotate();
-        const meta = await img.metadata();
-        for (const w of [480, 960]) await sharp(bin).rotate().resize({width: w, withoutEnlargement: true}).webp({quality: w === 480 ? 70 : 72}).toFile(R(`fotos/${r.id}-${w}.webp`));
-        const an = meta.autoOrient ? meta.autoOrient.width : meta.width, al = meta.autoOrient ? meta.autoOrient.height : meta.height;
-        indice[r.id] = {url: r.foto, an, al}; nuevasF++;
-      } catch (e){ avisos.push("foto que no se puede bajar: " + r.nombre + " (" + e.message + ")"); }
+    const prev = indice[r.id], cand = r.fotos || (r.foto ? [r.foto] : []);
+    delete r.fotos;
+    const yaVale = prev && cand.includes(prev.url) && prev.an >= 300 && fs.existsSync(R(`fotos/${r.id}-480.webp`));
+    if (yaVale) r.foto = prev.url;
+    else if (cand.length && sharp && !SIN_RED){
+      let hecha = false;
+      for (const url of cand){
+        try {
+          const bin = await pedir(url, "bin");
+          const meta = await sharp(bin).rotate().metadata();
+          const an = meta.autoOrient ? meta.autoOrient.width : meta.width, al = meta.autoOrient ? meta.autoOrient.height : meta.height;
+          if (!vale({width: an, height: al})) continue;
+          for (const w of [480, 960]) await sharp(bin).rotate().resize({width: w, withoutEnlargement: true}).webp({quality: w === 480 ? 70 : 72}).toFile(R(`fotos/${r.id}-${w}.webp`));
+          indice[r.id] = {url, an, al}; r.foto = url; nuevasF++; hecha = true; break;
+        } catch (e){}
+      }
+      if (!hecha){ avisos.push("sin foto que valga: " + r.nombre); delete indice[r.id]; }
     }
     const f = indice[r.id];
-    if (f && fs.existsSync(R(`fotos/${r.id}-480.webp`))){ r.f = 1; r.fa = Math.round(f.an / f.al * 100) / 100; }
+    if (f && f.an >= 300 && fs.existsSync(R(`fotos/${r.id}-480.webp`)) && (SIN_RED ? cand.includes(f.url) : true)){ r.f = 1; r.fa = Math.round(f.an / f.al * 100) / 100; r.foto = f.url; }
+    else { delete r.f; delete r.fa; }
   }
   fs.writeFileSync(indiceF, JSON.stringify(indice, null, 0).replace(/},"/g, '},\n"'));
 
