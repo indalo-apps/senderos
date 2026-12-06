@@ -195,6 +195,10 @@ function extraer({pages, posts, cats, embed}){
       if (pg && pg.parent && !postPorPagina.has(pg.id)) postPorPagina.set(pg.id, p);
     }
   }
+  // emparejado aproximado (erratas en los nombres): por palabras comunes del nombre de la dirección
+  const pal = t => new Set(normal(t).split(" ").filter(w => w.length > 2 && !/^(sendero|senda|ruta|subida|del|las|los|por|pra|sla|de)$/.test(w)));
+  const parecido = (a, b) => { const A = pal(a), B = pal(b); if (!A.size || !B.size) return 0; let c = 0; for (const w of A) if (B.has(w)) c++; return c / Math.max(A.size, B.size); };
+  const postsLibres = () => posts.filter(p => ![...postPorPagina.values()].includes(p) && !p.categories.includes(6));
   const rutas = [], textos = {}, avisos = [];
   for (const pg of pages){
     const html = pg.content.rendered;
@@ -203,7 +207,12 @@ function extraer({pages, posts, cats, embed}){
     const padre = porId.get(pg.parent);
     let zonaSlug = padre ? padre.slug : "otras-zonas";
     for (let a = padre, n = 0; a && n < 4; a = porId.get(a.parent), n++) if (ZONAS[a.slug]){ zonaSlug = a.slug; break; }
-    const post = postPorPagina.get(pg.id) || posts.find(p => slugUrl(p.link) === pg.slug) || posts.find(p => normal(sinTags(p.title.rendered)) === normal(sinTags(pg.title.rendered)));
+    let post = postPorPagina.get(pg.id) || posts.find(p => slugUrl(p.link) === pg.slug) || posts.find(p => normal(sinTags(p.title.rendered)) === normal(sinTags(pg.title.rendered)));
+    if (!post){
+      let mejor = null, pm = 0;
+      for (const p of postsLibres()){ const v = Math.max(parecido(p.slug.replace(/-/g, " "), pg.slug.replace(/-/g, " ")), parecido(sinTags(p.title.rendered), sinTags(pg.title.rendered))); if (v > pm){ pm = v; mejor = p; } }
+      if (mejor && pm >= 0.6){ post = mejor; postPorPagina.set(pg.id, mejor); }
+    }
     const cs = post ? post.categories.map(id => catPorId.get(id)).filter(Boolean) : [];
     const slugs = new Set(cs.map(c => c.slug));
     const comarcas = cs.filter(c => catPorId.get(c.parent) && catPorId.get(c.parent).slug === "por-zonas").map(c => sinTags(c.name));
@@ -238,6 +247,12 @@ function extraer({pages, posts, cats, embed}){
     if (!post) avisos.push("sin entrada (categorías): " + r.nombre);
   }
   for (const p of puntos) if (!usados.has(p)) avisos.push("punto del mapa sin ruta: " + p.nombre);
+  // rutas repetidas (la web tiene algunas páginas duplicadas): se queda la que tiene entrada, punto y más datos
+  const puntua = r => (r.entrada ? 4 : 0) + (r.lat ? 2 : 0) + Object.keys(r).length / 100 + (r.mod || "").replace(/-/g, "") / 1e9;
+  const porNombre = new Map();
+  for (const r of rutas){ const k = normal(r.nombre); const o = porNombre.get(k); if (!o || puntua(r) > puntua(o)) porNombre.set(k, r); }
+  for (const r of rutas) if (porNombre.get(normal(r.nombre)) !== r){ delete textos[r.id]; avisos.push("repetida (se omite): " + r.nombre + " · " + r.web); }
+  rutas.splice(0, rutas.length, ...porNombre.values());
   rutas.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   return {rutas, textos, avisos, nPuntos: puntos.length};
 }

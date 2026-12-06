@@ -1,0 +1,54 @@
+# Publica la app en GitHub Pages solo si index.html está al día con src/ y pasan las pruebas.
+# Si una prueba falla, la web sigue con la versión anterior.
+name: Publicar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: index.html al día con src/
+        run: node herramientas/construir.js --ver
+      - name: Pruebas
+        run: npm test
+      - name: Preparar la web (sin src, herramientas, pruebas ni crudo)
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git*' --exclude src --exclude herramientas --exclude pruebas --exclude crudo --exclude node_modules --exclude 'package*.json' --exclude _site ./ _site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  desplegar:
+    needs: probar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d1.outputs.page_url || steps.d2.outputs.page_url }}
+    steps:
+      - id: d1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Esperar y reintentar si GitHub aún no encuentra el paquete
+        if: steps.d1.outcome == 'failure'
+        run: sleep 30
+      - id: d2
+        if: steps.d1.outcome == 'failure'
+        uses: actions/deploy-pages@v4

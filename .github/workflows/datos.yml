@@ -1,0 +1,51 @@
+# Pone al día las rutas con senderosdealmeria.es cada lunes (y cuando se pida a mano).
+# Si algo ha cambiado: sube la versión (con su novedad), reconstruye la app, guarda los cambios y publica.
+name: Rutas al día
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar después"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: datos
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    outputs:
+      cambio: ${{ steps.mira.outputs.cambio }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund sharp@0.34
+      - name: Bajar las rutas
+        run: node herramientas/datos.js
+      - name: ¿Ha cambiado algo?
+        id: mira
+        run: |
+          git add -A datos textos fotos crudo
+          if git diff --cached --quiet -- datos textos fotos; then echo "cambio=no" >> "$GITHUB_OUTPUT"; else echo "cambio=si" >> "$GITHUB_OUTPUT"; fi
+      - name: Nueva versión y guardar
+        if: steps.mira.outputs.cambio == 'si'
+        run: |
+          if [ -f herramientas/version.js ] && [ -f src/version.txt ]; then node herramientas/version.js --auto; fi
+          if [ -f herramientas/construir.js ] && [ -f src/plantilla.html ]; then node herramientas/construir.js; fi
+          git config user.name "Rutas al día (GitHub Actions)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "$(cat crudo/titulo-commit.txt 2>/dev/null || echo 'Rutas al día con senderosdealmeria.es')"
+          git push
+  publicar:
+    needs: datos
+    if: needs.datos.outputs.cambio == 'si' && (github.event_name == 'schedule' || inputs.publicar)
+    uses: ./.github/workflows/publicar.yml
