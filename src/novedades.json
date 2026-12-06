@@ -1,5 +1,13 @@
 [
  [
+  "1.3",
+  [
+   "🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.",
+   "🔢 Las cifras (km, desnivel, horas) van en una letra estrecha y clara, como la de los paneles de los senderos.",
+   "🧹 Listas más limpias: las rutas, las cifras de la ficha y de Mis rutas y los enlaces van separados por una línea, sin cajas."
+  ]
+ ],
+ [
   "1.2.2",
   [
    "🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.",

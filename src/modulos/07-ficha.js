@@ -8,7 +8,7 @@ function pintarFicha(m, r){
   const h = S.h[r.id];
   m.innerHTML = `<article class="pantalla ficha">
     <h1>${esc(r.corto)}</h1>
-    <p class="sub">${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
+    <p class="sub">${baliza(r)}${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
     ${f ? `<figure class="foto-ficha"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
     <div class="barra-ruta" role="group" aria-label="Acciones de la ruta">
       ${r.lat != null ? `<button type="button" id="f-llegar">${ico("coche")}<span>Cómo llegar</span></button>` : ""}
@@ -22,7 +22,7 @@ function pintarFicha(m, r){
       <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}<span>${quiero(r) ? "En mi lista" : "Quiero hacerla"}</span></button>
     </div>
     ${h ? `<div class="mi-nota"><p><b>${h.f ? "La hiciste el " + esc(fechaTexto(h.f)) : "La has hecho"}</b>${h.con ? " con " + esc(h.con) : ""}.</p>${h.nota ? `<p class="nota">${esc(h.nota)}</p>` : ""}<button type="button" class="btn btn-3" id="f-editar">${ico("lapiz")}Cambiar la fecha o la nota</button></div>` : ""}
-    <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}${r.codigos.length ? `<span class="eti eti-t">${ico("track")}Sendero ${esc(r.codigos.join(" y "))}</span>` : ""}</div>
+    <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}</div>
     <h2 class="seccion">Ficha</h2>
     <div class="cifras-ruta">
       ${cifra("regla", "Distancia", km(r), r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt) ? r.distanciaTxt : "")}

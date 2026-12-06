@@ -50,6 +50,7 @@
   --acento:#2f5546;--acento-fondo:#2f5546;--sobre-acento:#fff;--tierra:#9a4f24;--mar:#dfe9ec;--mar-txt:#3c6474;
   --sombra:0 6px 22px -12px rgba(30,40,30,.45);
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;
+  --cifra:"Barlow SC","Avenir Next Condensed","Arial Narrow",var(--sans);
   --sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
   --esc:1.12;--ik-accent:#2f5546;--ink:#1f2623;--paper:#fffdf8;
   color-scheme:light;
@@ -63,6 +64,8 @@
   --papel:#14181a;--tarjeta:#212729;--tinta:#eef0ea;--suave:#bcc4bd;--linea:#48525a;--borde:#8d9690;
   --acento:#9fd3bb;--acento-fondo:#2c6a55;--tierra:#f0b48a;--mar:#18262c;--mar-txt:#9cc5d6;--ik-accent:#2c6a55;--ink:#eef0ea;--paper:#1f2427;color-scheme:dark}
 
+@font-face{font-family:"Barlow SC";src:url(fuentes/barlow-sc-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow SC";src:url(fuentes/barlow-sc-700.woff2) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--cab-h) + 12px)}
 body{margin:0;background:var(--papel);color:var(--tinta);font:calc(17px * var(--esc))/1.45 var(--sans);
@@ -382,4 +385,28 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .llevas span{flex:1}
 .llevas .fl{width:20px;height:20px;color:var(--suave)}
 @media (min-width:600px){.rapido,.zonas{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.baliza{font-weight:700;color:var(--tinta)}
+
+/* 1.3 · Baliza, tarjetas sin caja y cifras de panel de sendero */
+.baliza{display:inline-flex;align-items:center;gap:5px;margin-right:8px;font:700 .95em/1 var(--cifra);letter-spacing:.02em;color:var(--tinta);white-space:nowrap;vertical-align:baseline}
+.baliza i{display:inline-block;width:18px;height:11px;border:1px solid var(--tinta);border-radius:1.5px;background:linear-gradient(#fff 50%,var(--b,#f2c230) 50%)}
+.b-sl i{--b:#3e9b4f}.b-gr i{--b:#d6372b}
+.sub .baliza{font-size:1.05em}
+.tarjetas{gap:0!important}
+.tj{border:0;border-radius:0;background:none;padding:8px 2px;min-height:92px}
+.tarjetas>li+li .tj{border-top:1px solid var(--linea)}
+.tj img,.tj-sin{border-radius:8px}
+.tj-d{font-family:var(--cifra);font-weight:700;font-size:1.02em;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.mapa-sel .tj,.dlg .tj{background:var(--tarjeta)}
+.mapa-sel .tj{border-radius:16px;padding:7px 52px 7px 7px}
+.cifras-ruta{gap:0;border-top:1px solid var(--linea)}
+.cifra{background:none;border:0;border-bottom:1px solid var(--linea);border-radius:0;padding:12px 4px 12px 2px}
+.cifra:nth-child(even){padding-left:16px;border-left:1px solid var(--linea)}
+.cifra b{font-family:var(--cifra);font-weight:700;font-size:2em;line-height:1.05;font-variant-numeric:tabular-nums}
+.cifras{gap:0;border-top:1px solid var(--linea)}
+.cifras div{background:none;border:0;border-bottom:1px solid var(--linea);border-radius:0;padding:10px 2px}
+.cifras div:nth-child(even){padding-left:16px;border-left:1px solid var(--linea)}
+.cifras b{font-family:var(--cifra);font-size:2.3em;line-height:1;font-variant-numeric:tabular-nums}
+.cifras{grid-template-columns:1fr 1fr}
+.enlaces{gap:0;border-top:1px solid var(--linea)}
+.enl{border:0;border-bottom:1px solid var(--linea);border-radius:0;background:none;padding:10px 2px}
+.zp-t span{font-family:var(--cifra);font-weight:600;font-variant-numeric:tabular-nums}

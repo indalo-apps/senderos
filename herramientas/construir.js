@@ -27,7 +27,7 @@ const html = leer("src/plantilla.html")
   .replace(/@VERSION@/g, VERSION)
   .replace("@CSS@", nCss).replace("@JS@", nJs).replace("@DATOS@", nDatos);
 const archivos = {[nCss]: css, [nJs]: js, [nDatos]: datosJs, "index.html": html};
-const ARCHIVOS = ["index.html", nCss, nDatos, nJs];
+const ARCHIVOS = ["index.html", nCss, nDatos, nJs, "fuentes/barlow-sc-600.woff2", "fuentes/barlow-sc-700.woff2"];
 const sw = leer("sw.js")
   .replace(/const CACHE = "senderos-[^"]+"/, `const CACHE = "senderos-${VERSION}"`)
   .replace(/const ARCHIVOS = \[.*?\];/, `const ARCHIVOS = ${JSON.stringify(ARCHIVOS)};`);

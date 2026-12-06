@@ -77,11 +77,13 @@ function tarjeta(r, origen, extra = ""){
   return `<li><button type="button" class="tj" data-ir="#r/${r.id}" data-desde="${origen}">
     ${f ? `<img src="${f}" alt="" width="76" height="76" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
     <span class="tj-t"><b>${esc(r.corto)}</b>
-      <span class="tj-z">${r.codigos.length ? baliza(r) + " " : ""}${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
+      <span class="tj-z">${baliza(r)}${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
       <span class="tj-d">${esc(datos)}</span>
       <span class="tj-e">${dificultad(r)}${estado(r)}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}</span>
       ${extra}</span></button></li>`;
 }
-// Código del sendero (PR-A 297…): en la 1.2.2, solo el texto
-function baliza(r){ return r.codigos.length ? `<span class="baliza">${esc(r.codigos.join(" · "))}</span>` : ""; }
+// Código del sendero con su baliza de dos franjas (blanco sobre amarillo PR, verde SL, rojo GR); lo que manda es el texto
+function baliza(r){
+  return r.codigos.map(c => `<span class="baliza b-${c.slice(0, 2).toLowerCase()}"><i aria-hidden="true"></i><span class="sr-only">Sendero </span>${esc(c)}</span>`).join("");
+}
 const ICO_SIN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 18l8 10 6-8 12 20z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';

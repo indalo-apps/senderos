@@ -33,6 +33,7 @@ Carlos Moreno Otto.
 - Rutas (textos, fichas, fotos, mapas y perfiles): **Senderos de Almería**, [senderosdealmeria.es](https://senderosdealmeria.es/), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). La app quita el diseño de la web, ordena los datos de la ficha y reduce las fotos de portada; lo dice en cada ficha y en Ajustes.
 - Puntos de salida: el mapa de Google My Maps de senderosdealmeria.es.
 - Límites provinciales: Code for America, [click_that_hood](https://github.com/codeforgermany/click_that_hood) (MIT).
+- Letra de las cifras: Barlow Semi Condensed, The Barlow Project Authors ([SIL Open Font License 1.1](fuentes/OFL.txt)).
 - Tracks (Wikiloc) y tiempo (AEMET): solo enlaces.
 
 ## Licencia
