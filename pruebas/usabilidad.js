@@ -76,6 +76,10 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     ok(await p.$$eval("#m-puntos .m-p.h", L => L.length) === 1 && await p.$$eval("#m-puntos .m-p.q", L => L.length) === 1, `${T}: a vista de provincia no se ven la ruta hecha y la que quiero hacer`);
     ok(await p.$eval(".chips", e => e.scrollWidth <= e.clientWidth + 2 || e.classList.contains("mas-dcha")), `${T}: la fila de botones del mapa no avisa de que se desliza`);
     ok(await p.$$eval(".m-rot text.z", L => { const c = document.querySelector("#mapa-caja").getBoundingClientRect(); return L.every(t => { const r = t.getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1; }); }), `${T}: algún rótulo del mapa se sale`);
+    // Revisión de diseño (1.2.2): ningún círculo con número tapa una ✓ o una ★
+    ok(await p.evaluate(() => { const M = [...document.querySelectorAll("#m-puntos .m-p.h .f, #m-puntos .m-p.q .f")].map(e => e.getBoundingClientRect());
+      return [...document.querySelectorAll("#m-puntos .m-g .f")].every(e => { const g = e.getBoundingClientRect(), gx = g.x + g.width / 2, gy = g.y + g.height / 2;
+        return M.every(m => Math.hypot(m.x + m.width / 2 - gx, m.y + m.height / 2 - gy) >= g.width / 2 + m.width / 2 - 2); }); }), `${T}: un círculo con número tapa una ruta hecha o la que quiero hacer`);
     // Ficha: acciones en la primera pantalla y «En el mapa»
     await ir("#r/5719");
     ok(await p.$$eval(".marcar .btn", L => L.every(b => b.getBoundingClientRect().height <= 58)), `${T}: los botones Hecha / Quiero hacerla se parten en dos líneas`);
@@ -84,6 +88,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     ok(await p.$("#f-off") != null && await p.$("#f-enmapa") != null, `${T}: faltan botones en la barra de la ficha`);
     await p.waitForSelector("#f-indice:not([hidden])", {timeout: 3000}).catch(() => {});
     ok(await p.$$eval("#f-indice [data-ap]", L => L.length >= 3), `${T}: la descripción no tiene índice de apartados`);
+    ok(await p.$("#f-resumen") == null, `${T}: «En pocas palabras» repite el principio de la descripción`);
     await p.click("#f-enmapa"); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(300);
     ok(await aLaVista("#mapa-sel .tj") || await p.evaluate(() => !!document.querySelector("#mapa-sel .tj")), `${T}: «En el mapa» no enseña la ruta en el mapa`);
 
@@ -94,7 +99,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
         await ir(h);
         const r = await p.evaluate(() => ({
           peq: [...document.querySelectorAll("button, a[href], input:not(.sr-only), select, summary")].filter(e => { const b = e.getBoundingClientRect(); return b.width && !e.closest(".texto, .creditos, .credito, .ayuda, p") && (b.height < 43.5 || b.width < 43.5); }).map(e => (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 25)),
-          sale: document.documentElement.scrollWidth > innerWidth + 1}));
+          sale: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1}));   // innerWidth crece con lo que se sale en el móvil: se mide con clientWidth
         ok(!r.peq.length, `${T} letra ${letra} ${h || "#inicio"}: menos de 44 px: ${r.peq.slice(0, 4).join(" · ")}`);
         ok(!r.sale, `${T} letra ${letra} ${h || "#inicio"}: algo se sale por la derecha`);
       }

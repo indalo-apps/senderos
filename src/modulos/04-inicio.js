@@ -23,7 +23,7 @@ function pintarInicio(m){
     ${delDia ? `<h2 class="seccion">Una ruta para hoy</h2>
     <button type="button" class="destacada" data-ir="#r/${delDia.id}" data-desde="#inicio">
       <img src="${fotoUrl(delDia, 960)}" alt="" width="960" height="${Math.round(960 / (delDia.fa || 1.5))}" decoding="async">
-      <span class="dt"><b>${esc(delDia.nombre)}</b><span>${esc(delDia.zona)} · ${esc([km(delDia), horas(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
+      <span class="dt"><b>${esc(delDia.corto)}</b><span>${esc(delDia.zona)} · ${esc([km(delDia), horas(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
     <h2 class="seccion">Para elegir rápido</h2>
     <div class="rapido">${rapido.map(([i, t, f, n, d]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${d ? d + " · " : ""}${n} rutas</span></span></button>`).join("")}</div>

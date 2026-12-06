@@ -1,5 +1,5 @@
-const VERSION = "1.2.1";
-const NOVEDADES = [["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
+const VERSION = "1.2.2";
+const NOVEDADES = [["1.2.2",["🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.","🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).","📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.","🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."]],["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
 /* ===== Kit común de las apps de indalo-apps (copiado de la Tabla periódica) =====
    Ayuda para instalar según el móvil, aviso para instalar y búsqueda de versión.
    Uso: IK.init({nombre, clave, version, onBuscar, esInicio})                        */
@@ -261,6 +261,16 @@ const FRANJAS = {paseo: "Paseo (menos de 5 km)", corta: "Ruta corta (5 a 15 km)"
 const NIVELES = {1: "Baja", 2: "Media-baja", 3: "Media", 4: "Media-alta", 5: "Alta"};
 // Para filtrar se agrupan en tres: baja (1-2), media (3), alta (4-5)
 const grupoNivel = n => n == null ? null : n <= 2 ? "baja" : n === 3 ? "media" : "alta";
+// Códigos de sendero homologado (PR-A 297, SL-A 61, GR 7…): se sacan del nombre para enseñarlos aparte
+const RE_COD = /\b(PR|SL|GR)[-\s]?(A[-\s]?)?\d+\b/gi;
+for (const r of R){
+  const cods = [...new Set((r.nombre.match(RE_COD) || []).concat(r.codigo ? [r.codigo] : []).map(c => c.toUpperCase().replace(/^(PR|SL)[-\s]?A[-\s]?(\d+)$/, "$1-A $2").replace(/^GR[-\s]?(\d+)$/, "GR $1")))];
+  r.codigos = cods;
+  r.corto = cods.length ? r.nombre
+    .replace(/\s*\(\s*(sendero\s+)?((PR|SL|GR)[-\s]?(A[-\s]?)?\d+[\s\/,y]*)+\)/gi, "")
+    .replace(/(sendero\s+)?(PR|SL|GR)[-\s]?(A[-\s]?)?\d+\s*/gi, "")
+    .replace(/\(\s*\)/g, "").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").replace(/\s{2,}/g, " ").trim() : r.nombre;
+}
 // Busca en nombre, zona, comarca, población y código del sendero
 for (const r of R) r._q = normal([r.nombre, r.zona, (r.comarcas || []).join(" "), r.poblacion, r.codigo, r.camino].join(" "));
 
@@ -492,12 +502,14 @@ function tarjeta(r, origen, extra = ""){
   const datos = [km(r), r.desnivel != null && "↑" + nf(r.desnivel, 0) + " m", horasCorto(r.horas)].filter(Boolean).join(" · ");
   return `<li><button type="button" class="tj" data-ir="#r/${r.id}" data-desde="${origen}">
     ${f ? `<img src="${f}" alt="" width="76" height="76" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
-    <span class="tj-t"><b>${esc(r.nombre)}</b>
-      <span class="tj-z">${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
+    <span class="tj-t"><b>${esc(r.corto)}</b>
+      <span class="tj-z">${r.codigos.length ? baliza(r) + " " : ""}${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
       <span class="tj-d">${esc(datos)}</span>
-      <span class="tj-e">${dificultad(r)}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}${estado(r)}</span>
+      <span class="tj-e">${dificultad(r)}${estado(r)}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}</span>
       ${extra}</span></button></li>`;
 }
+// Código del sendero (PR-A 297…): en la 1.2.2, solo el texto
+function baliza(r){ return r.codigos.length ? `<span class="baliza">${esc(r.codigos.join(" · "))}</span>` : ""; }
 const ICO_SIN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 18l8 10 6-8 12 20z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
 
 /* ---------- Inicio ---------- */
@@ -525,7 +537,7 @@ function pintarInicio(m){
     ${delDia ? `<h2 class="seccion">Una ruta para hoy</h2>
     <button type="button" class="destacada" data-ir="#r/${delDia.id}" data-desde="#inicio">
       <img src="${fotoUrl(delDia, 960)}" alt="" width="960" height="${Math.round(960 / (delDia.fa || 1.5))}" decoding="async">
-      <span class="dt"><b>${esc(delDia.nombre)}</b><span>${esc(delDia.zona)} · ${esc([km(delDia), horas(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
+      <span class="dt"><b>${esc(delDia.corto)}</b><span>${esc(delDia.zona)} · ${esc([km(delDia), horas(delDia.horas)].filter(Boolean).join(" · "))}</span>${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
     <h2 class="seccion">Para elegir rápido</h2>
     <div class="rapido">${rapido.map(([i, t, f, n, d]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b><span>${d ? d + " · " : ""}${n} rutas</span></span></button>`).join("")}</div>
@@ -717,7 +729,7 @@ function pintarMapa(m){
 }
 function escalaPx(){ const svg = $("#mapa-svg"); return svg && svg.clientWidth ? svg.clientWidth / VB[2] : 0.4; }
 const escalaPunto = () => PREF.letra === "muy" ? 1.25 : 1;
-let gruposMapa = [];
+let gruposMapa = [], centrosMapa = [];
 const radioGrupo = n => 14 + Math.min(n, 12) * .45;
 function agrupar(L, rPx, k){
   const lim = 2 * rPx / k, grupos = [];
@@ -743,10 +755,22 @@ function puntosMapa(){
   // Las rutas hechas y las que quieres hacer no se agrupan nunca: siempre se ve su ✓ o su ★ (se pintan encima)
   const marcadas = L.filter(r => hecha(r) || quiero(r));
   gruposMapa = agrupar(L.filter(r => !hecha(r) && !quiero(r)), rPx, k).concat(marcadas.map(r => [r]));
+  // Centro de cada grupo; los grupos se apartan de las ✓ y ★ para que no las tapen
+  const centros = gruposMapa.map(g => [g.reduce((t, p) => t + p.x, 0) / g.length, g.reduce((t, p) => t + p.y, 0) / g.length]);
+  const rMarca = r * 1.85 + 3 / k;
+  for (let vuelta = 0; vuelta < 4; vuelta++) gruposMapa.forEach((g, i) => {
+    if (g.length < 2) return;
+    const R0 = radioGrupo(g.length) * ms / k;
+    for (const p of marcadas){
+      const dx = centros[i][0] - p.x, dy = centros[i][1] - p.y, d = Math.hypot(dx, dy) || 1e-6, min = R0 + rMarca;
+      if (d < min){ const f = (min - d) / d; centros[i][0] += dx * f || min; centros[i][1] += dy * f; }
+    }
+  });
+  centrosMapa = centros;
   const sueltos = [];
-  const dib = gruposMapa.map(g => {
+  const dib = gruposMapa.map((g, i) => {
     if (g.length === 1){ sueltos.push(g[0]); return punto(g[0]); }
-    const cx = g.reduce((t, p) => t + p.x, 0) / g.length, cy = g.reduce((t, p) => t + p.y, 0) / g.length;
+    const [cx, cy] = centros[i];
     const R0 = radioGrupo(g.length) * ms / k, fs = 14 * ms / k, nh = g.filter(hecha).length;
     const marca = nh ? `<path class="g-ck" d="M${cx + R0 * .45} ${cy - R0 * .95} l${R0 * .22} ${R0 * .24} l${R0 * .42} -${R0 * .46}" style="stroke-width:${2.4 / k}"/>` : "";
     return `<g class="m-g${nh === g.length ? " todo" : ""}"><circle class="f" cx="${cx}" cy="${cy}" r="${R0}" style="stroke-width:${2.6 / k}"/><text class="cn" x="${cx}" y="${cy + fs * .36}" font-size="${fs}">${g.length}</text>${marca}</g>`;
@@ -759,28 +783,30 @@ function puntosMapa(){
   }
   // Rótulos con el mismo tamaño en pantalla, colocados donde no pisan puntos ni se salen del mapa
   const TAM = {z: 13, vec: 11, mar: 13, ciudad: 12.5};
-  const obst = gruposMapa.map(g => { const cx = g.reduce((t, p) => t + p.x, 0) / g.length, cy = g.reduce((t, p) => t + p.y, 0) / g.length;
-    return [cx, cy, (g.length > 1 ? radioGrupo(g.length) * ms : rPx * 1.5) / k]; });
+  const obst = gruposMapa.map((g, i) => [centros[i][0], centros[i][1], (g.length > 1 ? radioGrupo(g.length) * ms : rPx * 1.85) / k]);
+  const puestos = [];
   $$(".m-rot text").forEach(t => {
     const c = t.getAttribute("class"), fs = (TAM[c] || 12) * ms / k;
     t.style.fontSize = fs + "px";
     if (c === "z") t.style.strokeWidth = 3 / k + "px";
     if (c !== "z" && c !== "ciudad") return;
     if (!t.dataset.x){ t.dataset.x = t.getAttribute("x"); t.dataset.y = t.getAttribute("y"); }
-    const x0 = +t.dataset.x, y0 = +t.dataset.y, w = t.textContent.length * fs * .52, h = fs;
+    const x0 = +t.dataset.x, y0 = +t.dataset.y, w = t.textContent.length * fs * .56, h = fs * 1.1;
     const izq = c === "ciudad";                       // «Almería» se escribe a la derecha de su punto
     let mejor = [x0, y0], pm = 1e9;
-    for (const [dx, dy] of [[0, 0], [0, -22], [0, 22], [-38, 0], [38, 0], [-34, -20], [34, -20], [-34, 20], [34, 20], [0, -42], [0, 42], [-60, 0], [60, 0]]){
+    for (const [dx, dy] of [[0, 0], [0, -22], [0, 22], [-38, 0], [38, 0], [-34, -20], [34, -20], [-34, 20], [34, 20], [0, -42], [0, 42], [-60, 0], [60, 0], [-50, -40], [50, -40], [-50, 40], [50, 40], [0, -62], [0, 62], [-80, 0], [80, 0], [-70, -28], [70, -28], [-70, 28], [70, 28]]){
       const cx = x0 + dx / k, cy = y0 + dy / k;
       const L = izq ? cx : cx - w / 2, Rr = L + w, T = cy - h * .8, B = cy + h * .25;
       let n = obst.filter(([ox, oy, orr]) => ox + orr > L && ox - orr < Rr && oy + orr > T && oy - orr < B).length * 10;
       if (L < VB[0] + 6 / k || Rr > VB[0] + VB[2] - 54 / k || T < VB[1] + 4 / k || B > VB[1] + VB[3] - 4 / k) n += 25;   // fuera, o bajo los botones
-      n += Math.hypot(dx, dy) / 30;
+      n += Math.hypot(dx, dy) / 18;
+      n += puestos.filter(([a, b, c, d]) => a < Rr && c > L && b < B && d > T).length * 15;   // ni encima de otro rótulo
       if (n < pm){ pm = n; mejor = [cx, cy]; }
     }
     t.setAttribute("x", mejor[0].toFixed(1)); t.setAttribute("y", mejor[1].toFixed(1));
+    { const L = izq ? mejor[0] : mejor[0] - w / 2; puestos.push([L, mejor[1] - h * .8, L + w, mejor[1] + h * .25]); }
   });
-  $("#m-puntos").innerHTML = dib.join("") + (nombres ? sueltos.filter(dentro).map(p => `<text class="m-t" x="${p.x + r * 1.3}" y="${p.y + 4.5 / k}" font-size="${12.5 * ms / k}" stroke-width="${3.5 / k}" aria-hidden="true">${esc(p.nombre)}</text>`).join("") : "");
+  $("#m-puntos").innerHTML = dib.join("") + (nombres ? sueltos.filter(dentro).map(p => `<text class="m-t" x="${p.x + r * 1.3}" y="${p.y + 4.5 / k}" font-size="${12.5 * ms / k}" stroke-width="${3.5 / k}" aria-hidden="true">${esc(p.corto)}</text>`).join("") : "");
   pintarYo();
   // lista de las que se ven
   const vis = L.filter(dentro).sort((a, b) => ordenAZ(a.nombre, b.nombre));
@@ -846,6 +872,10 @@ function gestosMapa(){
     if (e.type === "pointerup" && mov <= 8 && pts.size === 0){
       const [x, y] = aSvg(e.clientX, e.clientY), k = escalaPx(), rad = 26 * escalaPunto() / k;
       const cerca = rutasMapa().map(p => [p, Math.hypot(p.x - x, p.y - y)]).filter(([, d]) => d < rad).sort((a, b) => a[1] - b[1]).map(([p]) => p);
+      // un círculo con número se toca donde se ve (puede estar algo apartado de sus rutas)
+      const iG = gruposMapa.findIndex((g, i) => g.length > 1 && Math.hypot(centrosMapa[i][0] - x, centrosMapa[i][1] - y) < radioGrupo(g.length) * escalaPunto() / k + 4 / k);
+      const marcadaToque = cerca.find(p => hecha(p) || quiero(p));
+      if (iG >= 0 && !marcadaToque && VB[2] > MAPA.W / 10 * 1.05){ acercarA(gruposMapa[iG]); return; }
       const grupo = cerca.length ? gruposMapa.find(g => g.length > 1 && g.includes(cerca[0])) : null;
       if (grupo && VB[2] > MAPA.W / 10 * 1.05) acercarA(grupo);
       else if (cerca.length === 1 || (cerca.length && grupo == null)){ SEL = cerca[0].id; puntosMapa(); pintarSel(); }
@@ -871,7 +901,7 @@ function pintarFicha(m, r){
   const boton = (id, i, t, sub) => `<button type="button" class="enl" id="${id}">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</button>`;
   const h = S.h[r.id];
   m.innerHTML = `<article class="pantalla ficha">
-    <h1>${esc(r.nombre)}</h1>
+    <h1>${esc(r.corto)}</h1>
     <p class="sub">${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
     ${f ? `<figure class="foto-ficha"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
     <div class="barra-ruta" role="group" aria-label="Acciones de la ruta">
@@ -886,7 +916,7 @@ function pintarFicha(m, r){
       <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}<span>${quiero(r) ? "En mi lista" : "Quiero hacerla"}</span></button>
     </div>
     ${h ? `<div class="mi-nota"><p><b>${h.f ? "La hiciste el " + esc(fechaTexto(h.f)) : "La has hecho"}</b>${h.con ? " con " + esc(h.con) : ""}.</p>${h.nota ? `<p class="nota">${esc(h.nota)}</p>` : ""}<button type="button" class="btn btn-3" id="f-editar">${ico("lapiz")}Cambiar la fecha o la nota</button></div>` : ""}
-    <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}${r.codigo ? `<span class="eti eti-t">${ico("track")}Sendero ${esc(r.codigo)}</span>` : ""}</div>
+    <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}${r.codigos.length ? `<span class="eti eti-t">${ico("track")}Sendero ${esc(r.codigos.join(" y "))}</span>` : ""}</div>
     <h2 class="seccion">Ficha</h2>
     <div class="cifras-ruta">
       ${cifra("regla", "Distancia", km(r), r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt) ? r.distanciaTxt : "")}
@@ -902,7 +932,7 @@ function pintarFicha(m, r){
       ${enlace(r.aemet, "tiempo", "El tiempo (AEMET)", "Previsión en el pueblo más cercano")}
       ${enlace(r.album, "fotos", "Álbum de fotos", "")}
     </div>
-    ${r.resumen ? `<h2 class="seccion">En pocas palabras</h2>${r.resumen.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}` : ""}
+    ${r.resumen ? `<div id="f-resumen"><h2 class="seccion">En pocas palabras</h2>${r.resumen.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     <h2 class="seccion">Descripción</h2>
     <nav class="indice" id="f-indice" aria-label="Apartados de la descripción" hidden></nav>
     <div class="texto" id="f-texto"><p class="ayuda">Cargando la descripción…</p></div>
@@ -921,6 +951,14 @@ function pintarFicha(m, r){
   const cp = $("#f-compartir"); if (cp) cp.onclick = () => navigator.share({title: r.nombre, text: `${r.nombre} (${r.zona}) · ${[km(r), horas(r.horas)].filter(Boolean).join(" · ")}`, url: r.web}).catch(() => {});
   cargarTexto(r);
 }
+// Palabras de 4 letras o más del resumen que aparecen en el primer tramo de la descripción
+function resumenRepetido(res, texto){
+  const pal = t => new Set(normal(t).replace(/[^a-zñ ]/g, " ").split(/\s+/).filter(w => w.length > 3));
+  const A = pal(res || ""), B = pal(String(texto).slice(0, Math.max(1500, (res || "").length * 3)));
+  if (A.size < 8) return false;
+  let n = 0; A.forEach(w => B.has(w) && n++);
+  return n / A.size >= 0.75;
+}
 async function cargarTexto(r){
   const c = $("#f-texto");
   try {
@@ -932,6 +970,8 @@ async function cargarTexto(r){
     // Por si acaso: solo enlaces web, que se abren fuera; las fotos que no cargan (sin conexión) se quitan
     $$("a", c).forEach(a => { if (!/^https?:\/\//.test(a.getAttribute("href") || "")) a.removeAttribute("href"); else { a.target = "_blank"; a.rel = "noopener"; } });
     $$("img", c).forEach(i => { i.alt = i.alt || ""; i.onerror = () => { const fig = i.closest("figure"); (fig || i).classList.add("sin-img"); }; });
+    // Si «En pocas palabras» ya está dicho casi igual al principio de la descripción, no se repite
+    const rs = $("#f-resumen"); if (rs && resumenRepetido(r.resumen, c.textContent)) rs.remove();
     const prim = c.querySelector("h2, h3, h4"); if (prim && /^descripci[oó]n/i.test(prim.textContent.trim()) && prim === c.firstElementChild) prim.remove();   // ya está el título «Descripción»
     $$("h2, h3, h4", c).forEach(h => { const n = document.createElement(h.tagName === "H2" ? "h3" : "h4"); n.innerHTML = h.innerHTML; h.replaceWith(n); });
     // Índice de apartados (si hay al menos tres), para saltar a «Punto de partida», «Tramo final»…

@@ -76,7 +76,7 @@ function pintarMapa(m){
 }
 function escalaPx(){ const svg = $("#mapa-svg"); return svg && svg.clientWidth ? svg.clientWidth / VB[2] : 0.4; }
 const escalaPunto = () => PREF.letra === "muy" ? 1.25 : 1;
-let gruposMapa = [];
+let gruposMapa = [], centrosMapa = [];
 const radioGrupo = n => 14 + Math.min(n, 12) * .45;
 function agrupar(L, rPx, k){
   const lim = 2 * rPx / k, grupos = [];
@@ -102,10 +102,22 @@ function puntosMapa(){
   // Las rutas hechas y las que quieres hacer no se agrupan nunca: siempre se ve su ✓ o su ★ (se pintan encima)
   const marcadas = L.filter(r => hecha(r) || quiero(r));
   gruposMapa = agrupar(L.filter(r => !hecha(r) && !quiero(r)), rPx, k).concat(marcadas.map(r => [r]));
+  // Centro de cada grupo; los grupos se apartan de las ✓ y ★ para que no las tapen
+  const centros = gruposMapa.map(g => [g.reduce((t, p) => t + p.x, 0) / g.length, g.reduce((t, p) => t + p.y, 0) / g.length]);
+  const rMarca = r * 1.85 + 3 / k;
+  for (let vuelta = 0; vuelta < 4; vuelta++) gruposMapa.forEach((g, i) => {
+    if (g.length < 2) return;
+    const R0 = radioGrupo(g.length) * ms / k;
+    for (const p of marcadas){
+      const dx = centros[i][0] - p.x, dy = centros[i][1] - p.y, d = Math.hypot(dx, dy) || 1e-6, min = R0 + rMarca;
+      if (d < min){ const f = (min - d) / d; centros[i][0] += dx * f || min; centros[i][1] += dy * f; }
+    }
+  });
+  centrosMapa = centros;
   const sueltos = [];
-  const dib = gruposMapa.map(g => {
+  const dib = gruposMapa.map((g, i) => {
     if (g.length === 1){ sueltos.push(g[0]); return punto(g[0]); }
-    const cx = g.reduce((t, p) => t + p.x, 0) / g.length, cy = g.reduce((t, p) => t + p.y, 0) / g.length;
+    const [cx, cy] = centros[i];
     const R0 = radioGrupo(g.length) * ms / k, fs = 14 * ms / k, nh = g.filter(hecha).length;
     const marca = nh ? `<path class="g-ck" d="M${cx + R0 * .45} ${cy - R0 * .95} l${R0 * .22} ${R0 * .24} l${R0 * .42} -${R0 * .46}" style="stroke-width:${2.4 / k}"/>` : "";
     return `<g class="m-g${nh === g.length ? " todo" : ""}"><circle class="f" cx="${cx}" cy="${cy}" r="${R0}" style="stroke-width:${2.6 / k}"/><text class="cn" x="${cx}" y="${cy + fs * .36}" font-size="${fs}">${g.length}</text>${marca}</g>`;
@@ -118,28 +130,30 @@ function puntosMapa(){
   }
   // Rótulos con el mismo tamaño en pantalla, colocados donde no pisan puntos ni se salen del mapa
   const TAM = {z: 13, vec: 11, mar: 13, ciudad: 12.5};
-  const obst = gruposMapa.map(g => { const cx = g.reduce((t, p) => t + p.x, 0) / g.length, cy = g.reduce((t, p) => t + p.y, 0) / g.length;
-    return [cx, cy, (g.length > 1 ? radioGrupo(g.length) * ms : rPx * 1.5) / k]; });
+  const obst = gruposMapa.map((g, i) => [centros[i][0], centros[i][1], (g.length > 1 ? radioGrupo(g.length) * ms : rPx * 1.85) / k]);
+  const puestos = [];
   $$(".m-rot text").forEach(t => {
     const c = t.getAttribute("class"), fs = (TAM[c] || 12) * ms / k;
     t.style.fontSize = fs + "px";
     if (c === "z") t.style.strokeWidth = 3 / k + "px";
     if (c !== "z" && c !== "ciudad") return;
     if (!t.dataset.x){ t.dataset.x = t.getAttribute("x"); t.dataset.y = t.getAttribute("y"); }
-    const x0 = +t.dataset.x, y0 = +t.dataset.y, w = t.textContent.length * fs * .52, h = fs;
+    const x0 = +t.dataset.x, y0 = +t.dataset.y, w = t.textContent.length * fs * .56, h = fs * 1.1;
     const izq = c === "ciudad";                       // «Almería» se escribe a la derecha de su punto
     let mejor = [x0, y0], pm = 1e9;
-    for (const [dx, dy] of [[0, 0], [0, -22], [0, 22], [-38, 0], [38, 0], [-34, -20], [34, -20], [-34, 20], [34, 20], [0, -42], [0, 42], [-60, 0], [60, 0]]){
+    for (const [dx, dy] of [[0, 0], [0, -22], [0, 22], [-38, 0], [38, 0], [-34, -20], [34, -20], [-34, 20], [34, 20], [0, -42], [0, 42], [-60, 0], [60, 0], [-50, -40], [50, -40], [-50, 40], [50, 40], [0, -62], [0, 62], [-80, 0], [80, 0], [-70, -28], [70, -28], [-70, 28], [70, 28]]){
       const cx = x0 + dx / k, cy = y0 + dy / k;
       const L = izq ? cx : cx - w / 2, Rr = L + w, T = cy - h * .8, B = cy + h * .25;
       let n = obst.filter(([ox, oy, orr]) => ox + orr > L && ox - orr < Rr && oy + orr > T && oy - orr < B).length * 10;
       if (L < VB[0] + 6 / k || Rr > VB[0] + VB[2] - 54 / k || T < VB[1] + 4 / k || B > VB[1] + VB[3] - 4 / k) n += 25;   // fuera, o bajo los botones
-      n += Math.hypot(dx, dy) / 30;
+      n += Math.hypot(dx, dy) / 18;
+      n += puestos.filter(([a, b, c, d]) => a < Rr && c > L && b < B && d > T).length * 15;   // ni encima de otro rótulo
       if (n < pm){ pm = n; mejor = [cx, cy]; }
     }
     t.setAttribute("x", mejor[0].toFixed(1)); t.setAttribute("y", mejor[1].toFixed(1));
+    { const L = izq ? mejor[0] : mejor[0] - w / 2; puestos.push([L, mejor[1] - h * .8, L + w, mejor[1] + h * .25]); }
   });
-  $("#m-puntos").innerHTML = dib.join("") + (nombres ? sueltos.filter(dentro).map(p => `<text class="m-t" x="${p.x + r * 1.3}" y="${p.y + 4.5 / k}" font-size="${12.5 * ms / k}" stroke-width="${3.5 / k}" aria-hidden="true">${esc(p.nombre)}</text>`).join("") : "");
+  $("#m-puntos").innerHTML = dib.join("") + (nombres ? sueltos.filter(dentro).map(p => `<text class="m-t" x="${p.x + r * 1.3}" y="${p.y + 4.5 / k}" font-size="${12.5 * ms / k}" stroke-width="${3.5 / k}" aria-hidden="true">${esc(p.corto)}</text>`).join("") : "");
   pintarYo();
   // lista de las que se ven
   const vis = L.filter(dentro).sort((a, b) => ordenAZ(a.nombre, b.nombre));
@@ -205,6 +219,10 @@ function gestosMapa(){
     if (e.type === "pointerup" && mov <= 8 && pts.size === 0){
       const [x, y] = aSvg(e.clientX, e.clientY), k = escalaPx(), rad = 26 * escalaPunto() / k;
       const cerca = rutasMapa().map(p => [p, Math.hypot(p.x - x, p.y - y)]).filter(([, d]) => d < rad).sort((a, b) => a[1] - b[1]).map(([p]) => p);
+      // un círculo con número se toca donde se ve (puede estar algo apartado de sus rutas)
+      const iG = gruposMapa.findIndex((g, i) => g.length > 1 && Math.hypot(centrosMapa[i][0] - x, centrosMapa[i][1] - y) < radioGrupo(g.length) * escalaPunto() / k + 4 / k);
+      const marcadaToque = cerca.find(p => hecha(p) || quiero(p));
+      if (iG >= 0 && !marcadaToque && VB[2] > MAPA.W / 10 * 1.05){ acercarA(gruposMapa[iG]); return; }
       const grupo = cerca.length ? gruposMapa.find(g => g.length > 1 && g.includes(cerca[0])) : null;
       if (grupo && VB[2] > MAPA.W / 10 * 1.05) acercarA(grupo);
       else if (cerca.length === 1 || (cerca.length && grupo == null)){ SEL = cerca[0].id; puntosMapa(); pintarSel(); }

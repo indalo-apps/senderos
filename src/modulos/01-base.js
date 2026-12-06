@@ -19,6 +19,16 @@ const FRANJAS = {paseo: "Paseo (menos de 5 km)", corta: "Ruta corta (5 a 15 km)"
 const NIVELES = {1: "Baja", 2: "Media-baja", 3: "Media", 4: "Media-alta", 5: "Alta"};
 // Para filtrar se agrupan en tres: baja (1-2), media (3), alta (4-5)
 const grupoNivel = n => n == null ? null : n <= 2 ? "baja" : n === 3 ? "media" : "alta";
+// Códigos de sendero homologado (PR-A 297, SL-A 61, GR 7…): se sacan del nombre para enseñarlos aparte
+const RE_COD = /\b(PR|SL|GR)[-\s]?(A[-\s]?)?\d+\b/gi;
+for (const r of R){
+  const cods = [...new Set((r.nombre.match(RE_COD) || []).concat(r.codigo ? [r.codigo] : []).map(c => c.toUpperCase().replace(/^(PR|SL)[-\s]?A[-\s]?(\d+)$/, "$1-A $2").replace(/^GR[-\s]?(\d+)$/, "GR $1")))];
+  r.codigos = cods;
+  r.corto = cods.length ? r.nombre
+    .replace(/\s*\(\s*(sendero\s+)?((PR|SL|GR)[-\s]?(A[-\s]?)?\d+[\s\/,y]*)+\)/gi, "")
+    .replace(/(sendero\s+)?(PR|SL|GR)[-\s]?(A[-\s]?)?\d+\s*/gi, "")
+    .replace(/\(\s*\)/g, "").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").replace(/\s{2,}/g, " ").trim() : r.nombre;
+}
 // Busca en nombre, zona, comarca, población y código del sendero
 for (const r of R) r._q = normal([r.nombre, r.zona, (r.comarcas || []).join(" "), r.poblacion, r.codigo, r.camino].join(" "));
 

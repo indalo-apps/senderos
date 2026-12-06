@@ -76,10 +76,12 @@ function tarjeta(r, origen, extra = ""){
   const datos = [km(r), r.desnivel != null && "↑" + nf(r.desnivel, 0) + " m", horasCorto(r.horas)].filter(Boolean).join(" · ");
   return `<li><button type="button" class="tj" data-ir="#r/${r.id}" data-desde="${origen}">
     ${f ? `<img src="${f}" alt="" width="76" height="76" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
-    <span class="tj-t"><b>${esc(r.nombre)}</b>
-      <span class="tj-z">${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
+    <span class="tj-t"><b>${esc(r.corto)}</b>
+      <span class="tj-z">${r.codigos.length ? baliza(r) + " " : ""}${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
       <span class="tj-d">${esc(datos)}</span>
-      <span class="tj-e">${dificultad(r)}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}${estado(r)}</span>
+      <span class="tj-e">${dificultad(r)}${estado(r)}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}</span>
       ${extra}</span></button></li>`;
 }
+// Código del sendero (PR-A 297…): en la 1.2.2, solo el texto
+function baliza(r){ return r.codigos.length ? `<span class="baliza">${esc(r.codigos.join(" · "))}</span>` : ""; }
 const ICO_SIN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 18l8 10 6-8 12 20z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';

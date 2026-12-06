@@ -1,5 +1,14 @@
 [
  [
+  "1.2.2",
+  [
+   "🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.",
+   "🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).",
+   "📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.",
+   "🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."
+  ]
+ ],
+ [
   "1.2.1",
   [
    "🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."

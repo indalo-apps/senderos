@@ -7,7 +7,7 @@ function pintarFicha(m, r){
   const boton = (id, i, t, sub) => `<button type="button" class="enl" id="${id}">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</button>`;
   const h = S.h[r.id];
   m.innerHTML = `<article class="pantalla ficha">
-    <h1>${esc(r.nombre)}</h1>
+    <h1>${esc(r.corto)}</h1>
     <p class="sub">${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
     ${f ? `<figure class="foto-ficha"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
     <div class="barra-ruta" role="group" aria-label="Acciones de la ruta">
@@ -22,7 +22,7 @@ function pintarFicha(m, r){
       <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}<span>${quiero(r) ? "En mi lista" : "Quiero hacerla"}</span></button>
     </div>
     ${h ? `<div class="mi-nota"><p><b>${h.f ? "La hiciste el " + esc(fechaTexto(h.f)) : "La has hecho"}</b>${h.con ? " con " + esc(h.con) : ""}.</p>${h.nota ? `<p class="nota">${esc(h.nota)}</p>` : ""}<button type="button" class="btn btn-3" id="f-editar">${ico("lapiz")}Cambiar la fecha o la nota</button></div>` : ""}
-    <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}${r.codigo ? `<span class="eti eti-t">${ico("track")}Sendero ${esc(r.codigo)}</span>` : ""}</div>
+    <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}${r.codigos.length ? `<span class="eti eti-t">${ico("track")}Sendero ${esc(r.codigos.join(" y "))}</span>` : ""}</div>
     <h2 class="seccion">Ficha</h2>
     <div class="cifras-ruta">
       ${cifra("regla", "Distancia", km(r), r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt) ? r.distanciaTxt : "")}
@@ -38,7 +38,7 @@ function pintarFicha(m, r){
       ${enlace(r.aemet, "tiempo", "El tiempo (AEMET)", "Previsión en el pueblo más cercano")}
       ${enlace(r.album, "fotos", "Álbum de fotos", "")}
     </div>
-    ${r.resumen ? `<h2 class="seccion">En pocas palabras</h2>${r.resumen.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}` : ""}
+    ${r.resumen ? `<div id="f-resumen"><h2 class="seccion">En pocas palabras</h2>${r.resumen.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     <h2 class="seccion">Descripción</h2>
     <nav class="indice" id="f-indice" aria-label="Apartados de la descripción" hidden></nav>
     <div class="texto" id="f-texto"><p class="ayuda">Cargando la descripción…</p></div>
@@ -57,6 +57,14 @@ function pintarFicha(m, r){
   const cp = $("#f-compartir"); if (cp) cp.onclick = () => navigator.share({title: r.nombre, text: `${r.nombre} (${r.zona}) · ${[km(r), horas(r.horas)].filter(Boolean).join(" · ")}`, url: r.web}).catch(() => {});
   cargarTexto(r);
 }
+// Palabras de 4 letras o más del resumen que aparecen en el primer tramo de la descripción
+function resumenRepetido(res, texto){
+  const pal = t => new Set(normal(t).replace(/[^a-zñ ]/g, " ").split(/\s+/).filter(w => w.length > 3));
+  const A = pal(res || ""), B = pal(String(texto).slice(0, Math.max(1500, (res || "").length * 3)));
+  if (A.size < 8) return false;
+  let n = 0; A.forEach(w => B.has(w) && n++);
+  return n / A.size >= 0.75;
+}
 async function cargarTexto(r){
   const c = $("#f-texto");
   try {
@@ -68,6 +76,8 @@ async function cargarTexto(r){
     // Por si acaso: solo enlaces web, que se abren fuera; las fotos que no cargan (sin conexión) se quitan
     $$("a", c).forEach(a => { if (!/^https?:\/\//.test(a.getAttribute("href") || "")) a.removeAttribute("href"); else { a.target = "_blank"; a.rel = "noopener"; } });
     $$("img", c).forEach(i => { i.alt = i.alt || ""; i.onerror = () => { const fig = i.closest("figure"); (fig || i).classList.add("sin-img"); }; });
+    // Si «En pocas palabras» ya está dicho casi igual al principio de la descripción, no se repite
+    const rs = $("#f-resumen"); if (rs && resumenRepetido(r.resumen, c.textContent)) rs.remove();
     const prim = c.querySelector("h2, h3, h4"); if (prim && /^descripci[oó]n/i.test(prim.textContent.trim()) && prim === c.firstElementChild) prim.remove();   // ya está el título «Descripción»
     $$("h2, h3, h4", c).forEach(h => { const n = document.createElement(h.tagName === "H2" ? "h3" : "h4"); n.innerHTML = h.innerHTML; h.replaceWith(n); });
     // Índice de apartados (si hay al menos tres), para saltar a «Punto de partida», «Tramo final»…
