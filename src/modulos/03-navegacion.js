@@ -73,12 +73,12 @@ const ETI_CORTA = {nino: "Niños", mar: "Mar", rio: "Río", cine: "Cine"};
 function horasCorto(h){ if (h == null) return ""; const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh && mm ? `${hh} h ${mm}` : hh ? `${hh} h` : `${mm} min`; }
 function tarjeta(r, origen, extra = ""){
   const f = fotoUrl(r, 480), d = aMiKm(r);
-  const datos = [km(r), r.desnivel != null && "↑" + nf(r.desnivel, 0) + " m", horasCorto(r.horas)].filter(Boolean).join(" · ");
+  const datos = [km(r), r.desnivel != null && "↑" + nf(r.desnivel, 0) + " m", horasCorto(r.horas)].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join(" · ");
   return `<li><button type="button" class="tj" data-ir="#r/${r.id}" data-desde="${origen}">
     ${f ? `<img src="${f}" alt="" width="76" height="76" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
     <span class="tj-t"><b>${esc(r.corto)}</b>
       <span class="tj-z">${baliza(r)}${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
-      <span class="tj-d">${esc(datos)}</span>
+      <span class="tj-d">${datos}</span>
       <span class="tj-e">${dificultad(r)}${estado(r)}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}</span>
       ${extra}</span></button></li>`;
 }

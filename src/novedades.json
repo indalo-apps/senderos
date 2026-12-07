@@ -1,5 +1,13 @@
 [
  [
+  "1.8.5",
+  [
+   "🛠️ En las tarjetas de ruta, la etiqueta «Cine» ya no sale cortada en los iPhone de 375 de ancho: si las etiquetas no caben, bajan a otra línea. Lo mismo con los datos de km, desnivel y horas.",
+   "📅 Las fechas de las tarjetas son más cortas («30 nov 2026») y ya no se cortan.",
+   "🗺️ En el mapa, cuando eliges una ruta, la tarjeta ya no tapa los botones de acercar, alejar y «Dónde estoy»: pasan a una fila arriba."
+  ]
+ ],
+ [
   "1.8.4",
   [
    "🛠️ En Rutas, el desplegable de ordenar ya no pisa el botón «Mapa» en el iPhone: si no caben al lado del número de rutas, bajan juntos a la línea de abajo."

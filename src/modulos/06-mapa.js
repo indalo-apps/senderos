@@ -203,6 +203,7 @@ function pintarSel(){
   const r = SEL && RID[SEL];
   c.innerHTML = r ? `<ul class="tarjetas">${tarjeta(r, "#mapa")}</ul><button type="button" class="sel-x" id="sel-x" aria-label="Cerrar la ruta elegida">${ico("cerrar")}</button>` : "";
   c.classList.toggle("con", !!r);
+  c.parentNode.classList.toggle("con-sel", !!r);   // con una ruta elegida, los botones del mapa pasan a una fila de arriba y no chocan con la tarjeta
   const x = $("#sel-x"); if (x) x.onclick = () => { SEL = null; pintarSel(); puntosMapa(); $("#mapa-svg").focus?.(); };
 }
 function gestosMapa(){

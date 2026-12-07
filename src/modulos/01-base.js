@@ -76,6 +76,11 @@ function horas(h){
   const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
   return hh && mm ? `${hh} h ${mm} min` : hh ? `${hh} h` : `${mm} min`;
 }
+function fechaCorta(f){   // «30 nov 2026», para las tarjetas
+  if (!f) return "";
+  const [a, m, d] = f.split("-");
+  return d ? `${+d} ${MESES[+m - 1].slice(0, 3)} ${a}` : m ? `${MESES[+m - 1].slice(0, 3)} ${a}` : a;
+}
 function fechaTexto(f){
   if (!f) return "";
   const [a, m, d] = f.split("-");

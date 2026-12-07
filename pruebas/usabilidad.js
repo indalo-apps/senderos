@@ -44,8 +44,10 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     await ir("#rutas");
     const lim = await limite();
     const enteras = await p.evaluate(l => [...document.querySelectorAll(".tj")].filter(e => e.getBoundingClientRect().bottom <= l).length, lim);
-    ok(enteras >= 3, `${T}: solo se ven ${enteras} rutas enteras al entrar en Rutas`);
-    const altos = await p.$$eval(".tj", L => L.map(e => e.getBoundingClientRect().height));
+    // 1.8.5 · una tarjeta con las etiquetas partidas en dos líneas mide una línea más: se piden 2 enteras y la tercera, al menos a medias
+    const tercera = await p.evaluate(l => { const t = document.querySelectorAll(".tj")[2]; if (!t) return 1; const r = t.getBoundingClientRect(); return Math.max(0, Math.min(r.bottom, l) - r.top) / r.height; }, lim);
+    ok(enteras >= 3 || (enteras >= 2 && tercera >= 0.5), `${T}: solo se ven ${enteras} rutas enteras al entrar en Rutas`);
+    const altos = await p.$$eval(".tj", L => L.map(e => { const te = e.querySelector(".tj-e"), un = te && te.firstElementChild ? te.firstElementChild.getBoundingClientRect().height : 0; return e.getBoundingClientRect().height - (te ? Math.max(0, te.getBoundingClientRect().height - un) : 0); }));
     ok(Math.max(...altos) <= 132, `${T}: hay tarjetas de ${Math.round(Math.max(...altos))} px (máximo 132)`);
     ok(await p.$$eval(".tj-e .eti", L => L.every(e => e.textContent.trim().length > 1)), `${T}: etiquetas de tarjeta sin palabra`);
     // Filtros: el botón del pie se ve y lleva el número al día
@@ -73,12 +75,38 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
       ok(!pisa, `${T}: en Rutas, el desplegable de ordenar pisa «Mapa» o el número de rutas (orden ${orden}${fs ? ", letra " + fs : ""})`);
     }
     await p.evaluate(() => { document.documentElement.style.fontSize = ""; document.querySelector("#l-orden").value = "nombre"; });
+    // 1.8.5 · las tarjetas no cortan ni sacan de la pantalla sus etiquetas ni sus datos de km, desnivel y horas (con la letra normal, grande y muy grande)
+    const filtroGuardado = await p.evaluate(() => { const g = Object.assign({}, FILTRO); FILTRO.ninos = true; FILTRO.mar = true; FILTRO.cine = true; pintarResultados(); return g; });
+    for (const letra of ["normal", "grande", "muy"]){
+      await p.evaluate(l => { document.documentElement.dataset.letra = l === "grande" ? "" : l; }, letra);
+      await p.waitForTimeout(80);
+      const mal = await p.evaluate(() => { const v = document.documentElement.clientWidth, m = [];
+        document.querySelectorAll("#l-lista .tj").forEach(t => { const nom = (t.querySelector(".tj-t b") || {}).textContent;
+          t.querySelectorAll(".eti,.tj-e,.tj-d").forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.right > v - 1 || r.right > t.getBoundingClientRect().right + 1)) m.push(`${nom}: «${e.textContent.trim()}» se sale de la tarjeta`); });
+          t.querySelectorAll(".tj-f,.tj-e,.tj-d").forEach(e => { if (e.scrollWidth > e.clientWidth + 1) m.push(`${nom}: «${e.textContent.trim().slice(0, 30)}» queda cortado`); }); });
+        return m; });
+      ok(!mal.length, `${T}: tarjetas de Rutas con la letra ${letra}: ${mal.slice(0, 3).join("; ")}`);
+    }
+    await p.evaluate(g => { document.documentElement.dataset.letra = PREF.letra === "normal" ? "normal" : PREF.letra === "muy" ? "muy" : ""; Object.assign(FILTRO, g); pintarResultados(); }, filtroGuardado);
     // Rutas → mapa con los filtros
     await p.click("#l-mapa"); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(300);
     ok(await p.$eval('.chips [data-ver="filtros"]', b => b.getAttribute("aria-pressed") === "true").catch(() => false), `${T}: «Ver en el mapa» no usa los filtros de Rutas`);
     await p.evaluate(() => { localStorage.removeItem("senderos-filtro"); localStorage.removeItem("senderos-ver-mapa"); localStorage.removeItem("senderos-vb"); });
     await p.evaluate(() => { Object.assign(FILTRO, FILTRO_VACIO); });
 
+    // 1.8.5 · con una ruta elegida en el mapa, su tarjeta no tapa los botones del mapa ni corta sus datos (letra normal, grande y muy grande)
+    await ir("#mapa");
+    for (const letra of ["normal", "grande", "muy"]){
+      await p.evaluate(l => { document.documentElement.dataset.letra = l === "grande" ? "" : l; }, letra);
+      const mal = await p.evaluate(() => { const m = [];
+        for (const id of R.slice().sort((a, b) => (b.corto.length + b.zona.length) - (a.corto.length + a.zona.length)).slice(0, 3).map(r => r.id)){
+          SEL = id; pintarSel(); const c = document.querySelector("#mapa-sel .tj").getBoundingClientRect();
+          document.querySelectorAll(".mapa-zoom button").forEach(b => { const q = b.getBoundingClientRect(); if (q.right > c.left && q.left < c.right && q.bottom > c.top + 1 && q.top < c.bottom) m.push(`la tarjeta de «${RID[id].corto}» tapa el botón «${b.getAttribute("aria-label")}»`); });
+          document.querySelectorAll("#mapa-sel .tj-d,#mapa-sel .tj-e").forEach(e => { if (e.scrollWidth > e.clientWidth + 1) m.push(`«${e.textContent.trim().slice(0, 30)}» queda cortado en la tarjeta del mapa`); }); }
+        SEL = null; pintarSel(); return m; });
+      ok(!mal.length, `${T}: mapa con la letra ${letra}: ${mal.slice(0, 2).join("; ")}`);
+    }
+    await p.evaluate(() => { document.documentElement.dataset.letra = PREF.letra === "normal" ? "normal" : PREF.letra === "muy" ? "muy" : ""; });
     // Mapa: entero a la vista al entrar, y al tocar un punto se ve su ruta
     await ir("#mapa");
     const mapa = await p.evaluate(() => { const r = document.querySelector("#mapa-caja").getBoundingClientRect(); return {top: r.top, bottom: r.bottom, h: r.height}; });
