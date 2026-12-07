@@ -79,7 +79,7 @@ function tarjeta(r, origen, extra = ""){
     <span class="tj-t"><b>${esc(r.corto)}</b>
       <span class="tj-z">${baliza(r)}${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
       <span class="tj-d">${datos}</span>
-      <span class="tj-e">${dificultad(r)}${estado(r)}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}</span>
+      <span class="tj-e">${dificultad(r)}${estado(r)}${r.tr ? `<span class="eti">${ico("track")}Recorrido en la app</span>` : ""}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}</span>
       ${extra}</span></button></li>`;
 }
 // Código del sendero con su baliza de dos franjas (blanco sobre amarillo PR, verde SL, rojo GR); lo que manda es el texto

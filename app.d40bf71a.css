@@ -114,6 +114,9 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .hola{font-size:1.85em;margin:4px 0 4px}
 .buscador{position:relative;margin:4px 0 10px}
 .buscador input{width:100%;min-height:54px;border-radius:16px;border:1.5px solid var(--borde);background:var(--tarjeta);padding:0 14px 0 46px}
+#ini-buscar{display:flex;align-items:stretch;gap:8px}
+#ini-buscar input{flex:1;min-width:0;width:0}
+#ini-buscar button{flex:none;padding-inline:12px}
 .buscador .lupa{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--suave);pointer-events:none}
 .rapido{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .rapido button{display:flex;align-items:center;gap:10px;min-height:72px;padding:10px 12px;border-radius:18px;border:1px solid var(--borde);background:var(--tarjeta);text-align:left}
@@ -354,7 +357,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 }
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media print{
-  .texto.plegado{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+  #f-texto-resto[hidden]{display:block!important}
   #f-leer{display:none!important}
   .cab,.tabs,#aviso-vivo,.ik-nueva,.ik-banner,.barra-act,.marcar,.offline,.acciones{display:none!important}
   body{padding:0;background:#fff;color:#000}
@@ -514,7 +517,9 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 /* La dificultad es una palabra, no una cifra: más pequeña y sin partirse */
 .cifra-txt b{font-size:1.4em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:.15em}
 /* Descripción larga plegada */
-.texto.plegado{max-height:620px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 120px),transparent);mask-image:linear-gradient(#000 calc(100% - 120px),transparent)}
+.foto-ficha{margin-top:14px}
+#f-rec-titulo,#f-texto-resto>*{scroll-margin-top:calc(var(--cab-h) + 10px)}
+#f-off-quitar{margin-top:2px}
 #f-leer{margin:4px 0 6px}
 /* Mapa: rótulos de las sierras más legibles, sobre todo en oscuro */
 .m-rot text.z{opacity:.9;font-weight:600}

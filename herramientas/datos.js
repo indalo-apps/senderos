@@ -94,12 +94,29 @@ async function todo(tipo, campos){
   const previoF = R("datos/rutas.json");
   const previas = fs.existsSync(previoF) ? JSON.parse(fs.readFileSync(previoF, "utf8")) : [];
   const pid = new Map(previas.map(r => [r.id, r]));
+  const actuales = new Set(rutas.map(r => r.id));
   const sin = r => { const c = {...r}; delete c.f; delete c.fa; return JSON.stringify(c); };
+  const quitadas = previas.filter(r => !actuales.has(r.id));
   const cambios = {
     nuevas: rutas.filter(r => !pid.has(r.id)).map(r => r.nombre),
-    quitadas: previas.filter(p => !rutas.some(r => r.id === p.id)).map(r => r.nombre),
+    quitadas: quitadas.map(r => r.nombre),
     cambiadas: rutas.filter(r => pid.has(r.id) && sin(pid.get(r.id)) !== sin(r)).map(r => r.nombre),
   };
+  const campos = {lat: "punto de salida", km: "distancia", desnivel: "desnivel", horas: "duración", nivel: "dificultad"};
+  const perdidas = [
+    ...quitadas.map(r => `Ruta retirada de la fuente: ${r.nombre}`),
+    ...rutas.flatMap(r => {
+      const anterior = pid.get(r.id);
+      if (!anterior) return [];
+      const faltan = Object.keys(campos).filter(k => anterior[k] != null && r[k] == null);
+      return faltan.length ? [`${r.nombre} ha perdido estos datos: ${faltan.map(k => campos[k]).join(", ")}`] : [];
+    })
+  ];
+  for (const aviso of perdidas){
+    const mensaje = aviso.replace(/[\r\n]+/g, " ");
+    console.warn(process.env.GITHUB_ACTIONS ? "::warning::" + mensaje.replace(/%/g, "%25") : "AVISO: " + mensaje);
+  }
+  avisos.unshift(...perdidas);
   let textosCambiados = 0;
 
   // ---- Salida

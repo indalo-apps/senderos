@@ -6,7 +6,14 @@ const {chromium} = require("playwright");
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const RAIZ = path.join(__dirname, "..");
 const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml"};
+let imagenValida = false;
 const srv = http.createServer((q, s) => {
+  if (q.url === "/mapa-prueba"){
+    s.writeHead(200, {"Content-Type": imagenValida ? "image/png" : "text/html", "Cache-Control": "no-store"});
+    if (imagenValida) fs.createReadStream(path.join(RAIZ, "icon-192.png")).pipe(s);
+    else s.end("<h1>Imagen no disponible</h1>");
+    return;
+  }
   let p = decodeURIComponent(q.url.split("?")[0]); if (p.endsWith("/")) p += "index.html";
   const f = path.join(RAIZ, p);
   if (!f.startsWith(RAIZ) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ s.writeHead(404); return s.end("no"); }
@@ -58,6 +65,17 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   ok(await p.$eval("#l-puestos", e => /Apta niños/.test(e.textContent)), "el filtro puesto no sale como etiqueta");
   await p.evaluate(() => { Object.assign(FILTRO, FILTRO_VACIO); pintarResultados(); });
 
+  await ir("");
+  await p.fill("#ini-q", "tijola"); await p.click("#ini-buscar button");
+  await p.waitForURL("**/#rutas");
+  await p.locator("#l-lista .tj").filter({hasText: "La Cerrá de Tíjola"}).waitFor();
+  ok(await p.locator("#l-lista .tj").count() === 1 && /Tíjola/.test(await p.locator("#l-lista").textContent()), "el botón Buscar no encuentra Tíjola sin tilde");
+  await p.evaluate(() => { Object.assign(FILTRO, FILTRO_VACIO); pintarResultados(); });
+  await ir("#r/1936"); await p.click("#f-quiero");
+  await ir("#mis");
+  ok(await p.locator("h2").filter({hasText: "Las que quiero hacer (1)"}).count() === 1 && await p.locator(".vacio-grande").count() === 0, "Mis rutas se declara vacía pese a tener una ruta pendiente");
+  await ir("#r/1936"); await p.click("#f-quiero");
+
   // 3. Marcar una ruta como hecha y verla en Mis rutas
   await ir("#rutas"); const id1 = await p.$eval(".tj", b => b.dataset.ir); await ir(id1);
   await p.click("#f-hecha"); await p.waitForSelector("#f-h"); await p.fill("#h-nota", "Prueba"); await p.click('#f-h button[type="submit"]');
@@ -79,6 +97,29 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   ok(await p.$("main h1") != null, "sin conexión la app no se abre");
   await p.waitForTimeout(600);
   ok(await p.$eval("#f-texto", e => !/No se ha podido cargar/.test(e.textContent)).catch(() => false), "sin conexión no sale el texto de una ruta ya vista");
+  await ctx.setOffline(false);
+
+  // Una respuesta opaca de error no completa la descarga; al reintentar, el visor usa la imagen de la caché.
+  const mapaPrueba = `http://127.0.0.1:${srv.address().port}/mapa-prueba`;
+  await ir("#r/2780");
+  await p.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await p.evaluate(url => { const r = RID[2780]; r.mapa = url; r.perfil = null; pintarFicha(document.querySelector("main"), r); }, mapaPrueba);
+  await p.click("#f-off");
+  await p.waitForFunction(() => /Por guardar o verificar: mapa de la ruta/.test(document.querySelector("#f-off-msg").textContent));
+  ok(await p.locator("#f-off").textContent() === "Completar descarga", "un mapa opaco que contiene HTML aparece como guardado");
+  imagenValida = true;
+  await p.click("#f-off");
+  await p.waitForFunction(() => /mapa de la ruta/.test(document.querySelector("#f-off-msg").textContent) && !document.querySelector("#f-off-msg").textContent.includes("Por guardar"));
+  ok(await p.locator("#f-off").textContent() === "Gestionar descarga", "una descarga completa no se puede gestionar");
+  await ctx.setOffline(true);
+  await p.click("#f-mapa");
+  await p.waitForFunction(() => document.querySelector("#dlg img")?.naturalWidth > 0);
+  ok(await p.locator("#dlg img").count() === 1, "el mapa verificado no se abre sin conexión");
+  await p.keyboard.press("Escape");
+  await p.reload();
+  await p.waitForSelector("#f-rec svg[role=img]");
+  await p.waitForFunction(() => !document.querySelector("#f-texto").textContent.includes("Cargando la descripción"));
+  ok(await p.$eval("#f-texto", e => !/No se ha podido cargar/.test(e.textContent)), "el recorrido guardado o la descripción se pierden al recargar sin conexión");
   await ctx.setOffline(false);
 
   // 1.8: el relieve del mapa se guarda para usarlo sin conexión

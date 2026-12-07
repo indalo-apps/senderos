@@ -49,7 +49,7 @@ function abrirAjustes(){
       <p class="ayuda">Tamaño de la letra</p><div class="opciones">${op("letra", "normal", "Normal", PREF.letra)}${op("letra", "grande", "Grande", PREF.letra)}${op("letra", "muy", "Muy grande", PREF.letra)}</div>
       <p class="ayuda" style="margin-top:12px">Colores</p><div class="opciones">${op("tema", "auto", "Como el móvil", PREF.tema)}${op("tema", "claro", "Claro", PREF.tema)}${op("tema", "oscuro", "Oscuro", PREF.tema)}</div></section>
     <section class="aj-sec"><h3>Sin conexión</h3>
-      <p class="ayuda">La app funciona sin internet. Las fichas que abres se guardan solas; en cada ruta puedes además guardar el mapa y el perfil. Si quieres ver también todas las fotos sin conexión, bájalas aquí (unos ${Math.round(nF * 0.03)} MB, mejor con wifi).</p>
+      <p class="ayuda">El catálogo funciona sin internet una vez instalada la app. Cada ficha indica qué se ha descargado. Los enlaces a Wikiloc, AEMET y las apps de mapas requieren conexión. Si quieres ver también todas las fotos sin conexión, bájalas aquí (unos ${Math.round(nF * 0.03)} MB, mejor con wifi).</p>
       <div class="acciones"><button type="button" class="btn btn-2" id="aj-fotos">${ico("nube")}Bajar las fotos de todas las rutas</button></div>
       <p class="ayuda" id="aj-msg" aria-live="polite"></p>
       <p class="ayuda">Lo que marcas (hechas, las que quieres hacer, notas) se guarda solo en este móvil. Haz una copia en <b>Mis rutas</b>.</p></section>

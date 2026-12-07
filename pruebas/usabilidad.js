@@ -38,7 +38,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
       return B.every(b => b.left >= c.left - 1 && b.right <= c.right + 1) && B.every((a, i) => B.every((b, j) => i >= j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); }), `${T}: los nombres de las sierras se salen del mapa o se pisan`);
     // 1.8.2: el mapa del inicio tiene el mismo fondo que la pestaña Mapa (relieve, ríos y autovías)
     ok(await p.evaluate(() => !!document.querySelector(".ini-mapa .m-relieve") && !!document.querySelector(".ini-mapa .m-rio") && !!document.querySelector(".ini-mapa .m-via")), `${T}: el mapa del inicio no tiene el relieve, los ríos o las autovías`);
-    ok(await p.evaluate(() => { const i = document.querySelector("#ini-q"); return i.scrollWidth <= i.clientWidth + 2 && i.getBoundingClientRect().width > innerWidth * 0.75; }), `${T}: el buscador del inicio es estrecho`);
+    ok(await p.evaluate(() => { const i = document.querySelector("#ini-q"); return i.scrollWidth <= i.clientWidth + 2 && i.getBoundingClientRect().width > innerWidth * 0.60 && document.querySelector("#ini-buscar button").getBoundingClientRect().width >= 44; }), `${T}: el buscador del inicio es estrecho`);
 
     // Rutas: varias tarjetas a la vista y compactas
     await ir("#rutas");
@@ -138,10 +138,12 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     ok(await p.evaluate(() => { const M = [...document.querySelectorAll("#m-puntos .m-p.h .f, #m-puntos .m-p.q .f")].map(e => e.getBoundingClientRect());
       return [...document.querySelectorAll("#m-puntos .m-g .f")].every(e => { const g = e.getBoundingClientRect(), gx = g.x + g.width / 2, gy = g.y + g.height / 2;
         return M.every(m => Math.hypot(m.x + m.width / 2 - gx, m.y + m.height / 2 - gy) >= g.width / 2 + m.width / 2 - 2); }); }), `${T}: un círculo con número tapa una ruta hecha o la que quiero hacer`);
-    // Ficha: acciones en la primera pantalla y «En el mapa»
+    // Ficha: datos y acciones en la primera pantalla, antes de la foto
     await ir("#r/5719");
     ok(await p.$$eval(".marcar .btn", L => L.every(b => b.getBoundingClientRect().height <= 58)), `${T}: los botones Hecha / Quiero hacerla se parten en dos líneas`);
     ok(await p.$$eval(".cifras-ruta .cifra", L => L.length === 4), `${T}: la ficha no tiene las cuatro cifras`);
+    ok(await aLaVista(".cifras-ruta") && await aLaVista(".barra-ruta"), `${T}: los datos esenciales o las acciones quedan debajo de la barra inferior`);
+    ok(await p.evaluate(() => document.querySelector(".barra-ruta").compareDocumentPosition(document.querySelector(".foto-ficha")) & Node.DOCUMENT_POSITION_FOLLOWING), `${T}: la foto aparece antes de las acciones`);
     ok(await p.evaluate(() => { const e = document.querySelector("#f-llegar"); return e && e.getBoundingClientRect().top < innerHeight; }), `${T}: «Cómo llegar» no está en la primera pantalla de la ficha`);
     ok(await p.$("#f-off") != null && await p.$("#f-enmapa") != null, `${T}: faltan botones en la barra de la ficha`);
     await p.waitForSelector("#f-indice:not([hidden])", {timeout: 3000}).catch(() => {});
@@ -163,9 +165,9 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     // 1.6: en la ficha la dificultad no se parte en dos líneas; la descripción larga sale plegada y se abre
     await ir("#r/2780"); await p.waitForTimeout(500);
     ok(await p.evaluate(() => { const b = document.querySelector(".cifra-txt b"); return !b || b.getBoundingClientRect().height < parseFloat(getComputedStyle(b).lineHeight) * 1.6; }), `${T}: la dificultad de la ficha ocupa dos líneas`);
-    ok(await p.evaluate(() => document.querySelector("#f-texto").classList.contains("plegado") && !document.querySelector("#f-leer").hidden), `${T}: la descripción larga no sale plegada`);
+    ok(await p.evaluate(() => document.querySelector("#f-texto-resto")?.hidden && !document.querySelector("#f-leer").hidden), `${T}: la descripción larga no sale plegada`);
     await p.click("#f-leer");
-    ok(await p.evaluate(() => !document.querySelector("#f-texto").classList.contains("plegado") && document.querySelector("#f-leer").hidden), `${T}: «Leer la descripción entera» no abre el texto`);
+    ok(await p.evaluate(() => !document.querySelector("#f-texto-resto").hidden && document.querySelector("#f-leer").hidden && document.querySelector("#f-texto-resto").contains(document.activeElement)), `${T}: «Leer la descripción entera» no abre el texto`);
     // Nada de menos de 44 px ni nada que se salga, también con letra muy grande
     for (const letra of ["grande", "muy"]){
       await p.evaluate(l => localStorage.setItem("senderos-pref", JSON.stringify({letra: l, tema: "auto", orden: "nombre"})), letra);

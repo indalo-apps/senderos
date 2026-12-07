@@ -88,13 +88,12 @@ function ficha(html){
     out.duracionTxt = f.duracion;
   }
   if (f.dificultad){
-    const d = normal(f.dificultad);
     const corta = f.dificultad.split(/[,.;:(]| por | tan solo| solo /)[0].trim();
+    const d = normal(corta);
     out.dificultadTxt = corta.charAt(0).toUpperCase() + corta.slice(1).toLowerCase();
     if (corta.length < f.dificultad.length - 2) out.dificultadNota = f.dificultad.charAt(0).toUpperCase() + f.dificultad.slice(1);
     out.nivel = /muy alta|muy dificil|extrem/.test(d) ? 5 : /media alta|moderada alta/.test(d) ? 4 : /alta|dificil/.test(d) ? 5 :
       /media baja|baja media/.test(d) ? 2 : /baja|facil/.test(d) ? 1 : /media|moderad/.test(d) ? 3 : null;
-    if (/media alta|moderada alta/.test(d)) out.nivel = 4;
   }
   if (f.camino) out.camino = f.camino;
   if (f.poblacion) out.poblacion = f.poblacion;

@@ -1,5 +1,13 @@
 [
  [
+  "1.9.2",
+  [
+   "Las fichas muestran los datos esenciales al principio y distinguen la salida, el recorrido y Wikiloc.",
+   "Las descargas indican qué se puede abrir sin conexión y permiten completar los recursos que faltan.",
+   "Mejoras en la búsqueda, los filtros, el plegado de la descripción y Mis rutas."
+  ]
+ ],
+ [
   "1.9.1",
   [
    "🟩 Las tarjetas de las rutas hechas, en un verde más oscuro para que se distingan mejor de las demás."

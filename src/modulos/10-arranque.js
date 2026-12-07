@@ -8,7 +8,7 @@ function verNovedades(desdeV){
 const enCurso = () => !!$("#dlg") || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
 
 /* ---------- Arranque ---------- */
-render();
+if (Object.keys(S.off).length) revisarDescargas().finally(render); else render();
 IK.init({nombre: "Senderos", clave: "senderos", version: VERSION, esInicio: () => ruta() === "#inicio"});
 IK.autoActualizar({version: VERSION, enDibujo: enCurso});
 (function(){

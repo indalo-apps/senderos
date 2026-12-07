@@ -33,7 +33,7 @@ for (const r of R){
 for (const r of R) r._q = normal([r.nombre, r.zona, (r.comarcas || []).join(" "), r.poblacion, r.codigo, r.camino].join(" "));
 
 /* ---------- Lo guardado ---------- */
-// S.h: rutas hechas {id: {f: "2026-12-01", nota: "", con: ""}} · S.q: las que quiero hacer {id: 1} · S.off: guardadas sin conexión {id: fecha}
+// S.h: rutas hechas {id: {f: "2026-12-01", nota: "", con: ""}} · S.q: las que quiero hacer {id: 1} · S.off: descargas solicitadas {id: {fecha, imagenes}} (antes {id: fecha})
 const CLAVE = "senderos-v1";
 const ESQUEMA = 1;
 const MIGRACIONES = {};
@@ -64,7 +64,8 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", aplicarP
 
 const hecha = r => !!S.h[r.id];
 const quiero = r => !!S.q[r.id];
-const sinConexion = r => !!S.off[r.id];
+const descargadas = new Map();
+const sinConexion = r => !!S.off[r.id] && descargadas.get(r.id)?.every(recurso => recurso.disponible) === true;
 const CORREO = "bufete@abogadosmoreno.com";
 
 /* ---------- Formatos ---------- */

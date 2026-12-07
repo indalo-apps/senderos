@@ -6,6 +6,7 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 
 const rutas = JSON.parse(leer("datos/rutas.json"));
 ok(rutas.length >= 80, `hay pocas rutas (${rutas.length})`);
+ok(rutas.find(r => r.id === 1300).nivel === 1, "Los Escullos tiene dificultad Baja aunque su nota diga extremar la precaución");
 const ids = new Set();
 const FOTOS = JSON.parse(leer("fotos/indice.json"));
 for (const r of rutas){

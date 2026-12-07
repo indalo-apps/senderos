@@ -6,7 +6,7 @@ Publicada en **https://indalo-apps.github.io/senderos/**
 
 ## Cómo funciona
 
-- **Rutas al día** (`.github/workflows/datos.yml`): cada lunes GitHub baja la web con `node herramientas/datos.js` (API de WordPress y mapa de Google My Maps de la portada), saca las rutas con `herramientas/extraer.js` y deja `datos/rutas.json`, `textos/<id>.html` (la descripción limpia) y `fotos/<id>-480.webp` y `-960.webp`. Si algo ha cambiado, sube la versión (con su novedad: rutas nuevas, cambiadas o quitadas), reconstruye y publica. Si salen menos de 80 rutas no toca nada.
+- **Rutas al día** (`.github/workflows/datos.yml`): cada lunes GitHub baja la web con `node herramientas/datos.js` (API de WordPress y mapa de Google My Maps de la portada), saca las rutas con `herramientas/extraer.js` y deja `datos/rutas.json`, `textos/<id>.html` (la descripción limpia) y `fotos/<id>-480.webp` y `-960.webp`. Si algo ha cambiado, sube la versión (con su novedad: rutas nuevas, cambiadas o quitadas), reconstruye y publica. Si salen menos de 80 rutas no toca nada. Cuando desaparece una ruta o pierde el punto de salida, la distancia, el desnivel, la duración o la dificultad, queda un aviso en GitHub Actions y en el informe.
 - `crudo/` guarda lo que da la web tal cual: `node herramientas/datos.js --sin-red` repite la extracción sin internet (para probar cambios en el extractor). `crudo/informe.txt` dice qué rutas no tienen punto en el mapa o entrada, y cuáles se han omitido por repetidas.
 - **Publicar** (`.github/workflows/publicar.yml`): con cada subida comprueba que `index.html` está al día con `src/`, pasa las pruebas y solo entonces publica en GitHub Pages (sin `src/`, `herramientas/`, `pruebas/` ni `crudo/`). Si una prueba falla, la web sigue con la versión anterior.
 
