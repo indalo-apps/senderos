@@ -18,7 +18,7 @@ function pintarInicio(m){
     <form class="buscador" id="ini-buscar" role="search"><label class="sr-only" for="ini-q">Buscar una ruta</label>
       ${ico("buscar", "lupa")}<input id="ini-q" type="search" placeholder="Nombre, pueblo o sierra" enterkeyhint="search" autocomplete="off"></form>
     <div class="ini-acc">
-      <button type="button" class="btn btn-2" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
+      <button type="button" class="btn btn-1" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
       ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span></button>` : ""}
     </div>
     <p class="ayuda" id="ini-msg" aria-live="polite"></p>

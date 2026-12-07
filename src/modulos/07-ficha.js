@@ -11,7 +11,7 @@ function pintarFicha(m, r){
     <p class="sub">${baliza(r)}${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
     ${f ? `<figure class="foto-ficha"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
     <div class="barra-ruta" role="group" aria-label="Acciones de la ruta">
-      ${r.lat != null ? `<button type="button" id="f-llegar">${ico("coche")}<span>Cómo llegar</span></button>` : ""}
+      ${r.lat != null ? `<button type="button" id="f-llegar" class="prin">${ico("coche")}<span>Cómo llegar</span></button>` : ""}
       ${r.wikiloc ? `<a href="${esc(r.wikiloc)}" target="_blank" rel="noopener">${ico("track")}<span>Track</span></a>` : ""}
       ${r.lat != null ? `<button type="button" id="f-enmapa">${ico("mapa")}<span>En el mapa</span></button>` : ""}
       <button type="button" id="f-off" aria-pressed="${sinConexion(r)}"${sinConexion(r) ? ' class="on"' : ""}>${ico("nube")}<span>${sinConexion(r) ? "Guardada" : "Sin conexión"}</span></button>
@@ -28,7 +28,7 @@ function pintarFicha(m, r){
       ${cifra("regla", "Distancia", km(r), r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt) ? r.distanciaTxt : "")}
       ${cifra("subida", "Desnivel", desn(r) ? "↑ " + desn(r) : "", r.desnivelTxt && r.desnivelTxt.length > 12 ? r.desnivelTxt : "")}
       ${cifra("reloj", "Duración", horas(r.horas), r.duracionTxt && /ida|vuelta|parada|sin contar/i.test(r.duracionTxt) ? r.duracionTxt : "")}
-      ${r.dificultadTxt || r.nivel ? `<div class="cifra">${nivelSvg(r.nivel) || ico("perfil")}<span class="cf-t">Dificultad</span><b>${esc(r.dificultadTxt || NIVELES[r.nivel])}</b>${r.dificultadNota ? `<span class="cf-n">${esc(r.dificultadNota)}</span>` : ""}</div>` : ""}
+      ${r.dificultadTxt || r.nivel ? `<div class="cifra cifra-txt">${nivelSvg(r.nivel) || ico("perfil")}<span class="cf-t">Dificultad</span><b>${esc(r.dificultadTxt || NIVELES[r.nivel])}</b>${r.dificultadNota ? `<span class="cf-n">${esc(r.dificultadNota)}</span>` : ""}</div>` : ""}
     </div>
     ${r.camino || r.poblacion || r.ign ? `<dl class="datos-txt">${r.camino ? `<div><dt>Tipo de camino</dt><dd>${esc(r.camino)}</dd></div>` : ""}${r.poblacion ? `<div><dt>Población más cercana</dt><dd>${esc(r.poblacion)}</dd></div>` : ""}${r.ign ? `<div><dt>Mapa IGN</dt><dd>${esc(r.ign)}</dd></div>` : ""}</dl>` : ""}
     ${r.tr ? `<h2 class="seccion">El recorrido</h2><div class="recorrido" id="f-rec"><p class="ayuda">Cargando el recorrido…</p></div>` : ""}
@@ -43,6 +43,7 @@ function pintarFicha(m, r){
     <h2 class="seccion">Descripción</h2>
     <nav class="indice" id="f-indice" aria-label="Apartados de la descripción" hidden></nav>
     <div class="texto" id="f-texto"><p class="ayuda">Cargando la descripción…</p></div>
+    <button type="button" class="btn btn-2 btn-ancho" id="f-leer" aria-controls="f-texto" aria-expanded="false" hidden>${ico("abajo")}Leer la descripción entera</button>
     <div class="aviso-monte"><p><b>Antes de salir:</b> mira la previsión, lleva agua, el track en el móvil y el mapa, y avisa de tu ruta. Los senderos cambian: un camino puede estar cortado o mal señalizado. Esta información es orientativa.</p></div>
     <p class="credito">Texto, fotos, mapa y perfil: <a href="${esc(r.web)}" target="_blank" rel="noopener">Senderos de Almería</a> (senderosdealmeria.es), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. En la app se ha quitado el diseño de la web y se han ordenado los datos de la ficha.${r.fecha ? ` Publicada el ${esc(fechaTexto(r.fecha))}` : ""}${r.mod && r.fecha && r.mod > r.fecha ? `; actualizada el ${esc(fechaTexto(r.mod))}` : ""}.</p>
     <div class="acciones"><a class="btn btn-2" href="${esc(r.web)}" target="_blank" rel="noopener">${ico("web")}Ver en senderosdealmeria.es</a>${navigator.share ? `<button type="button" class="btn btn-2" id="f-compartir">${ico("compartir")}Compartir</button>` : ""}</div>
@@ -77,6 +78,7 @@ async function cargarTexto(r){
     c.innerHTML = html;
     // Por si acaso: solo enlaces web, que se abren fuera; las fotos que no cargan (sin conexión) se quitan
     $$("a", c).forEach(a => { if (!/^https?:\/\//.test(a.getAttribute("href") || "")) a.removeAttribute("href"); else { a.target = "_blank"; a.rel = "noopener"; } });
+    const desplegar = () => { const t = $("#f-texto"), b = $("#f-leer"); if (t) t.classList.remove("plegado"); if (b){ b.hidden = true; b.setAttribute("aria-expanded", "true"); } };
     $$("img", c).forEach(i => { i.alt = i.alt || ""; i.onerror = () => { const fig = i.closest("figure"), a = i.closest("a"); if (a && !a.textContent.trim()) a.hidden = true; (fig || i).classList.add("sin-img"); }; });   // sin conexión, un enlace que solo llevaba la foto se queda sin nombre: se esconde
     // Si «En pocas palabras» ya está dicho casi igual al principio de la descripción, no se repite
     const rs = $("#f-resumen"); if (rs && resumenRepetido(r.resumen, c.textContent)) rs.remove();
@@ -89,7 +91,14 @@ async function cargarTexto(r){
       tit.forEach((h, i) => { h.id = "ap-" + i; h.tabIndex = -1; });
       ind.innerHTML = `<p class="ind-t">En esta descripción</p><div class="chips chips-ind">${tit.map((h, i) => `<button type="button" data-ap="${i}">${esc(h.textContent.trim().replace(/^descripci[oó]n de la ruta\s*/i, "").slice(0, 60))}</button>`).join("")}</div>`;
       ind.hidden = false;
-      $$("[data-ap]", ind).forEach(b => b.onclick = () => { const h = $("#ap-" + b.dataset.ap); h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); h.focus({preventScroll: true}); });
+      $$("[data-ap]", ind).forEach(b => b.onclick = () => { desplegar(); const h = $("#ap-" + b.dataset.ap); h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); h.focus({preventScroll: true}); });
+    }
+    // Descripción larga: se enseña el principio y un botón para leerla entera (la ficha medía hasta 15.000 px en el móvil)
+    const leer = $("#f-leer");
+    if (leer && c.scrollHeight > 900){
+      c.classList.add("plegado"); leer.hidden = false;
+      leer.onclick = () => { desplegar(); const p = c.querySelector("p, h3, h4"); if (p){ p.tabIndex = -1; p.focus({preventScroll: true}); } };
+      c.addEventListener("focusin", desplegar);   // con el teclado, un enlace de la parte tapada abre el texto
     }
   } catch(e){
     c.innerHTML = `<p>No se ha podido cargar la descripción${navigator.onLine === false ? " porque no hay conexión" : ""}. ${sinConexion(r) ? "" : "Guarda la ruta para usarla sin conexión la próxima vez."}</p><p><a href="${esc(r.web)}" target="_blank" rel="noopener">Leerla en senderosdealmeria.es</a></p>`;

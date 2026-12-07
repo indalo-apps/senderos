@@ -1,5 +1,15 @@
 [
  [
+  "1.6",
+  [
+   "🎨 Revisión de diseño: la acción principal de cada pantalla va rellena («Rutas cerca de mí» en el inicio, «Cómo llegar» en la ficha) y las demás con borde o como texto.",
+   "🎨 Ajustes es ahora el engranaje de la esquina, sin competir con el nombre de la app.",
+   "📖 En la ficha, las descripciones largas salen plegadas con «Leer la descripción entera», la dificultad ya no se parte en dos líneas y los botones de arriba alinean sus nombres.",
+   "🗺️ Mapa: la cabecera ya no baja al entrar, los nombres de las sierras se leen mejor (sobre todo en oscuro) y la lista «Rutas que se ven en el mapa» vuelve a ponerse al día al abrirla.",
+   "✨ Tarjetas con la dificultad más grande, desplegable de ordenar con el estilo de la app y la misma letra de títulos en Android y Windows (Source Serif 4)."
+  ]
+ ],
+ [
   "1.5.2",
   [
    "🔄 Rutas puestas al día con senderosdealmeria.es: Los Molinos y las Fuentes (PR-A 354)."

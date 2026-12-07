@@ -22,7 +22,7 @@ function pintarMis(m){
     ${huerfanas ? `<p class="ayuda">${huerfanas === 1 ? "Una ruta que marcaste ya no está" : huerfanas + " rutas que marcaste ya no están"} en senderosdealmeria.es. Tus notas se conservan en la copia.</p>` : ""}
     <div class="copia-caja"><h2>Tu copia</h2>
       <p class="ayuda">Lo que marcas se guarda solo en este móvil. Haz una copia de vez en cuando (por ejemplo, en Archivos de iCloud) por si cambias de móvil.</p>
-      <div class="acciones"><button type="button" class="btn btn-2" id="mis-copia">Guardar una copia</button><label class="btn btn-2" for="mis-recuperar">Recuperar una copia</label></div>
+      <div class="acciones"><button type="button" class="btn btn-2" id="mis-copia">Guardar una copia</button><label class="btn btn-3" for="mis-recuperar">Recuperar una copia</label></div>
       <input type="file" id="mis-recuperar" accept="application/json,.json" class="sr-only"></div>
   </section>`;
   $("#mis-copia").onclick = guardarCopia;

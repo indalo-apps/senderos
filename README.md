@@ -35,6 +35,7 @@ Carlos Moreno Otto.
 - Puntos de salida: el mapa de Google My Maps de senderosdealmeria.es.
 - Límites provinciales: Code for America, [click_that_hood](https://github.com/codeforgermany/click_that_hood) (MIT).
 - Letra de las cifras: Barlow Semi Condensed, The Barlow Project Authors ([SIL Open Font License 1.1](fuentes/OFL.txt)).
+- Letra de los títulos fuera de iPhone y Mac (que usan Iowan Old Style): Source Serif 4, Adobe ([SIL Open Font License 1.1](fuentes/OFL.txt)).
 - Tracks: los de Senderos de Almería en Wikiloc. Los que se han pasado a la app (`node herramientas/trazado.js ruta.kml`, que guarda el KML en `crudo/kml/` y deja `trazados/<id>.json`) se ven en el apartado «El recorrido»; los demás, solo enlace.
 - Tiempo (AEMET): solo enlaces.
 

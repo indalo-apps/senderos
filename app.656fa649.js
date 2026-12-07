@@ -1,5 +1,5 @@
-const VERSION = "1.5.2";
-const NOVEDADES = [["1.5.2",["🔄 Rutas puestas al día con senderosdealmeria.es: Los Molinos y las Fuentes (PR-A 354)."]],["1.5.1",["🛠️ Con el lector de pantalla, los botones del inicio, de Mis rutas y del paso a paso ya no juntan el nombre y el número (antes se oía «Para niños49 rutas»).","🛠️ Sin conexión, las fotos de la descripción que no se pueden cargar ya no dejan enlaces vacíos."]],["1.5",["🥾 Primera ruta con el recorrido dentro de la app: Playazo de Rodalquilar – Cerro de los Lobos. Plano con el sentido de la marcha, perfil de altitud, sus 23 puntos de paso y «¿Dónde estoy en la ruta?», que funciona sin cobertura si guardas la ruta.","🛠️ Esa ruta sale ahora entre las de junto al mar.","🛠️ Con la letra muy grande, «La he hecho» y «Quiero hacerla» se ponen una debajo de la otra en lugar de salirse de la pantalla."]],["1.4",["🗺️ El inicio abre con el mapa de la provincia: toca una sierra para ver sus rutas; las que has hecho salen marcadas.","📷 «Una ruta para hoy» con la foto de borde a borde y sus cifras debajo.","🎨 Colores nuevos «cal, esparto y baliza»: fondo blanco de cal, tierra de esparto en los mapas y ocre de Tabernas en «La quiero hacer».","👆 «Para elegir rápido» en botones cortos con el número de rutas."]],["1.3",["🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.","🔢 Las cifras (km, desnivel, horas) van en una letra estrecha y clara, como la de los paneles de los senderos.","🧹 Listas más limpias: las rutas, las cifras de la ficha y de Mis rutas y los enlaces van separados por una línea, sin cajas."]],["1.2.2",["🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.","🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).","📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.","🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."]],["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
+const VERSION = "1.6";
+const NOVEDADES = [["1.6",["🎨 Revisión de diseño: la acción principal de cada pantalla va rellena («Rutas cerca de mí» en el inicio, «Cómo llegar» en la ficha) y las demás con borde o como texto.","🎨 Ajustes es ahora el engranaje de la esquina, sin competir con el nombre de la app.","📖 En la ficha, las descripciones largas salen plegadas con «Leer la descripción entera», la dificultad ya no se parte en dos líneas y los botones de arriba alinean sus nombres.","🗺️ Mapa: la cabecera ya no baja al entrar, los nombres de las sierras se leen mejor (sobre todo en oscuro) y la lista «Rutas que se ven en el mapa» vuelve a ponerse al día al abrirla.","✨ Tarjetas con la dificultad más grande, desplegable de ordenar con el estilo de la app y la misma letra de títulos en Android y Windows (Source Serif 4)."]],["1.5.2",["🔄 Rutas puestas al día con senderosdealmeria.es: Los Molinos y las Fuentes (PR-A 354)."]],["1.5.1",["🛠️ Con el lector de pantalla, los botones del inicio, de Mis rutas y del paso a paso ya no juntan el nombre y el número (antes se oía «Para niños49 rutas»).","🛠️ Sin conexión, las fotos de la descripción que no se pueden cargar ya no dejan enlaces vacíos."]],["1.5",["🥾 Primera ruta con el recorrido dentro de la app: Playazo de Rodalquilar – Cerro de los Lobos. Plano con el sentido de la marcha, perfil de altitud, sus 23 puntos de paso y «¿Dónde estoy en la ruta?», que funciona sin cobertura si guardas la ruta.","🛠️ Esa ruta sale ahora entre las de junto al mar.","🛠️ Con la letra muy grande, «La he hecho» y «Quiero hacerla» se ponen una debajo de la otra en lugar de salirse de la pantalla."]],["1.4",["🗺️ El inicio abre con el mapa de la provincia: toca una sierra para ver sus rutas; las que has hecho salen marcadas.","📷 «Una ruta para hoy» con la foto de borde a borde y sus cifras debajo.","🎨 Colores nuevos «cal, esparto y baliza»: fondo blanco de cal, tierra de esparto en los mapas y ocre de Tabernas en «La quiero hacer».","👆 «Para elegir rápido» en botones cortos con el número de rutas."]],["1.3",["🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.","🔢 Las cifras (km, desnivel, horas) van en una letra estrecha y clara, como la de los paneles de los senderos.","🧹 Listas más limpias: las rutas, las cifras de la ficha y de Mis rutas y los enlaces van separados por una línea, sin cajas."]],["1.2.2",["🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.","🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).","📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.","🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."]],["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
 /* ===== Kit común de las apps de indalo-apps (copiado de la Tabla periódica) =====
    Ayuda para instalar según el móvil, aviso para instalar y búsqueda de versión.
    Uso: IK.init({nombre, clave, version, onBuscar, esInicio})                        */
@@ -365,6 +365,7 @@ const ICO = {
   ajustes: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   atras: '<path d="m15 18-6-6 6-6"/>',
   sigue: '<path d="m9 18 6-6-6-6"/>',
+  abajo: '<path d="m6 9 6 6 6-6"/>',
   buscar: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   coche: '<path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/>',
   track: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/>',
@@ -441,7 +442,7 @@ document.addEventListener("click", e => {
 
 function cabecera(atras){
   const c = $("#cab");
-  const aj = `<button type="button" class="btn-ajustes" id="abrir-ajustes">${ico("ajustes")}Ajustes</button>`;
+  const aj = `<button type="button" class="btn-ajustes" id="abrir-ajustes" aria-label="Ajustes" title="Ajustes">${ico("ajustes")}</button>`;
   c.innerHTML = atras
     ? `<button type="button" class="volver" data-ir="${atras}" aria-label="Volver a ${esc(NOMBRE_RUTA[atras] || "Inicio")}">${ico("atras")}${esc(NOMBRE_RUTA[atras] || "Inicio")}</button><span class="esp"></span>${aj}`
     : `<span class="marca"><img src="icon-192.png" alt="" width="34" height="34">Senderos</span><span class="esp"></span>${aj}`;
@@ -484,7 +485,7 @@ function pintarPantalla(antes){
   pintarTabs(tabActual(r));
   ajustarCab();
   // El aviso de instalar solo va en el inicio: el kit lo revisa cuando cambia una clase, así que se marca la pantalla en <body>
-  document.body.className = "en-" + (tabActual(r).slice(1) || "inicio") + (r.startsWith("#r/") ? " en-ficha" : "");
+  document.body.className = "en-" + (tabActual(r).slice(1) || "inicio") + (r.startsWith("#r/") ? " en-ficha" : "");   // ojo: ninguna clase de la página puede llamarse «en-…» (la 1.5 tenía .en-mapa y el mapa bajaba 12 px)
   const h = m.querySelector("h1");
   if (h && !primeraVez){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); }
   primeraVez = false;
@@ -534,7 +535,7 @@ function pintarInicio(m){
     <form class="buscador" id="ini-buscar" role="search"><label class="sr-only" for="ini-q">Buscar una ruta</label>
       ${ico("buscar", "lupa")}<input id="ini-q" type="search" placeholder="Nombre, pueblo o sierra" enterkeyhint="search" autocomplete="off"></form>
     <div class="ini-acc">
-      <button type="button" class="btn btn-2" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
+      <button type="button" class="btn btn-1" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
       ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span></button>` : ""}
     </div>
     <p class="ayuda" id="ini-msg" aria-live="polite"></p>
@@ -741,7 +742,7 @@ function pintarMapa(m){
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" class="lg-g"/><text x="11" y="15" text-anchor="middle" class="lg-n">4</text></svg>Varias juntas</span>
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" class="lg-yo1"/><circle cx="11" cy="11" r="4" class="lg-yo2"/></svg>Tú</span>
     </div>
-    <details class="en-mapa"><summary id="mapa-n">Rutas que se ven en el mapa</summary><ul class="tarjetas" id="mapa-lista"></ul></details>
+    <details class="lista-mapa"><summary id="mapa-n">Rutas que se ven en el mapa</summary><ul class="tarjetas" id="mapa-lista"></ul></details>
     <p class="credito">Límites provinciales: Code for America (click_that_hood, licencia MIT). Situación de las rutas: mapa de senderosdealmeria.es.</p>
   </section>`;
   VB = store.get("senderos-vb", null) || [0, 0, MAPA.W, MAPA.H];
@@ -876,7 +877,7 @@ function gestosMapa(){
       msg.textContent = cerca ? `La ruta más cercana es ${cerca[0].nombre}, a ${nf(cerca[1], cerca[1] < 10 ? 1 : 0)} km en línea recta.` : "";
     } catch(e){ msg.textContent = e.message; }
   };
-  $(".en-mapa").addEventListener("toggle", puntosMapa);
+  $(".lista-mapa").addEventListener("toggle", puntosMapa);
   svg.addEventListener("pointerdown", e => { svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); mov = 0;
     if (pts.size === 2){ const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), vb: VB.slice(), c: aSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)}; } });
   svg.addEventListener("pointermove", e => {
@@ -927,7 +928,7 @@ function pintarFicha(m, r){
     <p class="sub">${baliza(r)}${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
     ${f ? `<figure class="foto-ficha"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
     <div class="barra-ruta" role="group" aria-label="Acciones de la ruta">
-      ${r.lat != null ? `<button type="button" id="f-llegar">${ico("coche")}<span>Cómo llegar</span></button>` : ""}
+      ${r.lat != null ? `<button type="button" id="f-llegar" class="prin">${ico("coche")}<span>Cómo llegar</span></button>` : ""}
       ${r.wikiloc ? `<a href="${esc(r.wikiloc)}" target="_blank" rel="noopener">${ico("track")}<span>Track</span></a>` : ""}
       ${r.lat != null ? `<button type="button" id="f-enmapa">${ico("mapa")}<span>En el mapa</span></button>` : ""}
       <button type="button" id="f-off" aria-pressed="${sinConexion(r)}"${sinConexion(r) ? ' class="on"' : ""}>${ico("nube")}<span>${sinConexion(r) ? "Guardada" : "Sin conexión"}</span></button>
@@ -944,7 +945,7 @@ function pintarFicha(m, r){
       ${cifra("regla", "Distancia", km(r), r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt) ? r.distanciaTxt : "")}
       ${cifra("subida", "Desnivel", desn(r) ? "↑ " + desn(r) : "", r.desnivelTxt && r.desnivelTxt.length > 12 ? r.desnivelTxt : "")}
       ${cifra("reloj", "Duración", horas(r.horas), r.duracionTxt && /ida|vuelta|parada|sin contar/i.test(r.duracionTxt) ? r.duracionTxt : "")}
-      ${r.dificultadTxt || r.nivel ? `<div class="cifra">${nivelSvg(r.nivel) || ico("perfil")}<span class="cf-t">Dificultad</span><b>${esc(r.dificultadTxt || NIVELES[r.nivel])}</b>${r.dificultadNota ? `<span class="cf-n">${esc(r.dificultadNota)}</span>` : ""}</div>` : ""}
+      ${r.dificultadTxt || r.nivel ? `<div class="cifra cifra-txt">${nivelSvg(r.nivel) || ico("perfil")}<span class="cf-t">Dificultad</span><b>${esc(r.dificultadTxt || NIVELES[r.nivel])}</b>${r.dificultadNota ? `<span class="cf-n">${esc(r.dificultadNota)}</span>` : ""}</div>` : ""}
     </div>
     ${r.camino || r.poblacion || r.ign ? `<dl class="datos-txt">${r.camino ? `<div><dt>Tipo de camino</dt><dd>${esc(r.camino)}</dd></div>` : ""}${r.poblacion ? `<div><dt>Población más cercana</dt><dd>${esc(r.poblacion)}</dd></div>` : ""}${r.ign ? `<div><dt>Mapa IGN</dt><dd>${esc(r.ign)}</dd></div>` : ""}</dl>` : ""}
     ${r.tr ? `<h2 class="seccion">El recorrido</h2><div class="recorrido" id="f-rec"><p class="ayuda">Cargando el recorrido…</p></div>` : ""}
@@ -959,6 +960,7 @@ function pintarFicha(m, r){
     <h2 class="seccion">Descripción</h2>
     <nav class="indice" id="f-indice" aria-label="Apartados de la descripción" hidden></nav>
     <div class="texto" id="f-texto"><p class="ayuda">Cargando la descripción…</p></div>
+    <button type="button" class="btn btn-2 btn-ancho" id="f-leer" aria-controls="f-texto" aria-expanded="false" hidden>${ico("abajo")}Leer la descripción entera</button>
     <div class="aviso-monte"><p><b>Antes de salir:</b> mira la previsión, lleva agua, el track en el móvil y el mapa, y avisa de tu ruta. Los senderos cambian: un camino puede estar cortado o mal señalizado. Esta información es orientativa.</p></div>
     <p class="credito">Texto, fotos, mapa y perfil: <a href="${esc(r.web)}" target="_blank" rel="noopener">Senderos de Almería</a> (senderosdealmeria.es), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. En la app se ha quitado el diseño de la web y se han ordenado los datos de la ficha.${r.fecha ? ` Publicada el ${esc(fechaTexto(r.fecha))}` : ""}${r.mod && r.fecha && r.mod > r.fecha ? `; actualizada el ${esc(fechaTexto(r.mod))}` : ""}.</p>
     <div class="acciones"><a class="btn btn-2" href="${esc(r.web)}" target="_blank" rel="noopener">${ico("web")}Ver en senderosdealmeria.es</a>${navigator.share ? `<button type="button" class="btn btn-2" id="f-compartir">${ico("compartir")}Compartir</button>` : ""}</div>
@@ -993,6 +995,7 @@ async function cargarTexto(r){
     c.innerHTML = html;
     // Por si acaso: solo enlaces web, que se abren fuera; las fotos que no cargan (sin conexión) se quitan
     $$("a", c).forEach(a => { if (!/^https?:\/\//.test(a.getAttribute("href") || "")) a.removeAttribute("href"); else { a.target = "_blank"; a.rel = "noopener"; } });
+    const desplegar = () => { const t = $("#f-texto"), b = $("#f-leer"); if (t) t.classList.remove("plegado"); if (b){ b.hidden = true; b.setAttribute("aria-expanded", "true"); } };
     $$("img", c).forEach(i => { i.alt = i.alt || ""; i.onerror = () => { const fig = i.closest("figure"), a = i.closest("a"); if (a && !a.textContent.trim()) a.hidden = true; (fig || i).classList.add("sin-img"); }; });   // sin conexión, un enlace que solo llevaba la foto se queda sin nombre: se esconde
     // Si «En pocas palabras» ya está dicho casi igual al principio de la descripción, no se repite
     const rs = $("#f-resumen"); if (rs && resumenRepetido(r.resumen, c.textContent)) rs.remove();
@@ -1005,7 +1008,14 @@ async function cargarTexto(r){
       tit.forEach((h, i) => { h.id = "ap-" + i; h.tabIndex = -1; });
       ind.innerHTML = `<p class="ind-t">En esta descripción</p><div class="chips chips-ind">${tit.map((h, i) => `<button type="button" data-ap="${i}">${esc(h.textContent.trim().replace(/^descripci[oó]n de la ruta\s*/i, "").slice(0, 60))}</button>`).join("")}</div>`;
       ind.hidden = false;
-      $$("[data-ap]", ind).forEach(b => b.onclick = () => { const h = $("#ap-" + b.dataset.ap); h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); h.focus({preventScroll: true}); });
+      $$("[data-ap]", ind).forEach(b => b.onclick = () => { desplegar(); const h = $("#ap-" + b.dataset.ap); h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); h.focus({preventScroll: true}); });
+    }
+    // Descripción larga: se enseña el principio y un botón para leerla entera (la ficha medía hasta 15.000 px en el móvil)
+    const leer = $("#f-leer");
+    if (leer && c.scrollHeight > 900){
+      c.classList.add("plegado"); leer.hidden = false;
+      leer.onclick = () => { desplegar(); const p = c.querySelector("p, h3, h4"); if (p){ p.tabIndex = -1; p.focus({preventScroll: true}); } };
+      c.addEventListener("focusin", desplegar);   // con el teclado, un enlace de la parte tapada abre el texto
     }
   } catch(e){
     c.innerHTML = `<p>No se ha podido cargar la descripción${navigator.onLine === false ? " porque no hay conexión" : ""}. ${sinConexion(r) ? "" : "Guarda la ruta para usarla sin conexión la próxima vez."}</p><p><a href="${esc(r.web)}" target="_blank" rel="noopener">Leerla en senderosdealmeria.es</a></p>`;
@@ -1235,7 +1245,7 @@ function pintarMis(m){
     ${huerfanas ? `<p class="ayuda">${huerfanas === 1 ? "Una ruta que marcaste ya no está" : huerfanas + " rutas que marcaste ya no están"} en senderosdealmeria.es. Tus notas se conservan en la copia.</p>` : ""}
     <div class="copia-caja"><h2>Tu copia</h2>
       <p class="ayuda">Lo que marcas se guarda solo en este móvil. Haz una copia de vez en cuando (por ejemplo, en Archivos de iCloud) por si cambias de móvil.</p>
-      <div class="acciones"><button type="button" class="btn btn-2" id="mis-copia">Guardar una copia</button><label class="btn btn-2" for="mis-recuperar">Recuperar una copia</label></div>
+      <div class="acciones"><button type="button" class="btn btn-2" id="mis-copia">Guardar una copia</button><label class="btn btn-3" for="mis-recuperar">Recuperar una copia</label></div>
       <input type="file" id="mis-recuperar" accept="application/json,.json" class="sr-only"></div>
   </section>`;
   $("#mis-copia").onclick = guardarCopia;
@@ -1345,6 +1355,7 @@ function abrirAjustes(){
         <li><b>Las rutas</b> (textos, fichas, fotos, mapas y perfiles) son de <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">Senderos de Almería</a>, que las publica con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">Creative Commons Reconocimiento 4.0</a>. La app las toma de su web cada lunes, quita el diseño, ordena los datos de la ficha (distancia, desnivel, duración, dificultad) y reduce las fotos de portada. ${DATOS_FECHA ? `Última puesta al día: ${esc(fechaTexto(DATOS_FECHA))}.` : ""}</li>
         <li><b>Los puntos de salida</b> son los del mapa de senderosdealmeria.es (Google My Maps).</li>
         <li><b>Letra de las cifras</b>: Barlow Semi Condensed, de The Barlow Project Authors (licencia SIL Open Font 1.1).</li>
+        <li><b>Letra de los títulos</b> (fuera del iPhone, que usa la suya): Source Serif 4, de Adobe (licencia SIL Open Font 1.1).</li>
         <li><b>El mapa de la provincia</b>: límites de Code for America (click_that_hood, licencia MIT). Los nombres de las sierras están puestos a mano, de forma aproximada.</li>
         <li><b>Los tracks</b> son de Senderos de Almería en Wikiloc. En las rutas que tienen el apartado «El recorrido», el track (trazado, altitudes y puntos de paso) va dentro de la app; en las demás, la app solo enlaza con Wikiloc. <b>El tiempo</b> está en AEMET: solo un enlace.</li>
       </ul></section>

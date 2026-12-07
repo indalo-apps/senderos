@@ -15,7 +15,7 @@ document.addEventListener("click", e => {
 
 function cabecera(atras){
   const c = $("#cab");
-  const aj = `<button type="button" class="btn-ajustes" id="abrir-ajustes">${ico("ajustes")}Ajustes</button>`;
+  const aj = `<button type="button" class="btn-ajustes" id="abrir-ajustes" aria-label="Ajustes" title="Ajustes">${ico("ajustes")}</button>`;
   c.innerHTML = atras
     ? `<button type="button" class="volver" data-ir="${atras}" aria-label="Volver a ${esc(NOMBRE_RUTA[atras] || "Inicio")}">${ico("atras")}${esc(NOMBRE_RUTA[atras] || "Inicio")}</button><span class="esp"></span>${aj}`
     : `<span class="marca"><img src="icon-192.png" alt="" width="34" height="34">Senderos</span><span class="esp"></span>${aj}`;
@@ -58,7 +58,7 @@ function pintarPantalla(antes){
   pintarTabs(tabActual(r));
   ajustarCab();
   // El aviso de instalar solo va en el inicio: el kit lo revisa cuando cambia una clase, así que se marca la pantalla en <body>
-  document.body.className = "en-" + (tabActual(r).slice(1) || "inicio") + (r.startsWith("#r/") ? " en-ficha" : "");
+  document.body.className = "en-" + (tabActual(r).slice(1) || "inicio") + (r.startsWith("#r/") ? " en-ficha" : "");   // ojo: ninguna clase de la página puede llamarse «en-…» (la 1.5 tenía .en-mapa y el mapa bajaba 12 px)
   const h = m.querySelector("h1");
   if (h && !primeraVez){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); }
   primeraVez = false;

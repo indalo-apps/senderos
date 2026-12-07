@@ -66,6 +66,7 @@ function abrirAjustes(){
         <li><b>Las rutas</b> (textos, fichas, fotos, mapas y perfiles) son de <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">Senderos de Almería</a>, que las publica con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">Creative Commons Reconocimiento 4.0</a>. La app las toma de su web cada lunes, quita el diseño, ordena los datos de la ficha (distancia, desnivel, duración, dificultad) y reduce las fotos de portada. ${DATOS_FECHA ? `Última puesta al día: ${esc(fechaTexto(DATOS_FECHA))}.` : ""}</li>
         <li><b>Los puntos de salida</b> son los del mapa de senderosdealmeria.es (Google My Maps).</li>
         <li><b>Letra de las cifras</b>: Barlow Semi Condensed, de The Barlow Project Authors (licencia SIL Open Font 1.1).</li>
+        <li><b>Letra de los títulos</b> (fuera del iPhone, que usa la suya): Source Serif 4, de Adobe (licencia SIL Open Font 1.1).</li>
         <li><b>El mapa de la provincia</b>: límites de Code for America (click_that_hood, licencia MIT). Los nombres de las sierras están puestos a mano, de forma aproximada.</li>
         <li><b>Los tracks</b> son de Senderos de Almería en Wikiloc. En las rutas que tienen el apartado «El recorrido», el track (trazado, altitudes y puntos de paso) va dentro de la app; en las demás, la app solo enlaza con Wikiloc. <b>El tiempo</b> está en AEMET: solo un enlace.</li>
       </ul></section>

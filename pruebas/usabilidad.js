@@ -104,6 +104,14 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     await p.click("#f-enmapa"); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(300);
     ok(await aLaVista("#mapa-sel .tj") || await p.evaluate(() => !!document.querySelector("#mapa-sel .tj")), `${T}: «En el mapa» no enseña la ruta en el mapa`);
 
+    // 1.6: la cabecera no se mueve al cambiar de pestaña (en la 1.5 el body tomaba la clase .en-mapa y bajaba 12 px)
+    for (const h of ["", "#rutas", "#mapa", "#mis"]){ await ir(h); ok(await p.evaluate(() => document.querySelector("#cab").getBoundingClientRect().top === 0 && getComputedStyle(document.body).marginTop === "0px"), `${T} ${h || "#inicio"}: la cabecera no empieza arriba del todo`); }
+    // 1.6: en la ficha la dificultad no se parte en dos líneas; la descripción larga sale plegada y se abre
+    await ir("#r/2780"); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => { const b = document.querySelector(".cifra-txt b"); return !b || b.getBoundingClientRect().height < parseFloat(getComputedStyle(b).lineHeight) * 1.6; }), `${T}: la dificultad de la ficha ocupa dos líneas`);
+    ok(await p.evaluate(() => document.querySelector("#f-texto").classList.contains("plegado") && !document.querySelector("#f-leer").hidden), `${T}: la descripción larga no sale plegada`);
+    await p.click("#f-leer");
+    ok(await p.evaluate(() => !document.querySelector("#f-texto").classList.contains("plegado") && document.querySelector("#f-leer").hidden), `${T}: «Leer la descripción entera» no abre el texto`);
     // Nada de menos de 44 px ni nada que se salga, también con letra muy grande
     for (const letra of ["grande", "muy"]){
       await p.evaluate(l => localStorage.setItem("senderos-pref", JSON.stringify({letra: l, tema: "auto", orden: "nombre"})), letra);
