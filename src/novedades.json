@@ -1,5 +1,11 @@
 [
  [
+  "1.5.2",
+  [
+   "🔄 Rutas puestas al día con senderosdealmeria.es: Los Molinos y las Fuentes (PR-A 354)."
+  ]
+ ],
+ [
   "1.5.1",
   [
    "🛠️ Con el lector de pantalla, los botones del inicio, de Mis rutas y del paso a paso ya no juntan el nombre y el número (antes se oía «Para niños49 rutas»).",
