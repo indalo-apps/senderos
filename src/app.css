@@ -502,3 +502,16 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 
 /* 1.8.5 · con una ruta elegida, los botones del mapa van en fila arriba a la derecha: la tarjeta de abajo ya no los tapa (con la letra grande y en iPhone de 375 o 390 de ancho los tapaba) */
 .mapa-caja.con-sel .mapa-zoom{flex-direction:row}
+
+/* 1.9 · la lista distingue de un vistazo las rutas hechas (tarjeta verde clara) y las que quieres hacer (crema); las sin hacer, como siempre. El estado sigue llevando icono y texto */
+:root{--h-fondo:#e1efe6;--h-borde:#8fbfa3;--q-fondo:#fbf1dc;--q-borde:#e0b765;--est-h-fondo:#2f5546;--est-h-txt:#fff;--est-q-fondo:#f3dfb8;--est-q-txt:#6b4410}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){--h-fondo:#1c3a2f;--h-borde:#3f7a62;--q-fondo:#3a2f17;--q-borde:#8a6a2c;--est-h-fondo:#2c6a55;--est-h-txt:#fff;--est-q-fondo:#5a4217;--est-q-txt:#f6e2b4}}
+:root[data-tema="oscuro"]{--h-fondo:#1c3a2f;--h-borde:#3f7a62;--q-fondo:#3a2f17;--q-borde:#8a6a2c;--est-h-fondo:#2c6a55;--est-h-txt:#fff;--est-q-fondo:#5a4217;--est-q-txt:#f6e2b4}
+.tarjetas .tj-h,.tarjetas .tj-q{border-radius:12px;padding-left:8px;padding-right:8px}
+.tarjetas .tj-h{background:var(--h-fondo);box-shadow:inset 0 0 0 1px var(--h-borde)}
+.tarjetas .tj-q{background:var(--q-fondo);box-shadow:inset 0 0 0 1px var(--q-borde)}
+.tarjetas>li+li .tj-h,.tarjetas>li+li .tj-q{border-top:0}
+.tarjetas>li:has(.tj-h,.tj-q){margin:3px 0}
+.tj .est-h,.tj .est-q{padding:1px 9px 1px 5px;border-radius:99px}
+.tj .est-h{background:var(--est-h-fondo);color:var(--est-h-txt)}
+.tj .est-q{background:var(--est-q-fondo);color:var(--est-q-txt)}

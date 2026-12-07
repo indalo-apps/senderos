@@ -74,7 +74,7 @@ function horasCorto(h){ if (h == null) return ""; const hh = Math.floor(h), mm =
 function tarjeta(r, origen, extra = ""){
   const f = fotoUrl(r, 480), d = aMiKm(r);
   const datos = [km(r), r.desnivel != null && "↑" + nf(r.desnivel, 0) + " m", horasCorto(r.horas)].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join(" · ");
-  return `<li><button type="button" class="tj" data-ir="#r/${r.id}" data-desde="${origen}">
+  return `<li><button type="button" class="tj${hecha(r) ? " tj-h" : quiero(r) ? " tj-q" : ""}" data-ir="#r/${r.id}" data-desde="${origen}">
     ${f ? `<img src="${f}" alt="" width="76" height="76" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
     <span class="tj-t"><b>${esc(r.corto)}</b>
       <span class="tj-z">${baliza(r)}${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>

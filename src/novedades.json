@@ -1,5 +1,11 @@
 [
  [
+  "1.9",
+  [
+   "🟩 En la lista de rutas, las que ya has hecho salen con la tarjeta en verde claro y las que quieres hacer, en crema; las sin hacer, como siempre. La etiqueta «Hecha» o «La quiero hacer» sigue ahí, con su icono."
+  ]
+ ],
+ [
   "1.8.5",
   [
    "🛠️ En las tarjetas de ruta, la etiqueta «Cine» ya no sale cortada en los iPhone de 375 de ancho: si las etiquetas no caben, bajan a otra línea. Lo mismo con los datos de km, desnivel y horas.",
