@@ -1,5 +1,11 @@
 [
  [
+  "1.7.1",
+  [
+   "🖐️ Mapa en el iPad: con el mapa alejado ya se puede arrastrar (antes volvía solo a su sitio), el pellizco se queda en el zoom que dejas sin dar saltos y no salen rayas entre los trozos del mapa."
+  ]
+ ],
+ [
   "1.7",
   [
    "🗺️ Mapa nuevo: en la pestaña Mapa se ve el mapa topográfico del Instituto Geográfico Nacional, con relieve, pueblos, carreteras y caminos, y se mueve y acerca con los dedos.",

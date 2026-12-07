@@ -152,6 +152,14 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     ok(await aLaVista("#mapa-sel .tj") && await p.evaluate(() => { const m = marcadores["5719"]; const r = m && m.getElement() && m.getElement().getBoundingClientRect(), s = document.querySelector("#mapa-sel").getBoundingClientRect(); return r && r.bottom < s.top; }), `${T}: «En el mapa» con el mapa real no enseña la ruta por encima de su tarjeta`);
     { const r = await p.evaluate(() => [...document.querySelectorAll("button, a[href], summary")].filter(e => { const b = e.getBoundingClientRect(); return b.width && !e.closest(".texto, .credito, .ayuda, p, .leaflet-control-attribution") && (b.height < 43.5 || b.width < 43.5); }).map(e => (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 25)));
       ok(!r.length, `${T}: en el mapa real hay botones de menos de 44 px: ${r.slice(0, 4).join(" · ")}`); }
+    // 1.7.1: en un iPad (pantalla ancha), el mapa alejado se deja arrastrar y el pellizco no salta a un zoom entero
+    await p.setViewportSize({width: 820, height: 1180}); await ir("#mapa"); await p.reload(); await p.waitForSelector("#mapa-l .leaflet-marker-icon", {timeout: 5000}).catch(() => {});
+    await p.evaluate(() => { LM.setZoom(LM.getMinZoom(), {animate: false}); }); await p.waitForTimeout(300);
+    { const a = await p.evaluate(() => LM.getCenter().lng);
+      await p.evaluate(() => { LM.panBy([-300, 0], {animate: false}); LM.fire("dragend"); }); await p.waitForTimeout(700);   // los límites justos de la 1.7 lo devolvían a su sitio
+      ok(Math.abs(await p.evaluate(() => LM.getCenter().lng) - a) > .3, `${T}: en el iPad el mapa alejado no se deja arrastrar`); }
+    ok(await p.evaluate(() => LM.options.zoomSnap < 1), `${T}: el zoom del mapa salta a números enteros`);
+    await p.setViewportSize({width: W, height: H});
     // Si no llegan las teselas, se ve el dibujo y se avisa
     await ctx.unroute(/ign\.es/); await ctx.route(/ign\.es/, r => r.abort());
     await p.evaluate(() => localStorage.setItem("senderos-capa", "\"topo\"")); await ir("#mapa"); await p.reload(); await p.waitForSelector("#mapa-svg", {timeout: 6000}).catch(() => {});

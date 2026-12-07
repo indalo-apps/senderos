@@ -271,7 +271,10 @@ function iconoGrupo(c){
 }
 function mapaReal(){
   const el = $("#mapa-l");
-  LM = L.map(el, {zoomControl: false, minZoom: 8, maxZoom: 17, maxBounds: [[36.2, -3.9], [38.6, -0.9]], maxBoundsViscosity: .8, tapTolerance: 12});
+  // Límites amplios y sin «viscosidad»: con unos justos, en el iPad (pantalla ancha) el mapa alejado no se dejaba arrastrar.
+  // zoomSnap .25: al pellizcar se queda donde lo dejas, sin saltar al zoom entero más cercano.
+  LM = L.map(el, {zoomControl: false, minZoom: 8, maxZoom: 17, maxBounds: [[34.6, -6.6], [40.4, 1.8]], zoomSnap: .25, zoomDelta: 1, wheelPxPerZoomLevel: 90, bounceAtZoomLimits: false, tapTolerance: 12});
+  if (window.ResizeObserver) new ResizeObserver(() => LM && LM.invalidateSize({pan: false})).observe(el);   // al girar el iPad
   LM.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   const op = {maxZoom: 17, maxNativeZoom: 17, crossOrigin: false, attribution: CAPA === "sat" ? '© <a href="https://www.ign.es">IGN</a> (PNOA)' : '© <a href="https://www.ign.es">Instituto Geográfico Nacional</a>'};
   const capa = L.tileLayer(CAPA === "sat" ? IGN("pnoa-ma", "OI.OrthoimageCoverage") : IGN("mapa-raster", "MTN"), op).addTo(LM);
