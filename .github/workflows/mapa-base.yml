@@ -1,0 +1,24 @@
+# Prepara el fondo del dibujo de la pestaña Mapa (relieve, pueblos, ríos y autovías) y lo guarda en el repositorio.
+# Se lanza a mano; no publica: la app lo usa a partir de la siguiente versión.
+name: Mapa base
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mapa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund sharp@0.34
+      - run: node herramientas/mapa-base.js
+      - name: Guardar
+        run: |
+          git config user.name "Mapa base (GitHub Actions)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mapa/relieve.webp datos/mapa-base.json
+          git commit -m "Mapa base: relieve (Terrain Tiles) y pueblos, ríos y autovías (OpenStreetMap)" || echo "sin cambios"
+          git push
