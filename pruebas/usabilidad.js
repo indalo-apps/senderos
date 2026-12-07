@@ -12,6 +12,7 @@ const srv = http.createServer((q, s) => {
   s.writeHead(200, {"Content-Type": TIPOS[path.extname(f)] || "application/octet-stream"}); fs.createReadStream(f).pipe(s);
 });
 const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+const TESELA = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN8+/btfwAJYQPS6cS8kQAAAABJRU5ErkJggg==", "base64");
 let fallos = 0, bien = 0;
 const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m); } };
 
@@ -22,6 +23,9 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   for (const [W, H] of [[375, 667], [390, 664]]){
     const ctx = await nav.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA, serviceWorkers: "block"});
     await ctx.route(/senderosdealmeria\.es/, r => r.abort());
+    // El mapa del IGN no se pide: cada tesela es una imagen gris. Las pruebas del dibujo lo fuerzan; las del mapa real, al final.
+    await ctx.route(/ign\.es/, r => r.fulfill({status: 200, contentType: "image/png", body: TESELA}));
+    await ctx.addInitScript(() => { if (!localStorage.getItem("prueba-real")) localStorage.setItem("senderos-capa", "\"dibujo\""); });
     const p = await ctx.newPage(), T = `${W}×${H}`;
     // límite de lo que se ve: la barra de abajo (y el aviso de instalar, si está)
     const limite = () => p.evaluate(() => { const t = document.querySelector("#tabs").getBoundingClientRect().top; const ik = document.querySelector(".ik-banner"); const b = ik && ik.getBoundingClientRect(); return b && b.height ? Math.min(t, b.top) : t; });
@@ -126,6 +130,33 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
           return B.every(b => b.left >= c.left - 1 && b.right <= c.right + 1) && B.every((a, i) => B.every((b, j) => i >= j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); }), `${T} letra ${letra}: los nombres de las sierras se salen o se pisan`);
       }
     }
+    // 1.7: el mapa real del IGN (teselas falsas en la prueba): se ve entero, agrupa, acerca al tocar un número y abre la ruta al tocar un punto
+    await p.evaluate(() => { localStorage.setItem("prueba-real", "1"); localStorage.setItem("senderos-capa", "\"topo\""); localStorage.removeItem("senderos-vista"); localStorage.removeItem("senderos-ver-mapa");
+      localStorage.setItem("senderos-pref", JSON.stringify({letra: "normal", tema: "auto", orden: "nombre"})); });
+    await ir("#mapa"); await p.reload(); await p.waitForSelector("#mapa-l .leaflet-marker-icon", {timeout: 5000}).catch(() => {});
+    ok(await p.$("#mapa-l .leaflet-tile") != null, `${T}: el mapa real no pide teselas del IGN`);
+    ok(await p.$$eval("#mapa-l .l-p, #mapa-l .l-g", L => L.length) > 5, `${T}: el mapa real casi no tiene puntos`);
+    { const c = await p.evaluate(() => { const r = document.querySelector("#mapa-caja").getBoundingClientRect(); return {top: r.top, bottom: r.bottom, h: r.height}; });
+      ok(c.top < 260 && c.h >= 300, `${T}: el mapa real empieza a ${Math.round(c.top)} px y mide ${Math.round(c.h)} px`);
+      ok(c.bottom <= await p.evaluate(() => document.querySelector("#tabs").getBoundingClientRect().top) + 1, `${T}: el mapa real queda cortado por la barra de abajo`); }
+    ok(await p.$$eval("#mapa-l [role=button]", L => L.every(e => (e.getAttribute("aria-label") || "").trim())), `${T}: algún punto del mapa real no tiene nombre para el lector de pantalla`);
+    { const z0 = await p.evaluate(() => LM.getZoom()); await p.click("#mapa-l .l-g"); await p.waitForTimeout(700);
+      ok(await p.evaluate(() => LM.getZoom()) > z0, `${T}: tocar un número no acerca el mapa real`); }
+    await p.evaluate(() => LM.setView([RID["5719"].lat, RID["5719"].lng], 15, {animate: false})); await p.waitForTimeout(400);
+    await p.evaluate(() => { const m = marcadores["5719"]; m.fire("click"); }); await p.waitForTimeout(500);
+    ok(await aLaVista("#mapa-sel .tj"), `${T}: en el mapa real, tocar un punto no enseña su ruta`);
+    ok(await p.evaluate(() => document.querySelector("#mapa-l").classList.contains("con-nombres")), `${T}: de cerca no salen los nombres de las rutas`);
+    await p.click('.capas [data-capa="sat"]'); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => [...document.querySelectorAll("#mapa-l .leaflet-tile")].some(i => /pnoa/.test(i.src))), `${T}: «Satélite» no pone la foto del IGN`);
+    await ir("#r/5719"); await p.click("#f-enmapa"); await p.waitForSelector("#mapa-l"); await p.waitForTimeout(600);
+    ok(await aLaVista("#mapa-sel .tj") && await p.evaluate(() => { const m = marcadores["5719"]; const r = m && m.getElement() && m.getElement().getBoundingClientRect(), s = document.querySelector("#mapa-sel").getBoundingClientRect(); return r && r.bottom < s.top; }), `${T}: «En el mapa» con el mapa real no enseña la ruta por encima de su tarjeta`);
+    { const r = await p.evaluate(() => [...document.querySelectorAll("button, a[href], summary")].filter(e => { const b = e.getBoundingClientRect(); return b.width && !e.closest(".texto, .credito, .ayuda, p, .leaflet-control-attribution") && (b.height < 43.5 || b.width < 43.5); }).map(e => (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 25)));
+      ok(!r.length, `${T}: en el mapa real hay botones de menos de 44 px: ${r.slice(0, 4).join(" · ")}`); }
+    // Si no llegan las teselas, se ve el dibujo y se avisa
+    await ctx.unroute(/ign\.es/); await ctx.route(/ign\.es/, r => r.abort());
+    await p.evaluate(() => localStorage.setItem("senderos-capa", "\"topo\"")); await ir("#mapa"); await p.reload(); await p.waitForSelector("#mapa-svg", {timeout: 6000}).catch(() => {});
+    ok(await p.$("#mapa-svg") != null && /dibujo/.test(await p.$eval("#mapa-msg", e => e.textContent)), `${T}: sin teselas del IGN no se pasa al dibujo con aviso`);
+    await p.evaluate(() => localStorage.removeItem("prueba-real"));
     await ctx.close();
   }
   await nav.close(); srv.close();

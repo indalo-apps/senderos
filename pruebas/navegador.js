@@ -26,6 +26,9 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   p.on("console", m => { if (m.type() === "error" && !/Failed to load resource|ERR_INTERNET_DISCONNECTED|net::/.test(m.text())) errores.push(m.text()); });
   // Las imágenes de senderosdealmeria.es no se piden en las pruebas
   await ctx.route(/senderosdealmeria\.es/, r => r.abort());
+  // El mapa del IGN: teselas grises de mentira
+  const TESELA = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN8+/btfwAJYQPS6cS8kQAAAABJRU5ErkJggg==", "base64");
+  await ctx.route(/ign\.es/, r => r.fulfill({status: 200, contentType: "image/png", body: TESELA}));
 
   async function axe(nombre){
     await p.evaluate(AXE);
@@ -68,7 +71,8 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
 
   // 4. El mapa pinta puntos y abre una ruta al tocar un punto suelto
   await ir("#mapa");
-  const nPuntos = await p.$$eval("#m-puntos .m-p, #m-puntos .m-g", L => L.length);
+  await p.waitForSelector("#mapa-l .leaflet-marker-icon", {timeout: 5000}).catch(() => {});
+  const nPuntos = await p.$$eval("#m-puntos .m-p, #m-puntos .m-g, #mapa-l .l-p, #mapa-l .l-g", L => L.length);
   ok(nPuntos > 5, "el mapa casi no tiene puntos: " + nPuntos);
 
   // 5. Sin conexión: con el service worker ya instalado, la app y la ficha visitada se abren sin red
@@ -79,6 +83,9 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   ok(await p.$("main h1") != null, "sin conexión la app no se abre");
   await p.waitForTimeout(600);
   ok(await p.$eval("#f-texto", e => !/No se ha podido cargar/.test(e.textContent)).catch(() => false), "sin conexión no sale el texto de una ruta ya vista");
+  // 1.7: sin conexión, la pestaña Mapa enseña el dibujo de la provincia (el mapa del IGN necesita red)
+  await p.goto(URL0 + "#mapa").catch(() => {}); await p.waitForSelector("main h1", {timeout: 5000}).catch(() => {}); await p.waitForTimeout(400);
+  ok(await p.$("#mapa-svg #m-puntos .m-p, #mapa-svg #m-puntos .m-g") != null, "sin conexión el mapa no enseña el dibujo con las rutas");
   await ctx.setOffline(false);
 
   ok(!errores.length, "errores en la consola: " + errores.slice(0, 5).join(" | "));

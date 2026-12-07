@@ -1,5 +1,14 @@
 [
  [
+  "1.7",
+  [
+   "🗺️ Mapa nuevo: en la pestaña Mapa se ve el mapa topográfico del Instituto Geográfico Nacional, con relieve, pueblos, carreteras y caminos, y se mueve y acerca con los dedos.",
+   "🛰️ Botón «Satélite» para ver la foto aérea del IGN (PNOA), y «Dibujo» para el mapa de antes.",
+   "🔢 Las rutas que salen juntas forman un número: al tocarlo el mapa se acerca y se separan. De cerca sale el nombre de cada ruta, y las hechas (✓) y las que quieres hacer (★) se ven siempre.",
+   "📴 Sin conexión, la pestaña Mapa enseña el dibujo de la provincia, como hasta ahora."
+  ]
+ ],
+ [
   "1.6",
   [
    "🎨 Revisión de diseño: la acción principal de cada pantalla va rellena («Rutas cerca de mí» en el inicio, «Cómo llegar» en la ficha) y las demás con borde o como texto.",
