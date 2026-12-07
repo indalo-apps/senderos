@@ -1,5 +1,11 @@
 [
  [
+  "1.8.2",
+  [
+   "🏔️ El mapa de las sierras del inicio lleva el mismo fondo que la pestaña Mapa: relieve, ríos y autovías."
+  ]
+ ],
+ [
   "1.8.1",
   [
    "🔍 Muy de cerca, el punto de Almería y la línea de costa ya no salen enormes."

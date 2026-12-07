@@ -36,6 +36,8 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     ok(await p.evaluate(() => [...document.querySelectorAll(".rapido button, .im-z, .otras, .destacada")].every(b => !/[a-záéíóúñü)][0-9]/i.test(b.textContent.replace(/\s+/g, " ")))), `${T}: el lector de pantalla junta texto y número en un botón del inicio («Para niños49 rutas»)`);
     ok(await p.evaluate(() => { const c = document.querySelector(".ini-mapa").getBoundingClientRect(), B = [...document.querySelectorAll(".im-z")].map(b => b.getBoundingClientRect());
       return B.every(b => b.left >= c.left - 1 && b.right <= c.right + 1) && B.every((a, i) => B.every((b, j) => i >= j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); }), `${T}: los nombres de las sierras se salen del mapa o se pisan`);
+    // 1.8.2: el mapa del inicio tiene el mismo fondo que la pestaña Mapa (relieve, ríos y autovías)
+    ok(await p.evaluate(() => !!document.querySelector(".ini-mapa .m-relieve") && !!document.querySelector(".ini-mapa .m-rio") && !!document.querySelector(".ini-mapa .m-via")), `${T}: el mapa del inicio no tiene el relieve, los ríos o las autovías`);
     ok(await p.evaluate(() => { const i = document.querySelector("#ini-q"); return i.scrollWidth <= i.clientWidth + 2 && i.getBoundingClientRect().width > innerWidth * 0.75; }), `${T}: el buscador del inicio es estrecho`);
 
     // Rutas: varias tarjetas a la vista y compactas

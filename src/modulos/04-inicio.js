@@ -53,6 +53,9 @@ function mapaZonas(limpio){
     <svg viewBox="0 0 ${MAPA.W} ${MAPA.H}" aria-hidden="true" focusable="false">
       <rect width="${MAPA.W}" height="${MAPA.H}" class="m-mar"/>
       <path class="m-vec" d="${MAPA.vecinas}"/><path class="m-halo" d="${MAPA.almeria}"/><path class="m-tierra" d="${MAPA.almeria}"/>
+      <image href="mapa/relieve.webp" x="0" y="0" width="${MAPA.W}" height="${MAPA.H}" preserveAspectRatio="none" class="m-relieve"/>
+      <path class="m-vec m-velo" d="${MAPA.vecinas}"/><path class="m-borde" d="${MAPA.almeria}"/>
+      ${MAPA.base ? `<path class="m-rio" d="${MAPA.base.rios}" vector-effect="non-scaling-stroke"/><path class="m-via-f" d="${MAPA.base.autovias}" vector-effect="non-scaling-stroke"/><path class="m-via" d="${MAPA.base.autovias}" vector-effect="non-scaling-stroke"/>` : ""}
       ${pts.filter(p => !p.h).map(p => `<circle class="im-p" cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="11"/>`).join("")}
       ${pts.filter(p => p.h).map(p => `<circle class="im-h" cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="17"/>`).join("")}
     </svg>
