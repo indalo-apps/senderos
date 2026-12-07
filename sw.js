@@ -5,12 +5,12 @@
 // - Fotos de portada (fotos/*.webp): caché aparte que no se borra al actualizar. Solo se guardan las respuestas buenas.
 // - Textos y recorridos de las rutas (textos/*.html, trazados/*.json): se sirven al momento desde la caché y se ponen al día por detrás (así se leen sin cobertura).
 // - Mapas, perfiles y fotos de senderosdealmeria.es: solo se guardan los de las rutas que se guardan «para sin conexión» (lo hace la app).
-const CACHE = "senderos-1.7.1";
+const CACHE = "senderos-1.7.2";
 const FOTOS = "senderos-fotos-1";
 const TEXTOS = "senderos-textos-1";
 const WEB = "senderos-web-1";
 const GUARDAR = [FOTOS, TEXTOS, WEB];
-const ARCHIVOS = ["index.html","app.72ac939d.css","datos.686c8ace.js","app.b9295910.js","fuentes/barlow-sc-600.woff2","fuentes/barlow-sc-700.woff2","fuentes/source-serif-4-700.woff2","fuentes/source-serif-4-400-italic.woff2","lib/leaflet-1.9.4.css","lib/markercluster-1.5.3.css","lib/leaflet-1.9.4.js","lib/leaflet.markercluster-1.5.3.js"];
+const ARCHIVOS = ["index.html","app.9d3db3fc.css","datos.686c8ace.js","app.696d60d8.js","fuentes/barlow-sc-600.woff2","fuentes/barlow-sc-700.woff2","fuentes/source-serif-4-700.woff2","fuentes/source-serif-4-400-italic.woff2","lib/leaflet-1.9.4.css","lib/markercluster-1.5.3.css","lib/leaflet-1.9.4.js","lib/leaflet.markercluster-1.5.3.js"];
 const ICONOS = ["manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-152.png", "icon-167.png", "icon-maskable-512.png", "favicon-32.png"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {

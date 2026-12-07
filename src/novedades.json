@@ -1,5 +1,11 @@
 [
  [
+  "1.7.2",
+  [
+   "🗺️ Fuera las rayas claras que salían entre los trozos del mapa topográfico y del satélite."
+  ]
+ ],
+ [
   "1.7.1",
   [
    "🖐️ Mapa en el iPad: con el mapa alejado ya se puede arrastrar (antes volvía solo a su sitio), el pellizco se queda en el zoom que dejas sin dar saltos y no salen rayas entre los trozos del mapa."

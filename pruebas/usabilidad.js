@@ -159,6 +159,8 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
       await p.evaluate(() => { LM.panBy([-300, 0], {animate: false}); LM.fire("dragend"); }); await p.waitForTimeout(700);   // los límites justos de la 1.7 lo devolvían a su sitio
       ok(Math.abs(await p.evaluate(() => LM.getCenter().lng) - a) > .3, `${T}: en el iPad el mapa alejado no se deja arrastrar`); }
     ok(await p.evaluate(() => LM.options.zoomSnap < 1), `${T}: el zoom del mapa salta a números enteros`);
+    // 1.7.2: sin rayas entre teselas: se solapan y no se suman (la mezcla «plus-lighter» de Leaflet las hacía claras)
+    ok(await p.$eval("#mapa-l img.leaflet-tile", t => { const c = getComputedStyle(t); return c.mixBlendMode === "normal" && parseFloat(c.width) > 256; }), `${T}: las teselas del mapa dejan rayas entre ellas`);
     await p.setViewportSize({width: W, height: H});
     // Si no llegan las teselas, se ve el dibujo y se avisa
     await ctx.unroute(/ign\.es/); await ctx.route(/ign\.es/, r => r.abort());
