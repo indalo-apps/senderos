@@ -12,7 +12,6 @@ const srv = http.createServer((q, s) => {
   s.writeHead(200, {"Content-Type": TIPOS[path.extname(f)] || "application/octet-stream"}); fs.createReadStream(f).pipe(s);
 });
 const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
-const TESELA = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN8+/btfwAJYQPS6cS8kQAAAABJRU5ErkJggg==", "base64");
 let fallos = 0, bien = 0;
 const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m); } };
 
@@ -23,9 +22,6 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   for (const [W, H] of [[375, 667], [390, 664]]){
     const ctx = await nav.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA, serviceWorkers: "block"});
     await ctx.route(/senderosdealmeria\.es/, r => r.abort());
-    // El mapa del IGN no se pide: cada tesela es una imagen gris. Las pruebas del dibujo lo fuerzan; las del mapa real, al final.
-    await ctx.route(/ign\.es/, r => r.fulfill({status: 200, contentType: "image/png", body: TESELA}));
-    await ctx.addInitScript(() => { if (!localStorage.getItem("prueba-real")) localStorage.setItem("senderos-capa", "\"dibujo\""); });
     const p = await ctx.newPage(), T = `${W}×${H}`;
     // límite de lo que se ve: la barra de abajo (y el aviso de instalar, si está)
     const limite = () => p.evaluate(() => { const t = document.querySelector("#tabs").getBoundingClientRect().top; const ik = document.querySelector(".ik-banner"); const b = ik && ik.getBoundingClientRect(); return b && b.height ? Math.min(t, b.top) : t; });
@@ -84,6 +80,13 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     ok(await p.$$eval("#m-puntos .m-p.h", L => L.length) === 1 && await p.$$eval("#m-puntos .m-p.q", L => L.length) === 1, `${T}: a vista de provincia no se ven la ruta hecha y la que quiero hacer`);
     ok(await p.$eval(".chips", e => e.scrollWidth <= e.clientWidth + 2 || e.classList.contains("mas-dcha")), `${T}: la fila de botones del mapa no avisa de que se desliza`);
     ok(await p.$$eval(".m-rot text.z", L => { const c = document.querySelector("#mapa-caja").getBoundingClientRect(); return L.every(t => { const r = t.getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1; }); }), `${T}: algún rótulo del mapa se sale`);
+    // 1.8: el dibujo lleva relieve, ríos, autovías y pueblos; los nombres de los pueblos no pisan los puntos ni se pisan entre sí
+    ok(await p.evaluate(() => { const i = document.querySelector(".m-relieve"); return !!i && !!document.querySelector(".m-rio").getAttribute("d") && !!document.querySelector(".m-via").getAttribute("d"); }), `${T}: al dibujo le falta el relieve, los ríos o las autovías`);
+    ok(await p.$$eval(".m-pb text", L => L.filter(t => t.style.display !== "none" && t.closest(".m-pb").style.display !== "none").length) >= 2, `${T}: de lejos casi no salen nombres de pueblos`);
+    ok(await p.evaluate(() => { const vis = sel => [...document.querySelectorAll(sel)].filter(t => t.style.display !== "none" && getComputedStyle(t.closest("g")).display !== "none").map(t => t.getBoundingClientRect());
+      const T = vis(".m-pb text"), Z = vis(".m-rot text.z"), P = [...document.querySelectorAll("#m-puntos .m-g .f, #m-puntos .m-p .f")].map(c => c.getBoundingClientRect());
+      const pisa = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      return T.every((a, i) => !P.some(b => pisa(a, b)) && !Z.some(b => pisa(a, b)) && T.every((b, j) => j <= i || !pisa(a, b))); }), `${T}: algún nombre de pueblo pisa un punto u otro nombre`);
     // Revisión de diseño (1.2.2): ningún círculo con número tapa una ✓ o una ★
     ok(await p.evaluate(() => { const M = [...document.querySelectorAll("#m-puntos .m-p.h .f, #m-puntos .m-p.q .f")].map(e => e.getBoundingClientRect());
       return [...document.querySelectorAll("#m-puntos .m-g .f")].every(e => { const g = e.getBoundingClientRect(), gx = g.x + g.width / 2, gy = g.y + g.height / 2;
@@ -130,43 +133,6 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
           return B.every(b => b.left >= c.left - 1 && b.right <= c.right + 1) && B.every((a, i) => B.every((b, j) => i >= j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); }), `${T} letra ${letra}: los nombres de las sierras se salen o se pisan`);
       }
     }
-    // 1.7: el mapa real del IGN (teselas falsas en la prueba): se ve entero, agrupa, acerca al tocar un número y abre la ruta al tocar un punto
-    await p.evaluate(() => { localStorage.setItem("prueba-real", "1"); localStorage.setItem("senderos-capa", "\"topo\""); localStorage.removeItem("senderos-vista"); localStorage.removeItem("senderos-ver-mapa");
-      localStorage.setItem("senderos-pref", JSON.stringify({letra: "normal", tema: "auto", orden: "nombre"})); });
-    await ir("#mapa"); await p.reload(); await p.waitForSelector("#mapa-l .leaflet-marker-icon", {timeout: 5000}).catch(() => {});
-    ok(await p.$("#mapa-l .leaflet-tile") != null, `${T}: el mapa real no pide teselas del IGN`);
-    ok(await p.$$eval("#mapa-l .l-p, #mapa-l .l-g", L => L.length) > 5, `${T}: el mapa real casi no tiene puntos`);
-    { const c = await p.evaluate(() => { const r = document.querySelector("#mapa-caja").getBoundingClientRect(); return {top: r.top, bottom: r.bottom, h: r.height}; });
-      ok(c.top < 260 && c.h >= 300, `${T}: el mapa real empieza a ${Math.round(c.top)} px y mide ${Math.round(c.h)} px`);
-      ok(c.bottom <= await p.evaluate(() => document.querySelector("#tabs").getBoundingClientRect().top) + 1, `${T}: el mapa real queda cortado por la barra de abajo`); }
-    ok(await p.$$eval("#mapa-l [role=button]", L => L.every(e => (e.getAttribute("aria-label") || "").trim())), `${T}: algún punto del mapa real no tiene nombre para el lector de pantalla`);
-    { const z0 = await p.evaluate(() => LM.getZoom()); await p.click("#mapa-l .l-g"); await p.waitForTimeout(700);
-      ok(await p.evaluate(() => LM.getZoom()) > z0, `${T}: tocar un número no acerca el mapa real`); }
-    await p.evaluate(() => LM.setView([RID["5719"].lat, RID["5719"].lng], 15, {animate: false})); await p.waitForTimeout(400);
-    await p.evaluate(() => { const m = marcadores["5719"]; m.fire("click"); }); await p.waitForTimeout(500);
-    ok(await aLaVista("#mapa-sel .tj"), `${T}: en el mapa real, tocar un punto no enseña su ruta`);
-    ok(await p.evaluate(() => document.querySelector("#mapa-l").classList.contains("con-nombres")), `${T}: de cerca no salen los nombres de las rutas`);
-    await p.click('.capas [data-capa="sat"]'); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => [...document.querySelectorAll("#mapa-l .leaflet-tile")].some(i => /pnoa/.test(i.src))), `${T}: «Satélite» no pone la foto del IGN`);
-    await ir("#r/5719"); await p.click("#f-enmapa"); await p.waitForSelector("#mapa-l"); await p.waitForTimeout(600);
-    ok(await aLaVista("#mapa-sel .tj") && await p.evaluate(() => { const m = marcadores["5719"]; const r = m && m.getElement() && m.getElement().getBoundingClientRect(), s = document.querySelector("#mapa-sel").getBoundingClientRect(); return r && r.bottom < s.top; }), `${T}: «En el mapa» con el mapa real no enseña la ruta por encima de su tarjeta`);
-    { const r = await p.evaluate(() => [...document.querySelectorAll("button, a[href], summary")].filter(e => { const b = e.getBoundingClientRect(); return b.width && !e.closest(".texto, .credito, .ayuda, p, .leaflet-control-attribution") && (b.height < 43.5 || b.width < 43.5); }).map(e => (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 25)));
-      ok(!r.length, `${T}: en el mapa real hay botones de menos de 44 px: ${r.slice(0, 4).join(" · ")}`); }
-    // 1.7.1: en un iPad (pantalla ancha), el mapa alejado se deja arrastrar y el pellizco no salta a un zoom entero
-    await p.setViewportSize({width: 820, height: 1180}); await ir("#mapa"); await p.reload(); await p.waitForSelector("#mapa-l .leaflet-marker-icon", {timeout: 5000}).catch(() => {});
-    await p.evaluate(() => { LM.setZoom(LM.getMinZoom(), {animate: false}); }); await p.waitForTimeout(300);
-    { const a = await p.evaluate(() => LM.getCenter().lng);
-      await p.evaluate(() => { LM.panBy([-300, 0], {animate: false}); LM.fire("dragend"); }); await p.waitForTimeout(700);   // los límites justos de la 1.7 lo devolvían a su sitio
-      ok(Math.abs(await p.evaluate(() => LM.getCenter().lng) - a) > .3, `${T}: en el iPad el mapa alejado no se deja arrastrar`); }
-    ok(await p.evaluate(() => LM.options.zoomSnap < 1), `${T}: el zoom del mapa salta a números enteros`);
-    // 1.7.2: sin rayas entre teselas: se solapan y no se suman (la mezcla «plus-lighter» de Leaflet las hacía claras)
-    ok(await p.$eval("#mapa-l img.leaflet-tile", t => { const c = getComputedStyle(t); return c.mixBlendMode === "normal" && parseFloat(c.width) > 256; }), `${T}: las teselas del mapa dejan rayas entre ellas`);
-    await p.setViewportSize({width: W, height: H});
-    // Si no llegan las teselas, se ve el dibujo y se avisa
-    await ctx.unroute(/ign\.es/); await ctx.route(/ign\.es/, r => r.abort());
-    await p.evaluate(() => localStorage.setItem("senderos-capa", "\"topo\"")); await ir("#mapa"); await p.reload(); await p.waitForSelector("#mapa-svg", {timeout: 6000}).catch(() => {});
-    ok(await p.$("#mapa-svg") != null && /dibujo/.test(await p.$eval("#mapa-msg", e => e.textContent)), `${T}: sin teselas del IGN no se pasa al dibujo con aviso`);
-    await p.evaluate(() => localStorage.removeItem("prueba-real"));
     await ctx.close();
   }
   await nav.close(); srv.close();

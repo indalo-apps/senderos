@@ -478,39 +478,16 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .cuantas-fila .orden select{border-radius:22px;padding-left:14px!important}
 .tj{padding-top:7px;padding-bottom:7px}
 
-/* 1.7 · Mapa real del IGN (Leaflet) */
-.mapa-l{width:100%;background:var(--suelo);font:inherit}
-.mapa-l:focus-visible{outline:3px solid var(--acento);outline-offset:-3px}
-.mapa-caja.real .mapa-zoom,.mapa-caja.real .mapa-sel{z-index:1001}
-.mapa-caja.real{max-height:calc(100dvh - 300px);min-height:320px}
-.mapa-caja.real .mapa-l{height:100%;max-height:calc(100dvh - 300px);min-height:320px}
-.leaflet-container a{color:var(--acento)}
-.mapa-l .leaflet-control-attribution{font-size:11px;background:color-mix(in srgb,var(--tarjeta) 88%,transparent);color:var(--tinta);padding:1px 6px;border-top-left-radius:8px}
-.l-p,.l-g{background:none;border:0;display:grid!important;place-items:center}
-.l-p svg{width:44%;height:44%;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
-.l-p .l-ph circle{fill:#fff;stroke:#1d2421;stroke-width:3}
-.l-p .l-h{width:58%;height:58%}
-.l-p .l-h circle{fill:#2f5546;stroke:#fff;stroke-width:2.2}
-.l-p .l-h path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.l-p .l-q{width:64%;height:64%}
-.l-p .l-q path{fill:#fff;stroke:#8a5a1e;stroke-width:2.6;stroke-linejoin:round}
-.l-p.sel svg circle,.l-p.sel svg .l-q path,.l-p.sel .l-q path{stroke:#e0a526;stroke-width:5}
-.l-p.sel svg{width:62%;height:62%}
-.l-nom{display:none;position:absolute;left:calc(50% + 14px);top:50%;transform:translateY(-50%);white-space:nowrap;font:700 12.5px var(--sans);color:#1d2421;
-  text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;pointer-events:none;max-width:180px;overflow:hidden;text-overflow:ellipsis}
-.con-nombres .l-nom{display:block}
-.l-g span{display:grid;place-items:center;border-radius:50%;background:#fff;color:#1d2421;border:3px solid #2f5546;font:800 15px var(--sans);
-  box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.l-yo svg{width:26px;height:26px;overflow:visible}
-.l-yo circle:first-child{fill:rgba(43,111,214,.22);stroke:#fff;stroke-width:2.5}
-.l-yo circle:last-child{fill:#2b6fd6;stroke:#fff;stroke-width:2}
-.capas{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 2px 0}
-.capas-t{color:var(--suave);font-size:.93em;margin-right:2px}
-.capas button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--borde);background:var(--tarjeta);color:var(--tinta);font:inherit;font-size:.95em}
-.capas button[aria-pressed="true"]{border-color:var(--tinta);border-width:2.5px;font-weight:700}
-@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .mapa-l .leaflet-tile-pane{filter:brightness(.82) contrast(1.05)}}
-:root[data-tema="oscuro"] .mapa-l .leaflet-tile-pane{filter:brightness(.82) contrast(1.05)}
-@media (prefers-reduced-motion:reduce){.leaflet-zoom-anim .leaflet-zoom-animated{transition:none!important}}
-/* 1.7.1 · sin rayas entre teselas con zoom fraccionario (iPad, Safari) */
-/* el solape tapa las juntas; sin la mezcla «plus-lighter» de Leaflet, que lo convertía en rayas claras */
-.mapa-l img.leaflet-tile{width:256.6px!important;height:256.6px!important;mix-blend-mode:normal!important}
+
+/* 1.8 · Fondo del dibujo: relieve, ríos, autovías y pueblos (se distinguen por la forma, no por el color) */
+.m-relieve{opacity:.85;pointer-events:none}
+.m-velo{opacity:.5;stroke:none}
+.m-borde{fill:none;stroke:var(--suave);stroke-width:1.3;stroke-linejoin:round}
+.m-rio,.lg-rio{fill:none;stroke:var(--mar-txt);stroke-width:1.5px;opacity:.8;stroke-linecap:round;stroke-linejoin:round}
+.m-via-f,.lg-via-f{fill:none;stroke:var(--tinta);stroke-width:4px;opacity:.6;stroke-linecap:round;stroke-linejoin:round}
+.m-via,.lg-via{fill:none;stroke:var(--tarjeta);stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round}
+.m-pb rect,.lg-pb{fill:var(--tinta)}
+.m-pb text{font-family:var(--sans);font-weight:600;fill:var(--tinta);stroke:var(--suelo);paint-order:stroke;stroke-linejoin:round}
+.m-pb.g text{font-weight:800}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .m-relieve{opacity:.7}}
+:root[data-tema="oscuro"] .m-relieve{opacity:.7}

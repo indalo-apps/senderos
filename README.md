@@ -33,7 +33,7 @@ Carlos Moreno Otto.
 
 - Rutas (textos, fichas, fotos, mapas y perfiles): **Senderos de Almería**, [senderosdealmeria.es](https://senderosdealmeria.es/), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). La app quita el diseño de la web, ordena los datos de la ficha y reduce las fotos de portada; lo dice en cada ficha y en Ajustes.
 - Puntos de salida: el mapa de Google My Maps de senderosdealmeria.es.
-- Mapa topográfico y satélite de la pestaña Mapa: © [Instituto Geográfico Nacional](https://www.ign.es) (Mapa Topográfico Nacional y PNOA, CC BY 4.0), con [Leaflet](https://leafletjs.com) 1.9.4 (BSD-2, `lib/LICENSE-leaflet.txt`) y Leaflet.markercluster 1.5.3 (MIT, `lib/LICENSE-markercluster.txt`). Sin conexión se ve el dibujo de la provincia.
+- Relieve del mapa (`mapa/relieve.webp`): Terrain Tiles (Mapzen y AWS Open Data, a partir de SRTM). Pueblos, ríos y autovías (`datos/mapa-base.json`): © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Se preparan con `herramientas/mapa-base.js` (tarea «Mapa base» de GitHub Actions).
 - Límites provinciales: Code for America, [click_that_hood](https://github.com/codeforgermany/click_that_hood) (MIT).
 - Letra de las cifras: Barlow Semi Condensed, The Barlow Project Authors ([SIL Open Font License 1.1](fuentes/OFL.txt)).
 - Letra de los títulos fuera de iPhone y Mac (que usan Iowan Old Style): Source Serif 4, Adobe ([SIL Open Font License 1.1](fuentes/OFL.txt)).

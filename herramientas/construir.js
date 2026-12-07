@@ -18,6 +18,14 @@ const RUTAS = JSON.parse(leer("datos/rutas.json"));
 // Rutas con recorrido (trazados/<id>.json, de herramientas/trazado.js): la ficha lo enseña
 for (const r of RUTAS) if (fs.existsSync(R(`trazados/${r.id}.json`))) r.tr = 1;
 const M = JSON.parse(leer("datos/mapa.json"));
+// Fondo del dibujo (herramientas/mapa-base.js): ríos, autovías y los pueblos que interesan para ir de senderismo
+if (fs.existsSync(R("datos/mapa-base.json"))){
+  const B = JSON.parse(leer("datos/mapa-base.json"));
+  const GRANDES = ["El Ejido", "Roquetas de Mar", "Adra", "Berja", "Vera", "Huércal-Overa", "Albox", "Níjar", "Tabernas", "Vélez-Rubio", "Carboneras", "Mojácar"];
+  const OTROS = ["Dalías", "Garrucha", "Cuevas del Almanzora", "Olula del Río", "Macael", "Tíjola", "Serón", "Vélez-Blanco", "María", "Pulpí", "Sorbas", "Gérgal", "Fiñana", "Abla", "Laujar de Andarax", "Bayárcal", "Alhama de Almería", "Lucainena de las Torres", "Bacares", "Cóbdar", "Turre", "Gádor"];
+  M.base = {rios: B.rios, autovias: B.autovias,
+    pueblos: B.pueblos.filter(p => GRANDES.includes(p[0]) || OTROS.includes(p[0])).map(([n, x, y]) => [n, x, y, GRANDES.includes(n) ? 1 : 0]).sort((a, b) => b[3] - a[3])};
+}
 const ACT = (fs.existsSync(R("crudo/informe.txt")) ? leer("crudo/informe.txt").slice(0, 10) : "").trim();
 const datosJs = "const RUTAS = " + JSON.stringify(RUTAS) + ";\nconst MAPA = " + JSON.stringify(M) + ";\nconst DATOS_FECHA = " + JSON.stringify(ACT) + ";\n";
 
@@ -29,7 +37,7 @@ const html = leer("src/plantilla.html")
   .replace(/@VERSION@/g, VERSION)
   .replace("@CSS@", nCss).replace("@JS@", nJs).replace("@DATOS@", nDatos);
 const archivos = {[nCss]: css, [nJs]: js, [nDatos]: datosJs, "index.html": html};
-const ARCHIVOS = ["index.html", nCss, nDatos, nJs, "fuentes/barlow-sc-600.woff2", "fuentes/barlow-sc-700.woff2", "fuentes/source-serif-4-700.woff2", "fuentes/source-serif-4-400-italic.woff2", "lib/leaflet-1.9.4.css", "lib/markercluster-1.5.3.css", "lib/leaflet-1.9.4.js", "lib/leaflet.markercluster-1.5.3.js"];
+const ARCHIVOS = ["index.html", nCss, nDatos, nJs, "fuentes/barlow-sc-600.woff2", "fuentes/barlow-sc-700.woff2", "fuentes/source-serif-4-700.woff2", "fuentes/source-serif-4-400-italic.woff2", "mapa/relieve.webp"];
 const sw = leer("sw.js")
   .replace(/const CACHE = "senderos-[^"]+"/, `const CACHE = "senderos-${VERSION}"`)
   .replace(/const ARCHIVOS = \[.*?\];/, `const ARCHIVOS = ${JSON.stringify(ARCHIVOS)};`);

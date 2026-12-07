@@ -1,5 +1,5 @@
-const VERSION = "1.7.2";
-const NOVEDADES = [["1.7.2",["🗺️ Fuera las rayas claras que salían entre los trozos del mapa topográfico y del satélite."]],["1.7.1",["🖐️ Mapa en el iPad: con el mapa alejado ya se puede arrastrar (antes volvía solo a su sitio), el pellizco se queda en el zoom que dejas sin dar saltos y no salen rayas entre los trozos del mapa."]],["1.7",["🗺️ Mapa nuevo: en la pestaña Mapa se ve el mapa topográfico del Instituto Geográfico Nacional, con relieve, pueblos, carreteras y caminos, y se mueve y acerca con los dedos.","🛰️ Botón «Satélite» para ver la foto aérea del IGN (PNOA), y «Dibujo» para el mapa de antes.","🔢 Las rutas que salen juntas forman un número: al tocarlo el mapa se acerca y se separan. De cerca sale el nombre de cada ruta, y las hechas (✓) y las que quieres hacer (★) se ven siempre.","📴 Sin conexión, la pestaña Mapa enseña el dibujo de la provincia, como hasta ahora."]],["1.6",["🎨 Revisión de diseño: la acción principal de cada pantalla va rellena («Rutas cerca de mí» en el inicio, «Cómo llegar» en la ficha) y las demás con borde o como texto.","🎨 Ajustes es ahora el engranaje de la esquina, sin competir con el nombre de la app.","📖 En la ficha, las descripciones largas salen plegadas con «Leer la descripción entera», la dificultad ya no se parte en dos líneas y los botones de arriba alinean sus nombres.","🗺️ Mapa: la cabecera ya no baja al entrar, los nombres de las sierras se leen mejor (sobre todo en oscuro) y la lista «Rutas que se ven en el mapa» vuelve a ponerse al día al abrirla.","✨ Tarjetas con la dificultad más grande, desplegable de ordenar con el estilo de la app y la misma letra de títulos en Android y Windows (Source Serif 4)."]],["1.5.2",["🔄 Rutas puestas al día con senderosdealmeria.es: Los Molinos y las Fuentes (PR-A 354)."]],["1.5.1",["🛠️ Con el lector de pantalla, los botones del inicio, de Mis rutas y del paso a paso ya no juntan el nombre y el número (antes se oía «Para niños49 rutas»).","🛠️ Sin conexión, las fotos de la descripción que no se pueden cargar ya no dejan enlaces vacíos."]],["1.5",["🥾 Primera ruta con el recorrido dentro de la app: Playazo de Rodalquilar – Cerro de los Lobos. Plano con el sentido de la marcha, perfil de altitud, sus 23 puntos de paso y «¿Dónde estoy en la ruta?», que funciona sin cobertura si guardas la ruta.","🛠️ Esa ruta sale ahora entre las de junto al mar.","🛠️ Con la letra muy grande, «La he hecho» y «Quiero hacerla» se ponen una debajo de la otra en lugar de salirse de la pantalla."]],["1.4",["🗺️ El inicio abre con el mapa de la provincia: toca una sierra para ver sus rutas; las que has hecho salen marcadas.","📷 «Una ruta para hoy» con la foto de borde a borde y sus cifras debajo.","🎨 Colores nuevos «cal, esparto y baliza»: fondo blanco de cal, tierra de esparto en los mapas y ocre de Tabernas en «La quiero hacer».","👆 «Para elegir rápido» en botones cortos con el número de rutas."]],["1.3",["🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.","🔢 Las cifras (km, desnivel, horas) van en una letra estrecha y clara, como la de los paneles de los senderos.","🧹 Listas más limpias: las rutas, las cifras de la ficha y de Mis rutas y los enlaces van separados por una línea, sin cajas."]],["1.2.2",["🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.","🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).","📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.","🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."]],["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
+const VERSION = "1.8";
+const NOVEDADES = [["1.8",["🗺️ Vuelve el dibujo de la provincia a la pestaña Mapa, ahora con el relieve de las sierras, los pueblos, los ríos y las ramblas principales y las autovías. Funciona sin conexión.","🧹 Fuera el mapa del IGN y los botones Topográfico y Satélite."]],["1.7.2",["🗺️ Fuera las rayas claras que salían entre los trozos del mapa topográfico y del satélite."]],["1.7.1",["🖐️ Mapa en el iPad: con el mapa alejado ya se puede arrastrar (antes volvía solo a su sitio), el pellizco se queda en el zoom que dejas sin dar saltos y no salen rayas entre los trozos del mapa."]],["1.7",["🗺️ Mapa nuevo: en la pestaña Mapa se ve el mapa topográfico del Instituto Geográfico Nacional, con relieve, pueblos, carreteras y caminos, y se mueve y acerca con los dedos.","🛰️ Botón «Satélite» para ver la foto aérea del IGN (PNOA), y «Dibujo» para el mapa de antes.","🔢 Las rutas que salen juntas forman un número: al tocarlo el mapa se acerca y se separan. De cerca sale el nombre de cada ruta, y las hechas (✓) y las que quieres hacer (★) se ven siempre.","📴 Sin conexión, la pestaña Mapa enseña el dibujo de la provincia, como hasta ahora."]],["1.6",["🎨 Revisión de diseño: la acción principal de cada pantalla va rellena («Rutas cerca de mí» en el inicio, «Cómo llegar» en la ficha) y las demás con borde o como texto.","🎨 Ajustes es ahora el engranaje de la esquina, sin competir con el nombre de la app.","📖 En la ficha, las descripciones largas salen plegadas con «Leer la descripción entera», la dificultad ya no se parte en dos líneas y los botones de arriba alinean sus nombres.","🗺️ Mapa: la cabecera ya no baja al entrar, los nombres de las sierras se leen mejor (sobre todo en oscuro) y la lista «Rutas que se ven en el mapa» vuelve a ponerse al día al abrirla.","✨ Tarjetas con la dificultad más grande, desplegable de ordenar con el estilo de la app y la misma letra de títulos en Android y Windows (Source Serif 4)."]],["1.5.2",["🔄 Rutas puestas al día con senderosdealmeria.es: Los Molinos y las Fuentes (PR-A 354)."]],["1.5.1",["🛠️ Con el lector de pantalla, los botones del inicio, de Mis rutas y del paso a paso ya no juntan el nombre y el número (antes se oía «Para niños49 rutas»).","🛠️ Sin conexión, las fotos de la descripción que no se pueden cargar ya no dejan enlaces vacíos."]],["1.5",["🥾 Primera ruta con el recorrido dentro de la app: Playazo de Rodalquilar – Cerro de los Lobos. Plano con el sentido de la marcha, perfil de altitud, sus 23 puntos de paso y «¿Dónde estoy en la ruta?», que funciona sin cobertura si guardas la ruta.","🛠️ Esa ruta sale ahora entre las de junto al mar.","🛠️ Con la letra muy grande, «La he hecho» y «Quiero hacerla» se ponen una debajo de la otra en lugar de salirse de la pantalla."]],["1.4",["🗺️ El inicio abre con el mapa de la provincia: toca una sierra para ver sus rutas; las que has hecho salen marcadas.","📷 «Una ruta para hoy» con la foto de borde a borde y sus cifras debajo.","🎨 Colores nuevos «cal, esparto y baliza»: fondo blanco de cal, tierra de esparto en los mapas y ocre de Tabernas en «La quiero hacer».","👆 «Para elegir rápido» en botones cortos con el número de rutas."]],["1.3",["🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.","🔢 Las cifras (km, desnivel, horas) van en una letra estrecha y clara, como la de los paneles de los senderos.","🧹 Listas más limpias: las rutas, las cifras de la ficha y de Mis rutas y los enlaces van separados por una línea, sin cajas."]],["1.2.2",["🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.","🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).","📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.","🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."]],["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
 /* ===== Kit común de las apps de indalo-apps (copiado de la Tabla periódica) =====
    Ayuda para instalar según el móvil, aviso para instalar y búsqueda de versión.
    Uso: IK.init({nombre, clave, version, onBuscar, esInicio})                        */
@@ -682,14 +682,12 @@ const CON_PUNTO = R.filter(r => r.x != null);
 let VB = null, VER_MAPA = store.get("senderos-ver-mapa", ""), SEL = null;
 const VER_OPC = {"": "Todas", pendientes: "Sin hacer", quiero: "Las que quiero hacer", hechas: "Hechas", filtros: "Con mis filtros"};
 if (!(VER_MAPA in VER_OPC)) VER_MAPA = "";
-// Capa del mapa: el topográfico y el satélite del IGN necesitan conexión; sin ella se ve el dibujo de la provincia
-const CAPAS = {topo: "Topográfico", sat: "Satélite", dibujo: "Dibujo"};
-let CAPA = store.get("senderos-capa", "topo"); if (!(CAPA in CAPAS)) CAPA = "topo";
-let ENFOQUE = null, LM = null, FALLO_REAL = "";
 const ROTULOS = [
   ["Mar Mediterráneo", 36.645, -2.45, "mar"], ["GRANADA", 37.62, -3.16, "vec", "start"], ["MURCIA", 37.88, -1.60, "vec", "end"],
   ["Sierra Nevada", 37.11, -2.97, "z"], ["Filabres", 37.27, -2.48, "z"], ["Sierra de Gádor", 36.92, -2.74, "z"], ["Cabo de Gata", 36.80, -2.13, "z"], ["Los Vélez", 37.67, -2.17, "z"], ["Tabernas", 37.06, -2.36, "z"],
 ];
+// Fondo del dibujo (herramientas/mapa-base.js): relieve, ríos, autovías y pueblos. Los pueblos grandes se ven siempre; los demás, al acercar.
+const BASE = MAPA.base || null;
 const ROT_POS = ROTULOS.map(([t, la, lo, c, an]) => { const [x, y] = proy(la, lo); return [t, x, y, c, an]; });
 function rutasMapa(){
   if (VER_MAPA === "filtros"){ const ok = new Set(filtrar().map(r => r.id)); return CON_PUNTO.filter(r => ok.has(r.id)); }
@@ -706,7 +704,7 @@ function encuadre(L, minW = MAPA.W / 10){
 function verEnMapa(r){
   if (!rutasMapa().includes(r)) VER_MAPA = "";
   store.set("senderos-ver-mapa", VER_MAPA);
-  SEL = r.id; ENFOQUE = {r}; VB = encuadre([r], MAPA.W / 3.5);
+  SEL = r.id; VB = encuadre([r], MAPA.W / 3.5);
   VB[1] = Math.min(MAPA.H - VB[3], Math.max(0, VB[1] + VB[3] * 0.18));   // la ruta, en la parte de arriba: abajo va su tarjeta
   store.set("senderos-vb", VB);
   desde = "#mapa"; store.set("senderos-desde", desde); ir("#mapa");
@@ -714,36 +712,39 @@ function verEnMapa(r){
 // Desde Rutas: las rutas que salen con los filtros puestos
 function verFiltradasEnMapa(){
   VER_MAPA = hayFiltros() ? "filtros" : ""; store.set("senderos-ver-mapa", VER_MAPA);
-  SEL = null; ENFOQUE = {lista: 1}; VB = encuadre(rutasMapa(), MAPA.W / 6); store.set("senderos-vb", VB);
+  SEL = null; VB = encuadre(rutasMapa(), MAPA.W / 6); store.set("senderos-vb", VB);
   ir("#mapa");
 }
-const usarReal = () => CAPA !== "dibujo" && typeof L !== "undefined" && L.markerClusterGroup && navigator.onLine !== false && !FALLO_REAL;
 function pintarMapa(m){
-  if (LM){ try { LM.remove(); } catch(e){} LM = null; }
-  const real = usarReal();
   const [ax, ay] = proy(36.8403, -2.4679);
   if (VER_MAPA === "filtros" && !hayFiltros()) VER_MAPA = "";
   const opc = Object.entries(VER_OPC).filter(([v]) => v !== "filtros" || hayFiltros());
   m.innerHTML = `<section class="pantalla pantalla-mapa"><h1>Mapa</h1>
-    <p class="sub sub-1">Toca un punto para ver su ruta; un número, para acercarte.</p>
+    <p class="sub sub-1">Toca un punto para ver su ruta; un número son varias juntas.</p>
     <div class="chips" role="group" aria-label="Qué rutas se ven">${opc.map(([v, t]) => `<button type="button" data-ver="${v}" aria-pressed="${VER_MAPA === v}">${esc(t)}${v === "filtros" ? ` (${filtrar().filter(r => r.x != null).length})` : ""}</button>`).join("")}</div>
-    <div class="mapa-caja${real ? " real" : ""}" id="mapa-caja">
-      ${real ? `<div id="mapa-l" class="mapa-l" style="aspect-ratio:${MAPA.W}/${MAPA.H}" role="region" aria-label="Mapa ${CAPA === "sat" ? "con la foto de satélite" : "topográfico"} de Almería con la salida de cada ruta. Debajo está la lista de las rutas que se ven."></div>` : `<svg id="mapa-svg" viewBox="0 0 ${MAPA.W} ${MAPA.H}" role="img" aria-label="Mapa de la provincia de Almería con la salida de cada ruta. Debajo está la lista de las rutas que se ven.">
+    <div class="mapa-caja" id="mapa-caja">
+      <svg id="mapa-svg" viewBox="0 0 ${MAPA.W} ${MAPA.H}" role="img" aria-label="Mapa de la provincia de Almería con la salida de cada ruta. Debajo está la lista de las rutas que se ven.">
         <defs><pattern id="olas" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 8h16" class="m-ola"/></pattern></defs>
         <rect x="-500" y="-500" width="${MAPA.W + 1000}" height="${MAPA.H + 1000}" class="m-mar"/><rect x="-500" y="-500" width="${MAPA.W + 1000}" height="${MAPA.H + 1000}" fill="url(#olas)"/>
         <path class="m-vec" d="${MAPA.vecinas}"/>
         <path class="m-halo" d="${MAPA.almeria}"/><path class="m-tierra" d="${MAPA.almeria}"/>
+        <image href="mapa/relieve.webp" x="0" y="0" width="${MAPA.W}" height="${MAPA.H}" preserveAspectRatio="none" class="m-relieve"/>
+        <path class="m-vec m-velo" d="${MAPA.vecinas}"/><path class="m-borde" d="${MAPA.almeria}"/>
+        ${BASE ? `<path class="m-rio" d="${BASE.rios}" vector-effect="non-scaling-stroke"/><path class="m-via-f" d="${BASE.autovias}" vector-effect="non-scaling-stroke"/><path class="m-via" d="${BASE.autovias}" vector-effect="non-scaling-stroke"/>
+        <g class="m-pueblos" aria-hidden="true">${BASE.pueblos.map(([n, x, y, g]) => `<g class="m-pb${g ? " g" : ""}" data-x="${x}" data-y="${y}"><rect/><text>${esc(n)}</text></g>`).join("")}</g>` : ""}
         <g class="m-rot" aria-hidden="true">${ROT_POS.map(([t, x, y, c, an]) => `<text class="${c}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${an || "middle"}">${esc(t)}</text>`).join("")}
           <circle class="m-ciudad" cx="${ax}" cy="${ay}" r="6"/><text class="ciudad" x="${ax + 12}" y="${ay + 6}">Almería</text></g>
-        <g id="m-puntos"></g><g id="m-yo"></g></svg>`}
+        <g id="m-puntos"></g><g id="m-yo"></g></svg>
       <div class="mapa-zoom" role="group" aria-label="Mover el mapa">
         <button type="button" id="z-mas" aria-label="Acercar">${ico("mas")}</button><button type="button" id="z-menos" aria-label="Alejar">${ico("menos")}</button>
         <button type="button" id="z-todo" aria-label="Ver toda la provincia">${ico("ampliar")}</button><button type="button" id="z-yo" aria-label="Dónde estoy">${ico("ubicacion")}</button></div>
       <div class="mapa-sel" id="mapa-sel" aria-live="polite"></div>
     </div>
-    <div class="capas" role="group" aria-label="Tipo de mapa"><span class="capas-t" aria-hidden="true">Ver:</span>${Object.entries(CAPAS).map(([v, t]) => `<button type="button" data-capa="${v}" aria-pressed="${CAPA === v}">${t}</button>`).join("")}</div>
-    <p class="ayuda" id="mapa-msg" aria-live="polite">${FALLO_REAL && CAPA !== "dibujo" ? esc(FALLO_REAL) : ""}</p>
+    <p class="ayuda" id="mapa-msg" aria-live="polite"></p>
     <div class="leyenda">
+      ${BASE ? `<span><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="8" y="8" width="6" height="6" class="lg-pb"/></svg>Pueblo</span>
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 15c5-1 6-8 10-8s5 6 8 5" class="lg-rio"/></svg>Río o rambla</span>
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M1 11h20" class="lg-via-f"/><path d="M1 11h20" class="lg-via"/></svg>Autovía</span>` : ""}
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" class="lg-p"/></svg>Por hacer</span>
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" class="lg-h"/><path d="m6.5 11 3 3 6-6.5" class="lg-ck"/></svg>Hecha</span>
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m11 1.8 2.6 5.6 6.1.7-4.5 4.2 1.2 6L11 15.3l-5.4 3 1.2-6L2.3 8.1l6.1-.7z" class="lg-q"/></svg>La quiero hacer</span>
@@ -751,12 +752,10 @@ function pintarMapa(m){
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" class="lg-yo1"/><circle cx="11" cy="11" r="4" class="lg-yo2"/></svg>Tú</span>
     </div>
     <details class="lista-mapa"><summary id="mapa-n">Rutas que se ven en el mapa</summary><ul class="tarjetas" id="mapa-lista"></ul></details>
-    <p class="credito">${real ? `Mapa: © Instituto Geográfico Nacional (IGN), ${CAPA === "sat" ? "PNOA" : "Mapa Topográfico Nacional"}, licencia CC BY 4.0. Visor: Leaflet.` : "Límites provinciales: Code for America (click_that_hood, licencia MIT)."} Situación de las rutas: mapa de senderosdealmeria.es.</p>
+    <p class="credito">Límites provinciales: Code for America (click_that_hood, licencia MIT). Relieve: Terrain Tiles (Mapzen y AWS Open Data, a partir de SRTM). Pueblos, ríos y autovías: © colaboradores de OpenStreetMap (ODbL). Situación de las rutas: mapa de senderosdealmeria.es.</p>
   </section>`;
-  $$(".capas [data-capa]").forEach(b => b.onclick = () => { CAPA = b.dataset.capa; store.set("senderos-capa", CAPA); if (CAPA !== "dibujo") FALLO_REAL = ""; pintarMapa(m); });
-  if (real) mapaReal();
-  else { VB = store.get("senderos-vb", null) || [0, 0, MAPA.W, MAPA.H]; puntosMapa(); gestosMapa(); }
-  ENFOQUE = null; pintarSel();
+  VB = store.get("senderos-vb", null) || [0, 0, MAPA.W, MAPA.H];
+  puntosMapa(); gestosMapa(); pintarSel();
   deslizable($(".chips"));
   const elegido = $('.chips [aria-pressed="true"]'); if (elegido && elegido.offsetLeft > $(".chips").clientWidth - 60) $(".chips").scrollLeft = elegido.offsetLeft - 20;
 }
@@ -779,7 +778,6 @@ function agrupar(L, rPx, k){
   return grupos;
 }
 function puntosMapa(){
-  if (LM) return puntosReal();
   const svg = $("#mapa-svg"); if (!svg) return;
   svg.setAttribute("viewBox", VB.join(" "));
   const k = escalaPx(), ms = escalaPunto(), rPx = (VB[2] > MAPA.W / 1.6 ? 7.5 : 9.5) * ms, r = rPx / k;
@@ -840,6 +838,27 @@ function puntosMapa(){
     t.setAttribute("x", mejor[0].toFixed(1)); t.setAttribute("y", mejor[1].toFixed(1));
     { const L = izq ? mejor[0] : mejor[0] - w / 2; puestos.push([L, mejor[1] - h * .8, L + w, mejor[1] + h * .25]); }
   });
+  // Pueblos: un cuadradito y el nombre donde no pise puntos ni otros rótulos; si no cabe, solo el cuadradito
+  const cerca = VB[2] <= MAPA.W / 1.8;
+  $$(".m-pb").forEach(g => {
+    const ver = g.classList.contains("g") || cerca; g.style.display = ver ? "" : "none"; if (!ver) return;
+    const x = +g.dataset.x, y = +g.dataset.y, fs = 11.5 * ms / k, q = 5 * ms / k, t = g.lastChild, rc = g.firstChild;
+    rc.setAttribute("x", x - q / 2); rc.setAttribute("y", y - q / 2); rc.setAttribute("width", q); rc.setAttribute("height", q);
+    t.style.fontSize = fs + "px"; t.style.strokeWidth = 3 / k + "px";
+    const w = t.textContent.length * fs * .55, h = fs * 1.1, sep = 5 / k;
+    let sitio = null;
+    for (const [L, B, an] of [[x + sep, y + fs * .35, "start"], [x - sep - w, y + fs * .35, "end"], [x - w / 2, y - sep, "middle"], [x - w / 2, y + sep + fs * .8, "middle"],
+      [x + sep, y - sep, "start"], [x - sep - w, y - sep, "end"], [x + sep, y + sep + fs * .8, "start"], [x - sep - w, y + sep + fs * .8, "end"]]){
+      const T = B - h * .8, Rr = L + w, Bb = B + h * .25;
+      if (L < VB[0] || Rr > VB[0] + VB[2] - 54 / k || T < VB[1] || Bb > VB[1] + VB[3]) continue;
+      if (obst.some(([ox, oy, orr]) => ox + orr > L && ox - orr < Rr && oy + orr > T && oy - orr < Bb)) continue;
+      if (puestos.some(([a, b, c, d]) => a < Rr && c > L && b < Bb && d > T)) continue;
+      sitio = [L, B, an]; puestos.push([L, T, Rr, Bb]); break;
+    }
+    t.style.display = sitio ? "" : "none";
+    if (!sitio && !cerca){ g.style.display = "none"; return; }   // de lejos, un cuadradito sin nombre no dice nada
+    if (sitio){ t.setAttribute("x", (sitio[2] === "start" ? sitio[0] : sitio[2] === "end" ? sitio[0] + w : sitio[0] + w / 2).toFixed(1)); t.setAttribute("y", sitio[1].toFixed(1)); t.setAttribute("text-anchor", sitio[2]); }
+  });
   $("#m-puntos").innerHTML = dib.join("") + (nombres ? sueltos.filter(dentro).map(p => `<text class="m-t" x="${p.x + r * 1.3}" y="${p.y + 4.5 / k}" font-size="${12.5 * ms / k}" stroke-width="${3.5 / k}" aria-hidden="true">${esc(p.corto)}</text>`).join("") : "");
   pintarYo();
   // lista de las que se ven
@@ -848,7 +867,6 @@ function puntosMapa(){
   const lista = $("#mapa-lista"); if (lista && lista.closest("details").open) lista.innerHTML = vis.map(p => tarjeta(p, "#mapa")).join("");
 }
 function pintarYo(){
-  if (LM) return pintarYoReal();
   const g = $("#m-yo"); if (!g) return;
   if (!POS){ g.innerHTML = ""; return; }
   const [x, y] = proy(POS.lat, POS.lng), k = escalaPx();
@@ -859,7 +877,7 @@ function pintarSel(){
   const r = SEL && RID[SEL];
   c.innerHTML = r ? `<ul class="tarjetas">${tarjeta(r, "#mapa")}</ul><button type="button" class="sel-x" id="sel-x" aria-label="Cerrar la ruta elegida">${ico("cerrar")}</button>` : "";
   c.classList.toggle("con", !!r);
-  const x = $("#sel-x"); if (x) x.onclick = () => { SEL = null; pintarSel(); puntosMapa(); };
+  const x = $("#sel-x"); if (x) x.onclick = () => { SEL = null; pintarSel(); puntosMapa(); $("#mapa-svg").focus?.(); };
 }
 function gestosMapa(){
   const svg = $("#mapa-svg");
@@ -921,109 +939,10 @@ function gestosMapa(){
   svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
   svg.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.25 : 0.8, e.clientX, e.clientY); }, {passive: false});
 }
-addEventListener("resize", () => { if (ruta() !== "#mapa") return; if (LM) LM.invalidateSize(); else puntosMapa(); });
-// Si se va la conexión con el mapa del IGN abierto, se pasa al dibujo
-addEventListener("offline", () => { if (LM && ruta() === "#mapa"){ FALLO_REAL = "Sin conexión: se ve el dibujo de la provincia."; pintarMapa($("#main")); } });
+addEventListener("resize", () => { if (ruta() === "#mapa") puntosMapa(); });
 function elegirCerca(L){
   ventana(`<h2>¿Cuál de estas?</h2><p class="sub">Ahí salen varias rutas desde casi el mismo sitio.</p>
     <ul class="tarjetas" data-cierra-al-ir>${L.map(r => tarjeta(r, "#mapa")).join("")}</ul>`, "Rutas cercanas");
-}
-
-/* ---------- Mapa real: topográfico y satélite del IGN, con Leaflet ---------- */
-const IGN = (servicio, capa) => `https://www.ign.es/wmts/${servicio}?service=WMTS&request=GetTile&version=1.0.0&format=image/jpeg&layer=${capa}&style=default&tilematrixset=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}`;
-const ALM = [[36.62, -3.20], [38.12, -1.58]];   // la provincia, con un poco de margen
-let capaPuntos = null, capaMarcadas = null, marcaYo = null, marcadores = {};
-function iconoRuta(r){
-  const ms = escalaPunto(), sel = SEL === r.id ? " sel" : "", t = Math.round(44 * ms);
-  let dib;
-  if (hecha(r)) dib = `<svg viewBox="0 0 24 24" class="l-h"><circle cx="12" cy="12" r="10.5"/><path d="m7 12.3 3.3 3.3 6.6-7"/></svg>`;
-  else if (quiero(r)) dib = `<svg viewBox="0 0 24 24" class="l-q"><path d="m12 1.8 2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 16.7l-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg>`;
-  else dib = `<svg viewBox="0 0 24 24" class="l-ph"><circle cx="12" cy="12" r="7.5"/></svg>`;
-  return L.divIcon({className: "l-p" + sel, iconSize: [t, t], html: `${dib}<span class="l-nom" aria-hidden="true">${esc(r.corto)}</span>`});
-}
-function iconoGrupo(c){
-  const n = c.getChildCount(), t = Math.round((34 + Math.min(n, 20) * .8) * escalaPunto());
-  return L.divIcon({className: "l-g", iconSize: [Math.max(44, t), Math.max(44, t)], html: `<span style="width:${t}px;height:${t}px">${n}</span>`});
-}
-function mapaReal(){
-  const el = $("#mapa-l");
-  // Límites amplios y sin «viscosidad»: con unos justos, en el iPad (pantalla ancha) el mapa alejado no se dejaba arrastrar.
-  // zoomSnap .25: al pellizcar se queda donde lo dejas, sin saltar al zoom entero más cercano.
-  LM = L.map(el, {zoomControl: false, minZoom: 8, maxZoom: 17, maxBounds: [[34.6, -6.6], [40.4, 1.8]], zoomSnap: .25, zoomDelta: 1, wheelPxPerZoomLevel: 90, bounceAtZoomLimits: false, tapTolerance: 12});
-  if (window.ResizeObserver) new ResizeObserver(() => LM && LM.invalidateSize({pan: false})).observe(el);   // al girar el iPad
-  LM.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-  const op = {maxZoom: 17, maxNativeZoom: 17, crossOrigin: false, attribution: CAPA === "sat" ? '© <a href="https://www.ign.es">IGN</a> (PNOA)' : '© <a href="https://www.ign.es">Instituto Geográfico Nacional</a>'};
-  const capa = L.tileLayer(CAPA === "sat" ? IGN("pnoa-ma", "OI.OrthoimageCoverage") : IGN("mapa-raster", "MTN"), op).addTo(LM);
-  // Si no llega ninguna imagen del IGN, se vuelve al dibujo (sin conexión o el IGN no responde)
-  let bien = 0, mal = 0;
-  capa.on("tileload", () => { bien++; });
-  capa.on("tileerror", () => { if (++mal >= 6 && !bien && LM){ FALLO_REAL = "No llega el mapa del IGN (¿sin conexión?): se ve el dibujo de la provincia."; pintarMapa($("#main")); } });
-  // Vista: la que pide la ficha o Rutas, la última que se vio o toda la provincia
-  const vista = store.get("senderos-vista", null);
-  if (ENFOQUE && ENFOQUE.r) LM.setView([ENFOQUE.r.lat, ENFOQUE.r.lng], 13);
-  else if (ENFOQUE && ENFOQUE.lista && rutasMapa().length) LM.fitBounds(rutasMapa().map(r => [r.lat, r.lng]), {padding: [30, 30], maxZoom: 13});
-  else if (vista) LM.setView([vista[0], vista[1]], vista[2]);
-  else LM.fitBounds(ALM);
-  if (ENFOQUE && ENFOQUE.r) LM.panBy([0, el.clientHeight * .2], {animate: false});   // la ruta arriba: abajo va su tarjeta
-  capaPuntos = L.markerClusterGroup({showCoverageOnHover: false, maxClusterRadius: 46, disableClusteringAtZoom: 14, spiderfyOnMaxZoom: true, iconCreateFunction: iconoGrupo, chunkedLoading: true});
-  capaMarcadas = L.layerGroup();
-  LM.addLayer(capaPuntos); LM.addLayer(capaMarcadas);
-  LM.on("moveend zoomend", () => {
-    const c = LM.getCenter(); store.set("senderos-vista", [+c.lat.toFixed(5), +c.lng.toFixed(5), LM.getZoom()]);
-    el.classList.toggle("con-nombres", LM.getZoom() >= 13); listaReal();
-  });
-  LM.on("click", () => { if (SEL){ SEL = null; pintarSel(); refrescarIconos(); } });
-  // Nombres para el lector de pantalla en los círculos con número (los crea el complemento)
-  new MutationObserver(() => $$(".l-g:not([aria-label])", el).forEach(g => g.setAttribute("aria-label", `${g.textContent} rutas juntas: acercar`))).observe(el, {childList: true, subtree: true});
-  puntosReal(); gestosReal(); pintarYo();
-  el.classList.toggle("con-nombres", LM.getZoom() >= 13);
-}
-function puntosReal(){
-  capaPuntos.clearLayers(); capaMarcadas.clearLayers(); marcadores = {};
-  const L0 = rutasMapa();
-  const sueltas = [];
-  for (const r of L0){
-    const mk = L.marker([r.lat, r.lng], {icon: iconoRuta(r), keyboard: true, title: r.nombre, riseOnHover: true, zIndexOffset: hecha(r) || quiero(r) ? 1000 : 0});
-    mk.on("click", e => { L.DomEvent.stopPropagation(e); SEL = r.id; pintarSel(); refrescarIconos();
-      const p = LM.latLngToContainerPoint(mk.getLatLng()), h = $("#mapa-l").clientHeight;
-      if (p.y > h * .55) LM.panBy([0, p.y - h * .35]); });
-    mk.on("add", () => { const e = mk.getElement(); if (e) e.setAttribute("aria-label", `${r.nombre}${hecha(r) ? ", hecha" : quiero(r) ? ", la quiero hacer" : ""}`); });
-    marcadores[r.id] = mk;
-    if (hecha(r) || quiero(r)) capaMarcadas.addLayer(mk); else sueltas.push(mk);   // las ✓ y ★ no se agrupan nunca
-  }
-  capaPuntos.addLayers(sueltas);
-  listaReal();
-}
-function refrescarIconos(){ for (const [id, mk] of Object.entries(marcadores)) if (RID[id]) mk.setIcon(iconoRuta(RID[id])); }
-function listaReal(){
-  if (!LM || !$("#mapa-n")) return;
-  const b = LM.getBounds(), vis = rutasMapa().filter(r => b.contains([r.lat, r.lng])).sort((a, c) => ordenAZ(a.nombre, c.nombre));
-  $("#mapa-n").textContent = `Rutas que se ven en el mapa (${vis.length})`;
-  const lista = $("#mapa-lista"); if (lista && lista.closest("details").open) lista.innerHTML = vis.map(p => tarjeta(p, "#mapa")).join("");
-}
-function pintarYoReal(){
-  if (marcaYo){ marcaYo.remove(); marcaYo = null; }
-  if (POS) marcaYo = L.marker([POS.lat, POS.lng], {interactive: false, keyboard: false, zIndexOffset: 2000,
-    icon: L.divIcon({className: "l-yo", iconSize: [26, 26], html: '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="4.5"/></svg>'})}).addTo(LM);
-}
-function gestosReal(){
-  $$(".chips [data-ver]").forEach(b => b.onclick = () => { VER_MAPA = b.dataset.ver; store.set("senderos-ver-mapa", VER_MAPA);
-    $$(".chips [data-ver]").forEach(x => x.setAttribute("aria-pressed", x === b));
-    if (SEL && !rutasMapa().some(r => r.id === SEL)){ SEL = null; pintarSel(); }
-    puntosReal();
-    if (VER_MAPA === "filtros" && rutasMapa().length) LM.fitBounds(rutasMapa().map(r => [r.lat, r.lng]), {padding: [30, 30], maxZoom: 13}); });
-  $("#z-mas").onclick = () => LM.zoomIn(); $("#z-menos").onclick = () => LM.zoomOut(); $("#z-todo").onclick = () => LM.fitBounds(ALM);
-  $("#z-yo").onclick = async () => {
-    const msg = $("#mapa-msg"); msg.textContent = "Buscando dónde estás…";
-    try {
-      await pedirPosicion(); pintarYoReal();
-      if (!L.latLngBounds(ALM).contains([POS.lat, POS.lng])){ msg.textContent = "Estás fuera de la provincia de Almería."; return; }
-      LM.setView([POS.lat, POS.lng], 12);
-      const cerca = CON_PUNTO.map(r => [r, aMiKm(r)]).sort((a, b) => a[1] - b[1])[0];
-      msg.textContent = cerca ? `La ruta más cercana es ${cerca[0].nombre}, a ${nf(cerca[1], cerca[1] < 10 ? 1 : 0)} km en línea recta.` : "";
-    } catch(e){ msg.textContent = e.message; }
-  };
-  $(".lista-mapa").addEventListener("toggle", listaReal);
 }
 
 /* ---------- Ficha de una ruta ---------- */
@@ -1467,8 +1386,9 @@ function abrirAjustes(){
         <li><b>Los puntos de salida</b> son los del mapa de senderosdealmeria.es (Google My Maps).</li>
         <li><b>Letra de las cifras</b>: Barlow Semi Condensed, de The Barlow Project Authors (licencia SIL Open Font 1.1).</li>
         <li><b>Letra de los títulos</b> (fuera del iPhone, que usa la suya): Source Serif 4, de Adobe (licencia SIL Open Font 1.1).</li>
-        <li><b>Mapa topográfico y satélite</b>: © Instituto Geográfico Nacional (IGN): Mapa Topográfico Nacional y ortofotos PNOA, licencia CC BY 4.0. Visor Leaflet (licencia BSD de 2 cláusulas) y Leaflet.markercluster (licencia MIT).</li>
-        <li><b>El dibujo de la provincia</b> (sin conexión y en el inicio): límites de Code for America (click_that_hood, licencia MIT). Los nombres de las sierras están puestos a mano, de forma aproximada.</li>
+        <li><b>El mapa de la provincia</b>: límites de Code for America (click_that_hood, licencia MIT). Los nombres de las sierras están puestos a mano, de forma aproximada.</li>
+        <li><b>Relieve del mapa</b>: Terrain Tiles (Mapzen y AWS Open Data, a partir de SRTM y otros modelos públicos).</li>
+        <li><b>Pueblos, ríos y autovías del mapa</b>: © colaboradores de OpenStreetMap (licencia ODbL).</li>
         <li><b>Los tracks</b> son de Senderos de Almería en Wikiloc. En las rutas que tienen el apartado «El recorrido», el track (trazado, altitudes y puntos de paso) va dentro de la app; en las demás, la app solo enlaza con Wikiloc. <b>El tiempo</b> está en AEMET: solo un enlace.</li>
       </ul></section>
     <section class="aj-sec"><h3>Aviso</h3>
@@ -1483,7 +1403,7 @@ function abrirAjustes(){
   $("#aj-fotos").onclick = bajarFotos;
   $("#aj-priv").onclick = () => ventana(`<h2>Privacidad</h2><p>Esta app no recoge ningún dato. No hay cuentas, ni publicidad, ni estadísticas.</p>
     <p>Lo que marcas se guarda solo en este móvil. Si usas «Dónde estoy» o «Rutas cerca de mí», el móvil te pide permiso; tu posición se usa solo en el móvil para ordenar las rutas y no se envía a ningún sitio.</p>
-    <p>El mapa topográfico y el satélite de la pestaña Mapa se cargan desde los servidores del Instituto Geográfico Nacional (ign.es), que ven la zona que estás mirando, pero no tu posición. Las imágenes de los mapas y perfiles de cada ruta se cargan desde senderosdealmeria.es, y los enlaces llevan a Wikiloc, AEMET, Google Fotos, Mapas de Apple y Google Maps, que tienen sus propias normas de privacidad.</p>
+    <p>Las imágenes de los mapas y perfiles se cargan desde senderosdealmeria.es, y los enlaces llevan a Wikiloc, AEMET, Google Fotos, Mapas de Apple y Google Maps, que tienen sus propias normas de privacidad.</p>
     <p>Si me escribes por correo, usaré tu dirección solo para contestarte.</p><div class="acciones"><button type="button" class="btn btn-1" data-cierra>Entendido</button></div>`, "Privacidad");
   $("#aj-buscar").onclick = e => IK.buscar(e.currentTarget, $("#aj-ver"));
   $("#aj-nov").onclick = () => verNovedades(null);

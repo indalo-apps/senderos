@@ -1,5 +1,12 @@
 [
  [
+  "1.8",
+  [
+   "🗺️ Vuelve el dibujo de la provincia a la pestaña Mapa, ahora con el relieve de las sierras, los pueblos, los ríos y las ramblas principales y las autovías. Funciona sin conexión.",
+   "🧹 Fuera el mapa del IGN y los botones Topográfico y Satélite."
+  ]
+ ],
+ [
   "1.7.2",
   [
    "🗺️ Fuera las rayas claras que salían entre los trozos del mapa topográfico y del satélite."

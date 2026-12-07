@@ -67,8 +67,9 @@ function abrirAjustes(){
         <li><b>Los puntos de salida</b> son los del mapa de senderosdealmeria.es (Google My Maps).</li>
         <li><b>Letra de las cifras</b>: Barlow Semi Condensed, de The Barlow Project Authors (licencia SIL Open Font 1.1).</li>
         <li><b>Letra de los títulos</b> (fuera del iPhone, que usa la suya): Source Serif 4, de Adobe (licencia SIL Open Font 1.1).</li>
-        <li><b>Mapa topográfico y satélite</b>: © Instituto Geográfico Nacional (IGN): Mapa Topográfico Nacional y ortofotos PNOA, licencia CC BY 4.0. Visor Leaflet (licencia BSD de 2 cláusulas) y Leaflet.markercluster (licencia MIT).</li>
-        <li><b>El dibujo de la provincia</b> (sin conexión y en el inicio): límites de Code for America (click_that_hood, licencia MIT). Los nombres de las sierras están puestos a mano, de forma aproximada.</li>
+        <li><b>El mapa de la provincia</b>: límites de Code for America (click_that_hood, licencia MIT). Los nombres de las sierras están puestos a mano, de forma aproximada.</li>
+        <li><b>Relieve del mapa</b>: Terrain Tiles (Mapzen y AWS Open Data, a partir de SRTM y otros modelos públicos).</li>
+        <li><b>Pueblos, ríos y autovías del mapa</b>: © colaboradores de OpenStreetMap (licencia ODbL).</li>
         <li><b>Los tracks</b> son de Senderos de Almería en Wikiloc. En las rutas que tienen el apartado «El recorrido», el track (trazado, altitudes y puntos de paso) va dentro de la app; en las demás, la app solo enlaza con Wikiloc. <b>El tiempo</b> está en AEMET: solo un enlace.</li>
       </ul></section>
     <section class="aj-sec"><h3>Aviso</h3>
@@ -83,7 +84,7 @@ function abrirAjustes(){
   $("#aj-fotos").onclick = bajarFotos;
   $("#aj-priv").onclick = () => ventana(`<h2>Privacidad</h2><p>Esta app no recoge ningún dato. No hay cuentas, ni publicidad, ni estadísticas.</p>
     <p>Lo que marcas se guarda solo en este móvil. Si usas «Dónde estoy» o «Rutas cerca de mí», el móvil te pide permiso; tu posición se usa solo en el móvil para ordenar las rutas y no se envía a ningún sitio.</p>
-    <p>El mapa topográfico y el satélite de la pestaña Mapa se cargan desde los servidores del Instituto Geográfico Nacional (ign.es), que ven la zona que estás mirando, pero no tu posición. Las imágenes de los mapas y perfiles de cada ruta se cargan desde senderosdealmeria.es, y los enlaces llevan a Wikiloc, AEMET, Google Fotos, Mapas de Apple y Google Maps, que tienen sus propias normas de privacidad.</p>
+    <p>Las imágenes de los mapas y perfiles se cargan desde senderosdealmeria.es, y los enlaces llevan a Wikiloc, AEMET, Google Fotos, Mapas de Apple y Google Maps, que tienen sus propias normas de privacidad.</p>
     <p>Si me escribes por correo, usaré tu dirección solo para contestarte.</p><div class="acciones"><button type="button" class="btn btn-1" data-cierra>Entendido</button></div>`, "Privacidad");
   $("#aj-buscar").onclick = e => IK.buscar(e.currentTarget, $("#aj-ver"));
   $("#aj-nov").onclick = () => verNovedades(null);
