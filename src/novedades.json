@@ -1,5 +1,11 @@
 [
  [
+  "1.9.1",
+  [
+   "🟩 Las tarjetas de las rutas hechas, en un verde más oscuro para que se distingan mejor de las demás."
+  ]
+ ],
+ [
   "1.9",
   [
    "🟩 En la lista de rutas, las que ya has hecho salen con la tarjeta en verde claro y las que quieres hacer, en crema; las sin hacer, como siempre. La etiqueta «Hecha» o «La quiero hacer» sigue ahí, con su icono."

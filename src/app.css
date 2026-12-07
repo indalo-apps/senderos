@@ -504,7 +504,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 .mapa-caja.con-sel .mapa-zoom{flex-direction:row}
 
 /* 1.9 · la lista distingue de un vistazo las rutas hechas (tarjeta verde clara) y las que quieres hacer (crema); las sin hacer, como siempre. El estado sigue llevando icono y texto */
-:root{--h-fondo:#e1efe6;--h-borde:#8fbfa3;--q-fondo:#fbf1dc;--q-borde:#e0b765;--est-h-fondo:#2f5546;--est-h-txt:#fff;--est-q-fondo:#f3dfb8;--est-q-txt:#6b4410}
+:root{--h-fondo:#bddfca;--h-borde:#4f8f6c;--q-fondo:#fbf1dc;--q-borde:#e0b765;--est-h-fondo:#2f5546;--est-h-txt:#fff;--est-q-fondo:#f3dfb8;--est-q-txt:#6b4410}
 @media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){--h-fondo:#1c3a2f;--h-borde:#3f7a62;--q-fondo:#3a2f17;--q-borde:#8a6a2c;--est-h-fondo:#2c6a55;--est-h-txt:#fff;--est-q-fondo:#5a4217;--est-q-txt:#f6e2b4}}
 :root[data-tema="oscuro"]{--h-fondo:#1c3a2f;--h-borde:#3f7a62;--q-fondo:#3a2f17;--q-borde:#8a6a2c;--est-h-fondo:#2c6a55;--est-h-txt:#fff;--est-q-fondo:#5a4217;--est-q-txt:#f6e2b4}
 .tarjetas .tj-h,.tarjetas .tj-q{border-radius:12px;padding-left:8px;padding-right:8px}
