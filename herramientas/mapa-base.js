@@ -35,10 +35,13 @@ async function relieve(){
     const a = G[j * gw + i], b = G[j * gw + i + 1], c = G[(j + 1) * gw + i], d = G[(j + 1) * gw + i + 1];
     return a * (1 - fx) * (1 - fy) + b * fx * (1 - fy) + c * (1 - fx) * fy + d * fx * fy;
   };
-  const S = 1.4, W = Math.round(M.W * S), H = Math.round(M.H * S), E = new Float32Array(W * H);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const [lat, lng] = inv((x + .5) / S, (y + .5) / S); E[y * W + x] = muestra(lat, lng); }
+  const S = 0.85, W = Math.round(M.W * S), H = Math.round(M.H * S), E0 = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const [lat, lng] = inv((x + .5) / S, (y + .5) / S); E0[y * W + x] = muestra(lat, lng); }
+  // Suavizado 5×5: quita el ruido y las juntas de las teselas de altitud (en Sierra Nevada salían rayas)
+  const E = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ let t = 0, n = 0; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++){ const yy = y + j, xx = x + i; if (yy >= 0 && yy < H && xx >= 0 && xx < W){ t += E0[yy * W + xx]; n++; } } E[y * W + x] = t / n; }
   // Sombreado (luz del noroeste, 45°), con el relieve algo exagerado para que se lea a escala de provincia
-  const metros = 111320 / (M.k * S), zf = 1.6, azm = (360 - 315 + 90) * Math.PI / 180, zen = (90 - 45) * Math.PI / 180;   // fórmula de sombreado de ESRI
+  const metros = 111320 / (M.k * S), zf = 1.3, azm = (360 - 315 + 90) * Math.PI / 180, zen = (90 - 45) * Math.PI / 180;   // fórmula de sombreado de ESRI
   const out = Buffer.alloc(W * H * 4);
   let altas = 0;
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++){
@@ -55,7 +58,7 @@ async function relieve(){
     if (h > 1500) altas++;
   }
   fs.mkdirSync(R("mapa"), {recursive: true});
-  await sharp(out, {raw: {width: W, height: H, channels: 4}}).webp({quality: 72, alphaQuality: 80, effort: 6}).toFile(R("mapa/relieve.webp"));
+  await sharp(out, {raw: {width: W, height: H, channels: 4}}).webp({quality: 55, alphaQuality: 60, effort: 6}).toFile(R("mapa/relieve.webp"));
   console.log(`relieve: mapa/relieve.webp ${W}×${H}, ${(fs.statSync(R("mapa/relieve.webp")).size / 1024).toFixed(0)} KB (${altas} píxeles por encima de 1.500 m)`);
 }
 
@@ -104,4 +107,4 @@ async function osm(){
   console.log(`osm: ${P.length} pueblos, ${R0.length} ríos (${base.nombresRios.join(", ")}), autovías ${(base.autovias.length / 1024).toFixed(0)} KB, ríos ${(base.rios.length / 1024).toFixed(0)} KB`);
 }
 
-(async () => { await relieve(); await osm(); })().catch(e => { console.error(e); process.exit(1); });
+(async () => { await relieve(); if (!fs.existsSync(R("datos/mapa-base.json")) || process.argv.includes("--osm")) await osm(); else console.log("osm: ya está datos/mapa-base.json (con --osm se vuelve a bajar)"); })().catch(e => { console.error(e); process.exit(1); });
