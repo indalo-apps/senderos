@@ -1,5 +1,11 @@
 [
  [
+  "1.8.3",
+  [
+   "🛠️ En Rutas, el desplegable de ordenar ya no pisa el botón «Mapa» en el iPhone: si no caben al lado del número de rutas, bajan juntos a la línea de abajo."
+  ]
+ ],
+ [
   "1.8.2",
   [
    "🏔️ El mapa de las sierras del inicio lleva el mismo fondo que la pestaña Mapa: relieve, ríos y autovías."

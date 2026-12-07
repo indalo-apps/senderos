@@ -40,8 +40,8 @@ function pintarLista(m){
       <button type="button" class="btn btn-2" id="l-filtros" aria-haspopup="dialog">${ico("filtro")}Filtros<span id="l-nf"></span></button></div>
     <div class="puestos" id="l-puestos"></div>
     <div class="cuantas-fila"><p class="cuantas" id="l-cuantas" role="status" aria-live="polite"></p>
-      <label class="orden"><span class="sr-only">Ordenar</span><select id="l-orden" aria-label="Ordenar">${Object.entries(ORDENES).map(([v, t]) => `<option value="${v}"${PREF.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
-      <button type="button" class="btn btn-3" id="l-mapa" aria-label="Mapa: ver estas rutas en el mapa">${ico("mapa")}Mapa</button></div>
+      <div class="cf-acciones"><label class="orden"><span class="sr-only">Ordenar</span><select id="l-orden" aria-label="Ordenar">${Object.entries(ORDENES).map(([v, t]) => `<option value="${v}"${PREF.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+      <button type="button" class="btn btn-3" id="l-mapa" aria-label="Mapa: ver estas rutas en el mapa">${ico("mapa")}Mapa</button></div></div>
     <ul class="tarjetas" id="l-lista"></ul>
   </section>`;
   const q = $("#l-q");

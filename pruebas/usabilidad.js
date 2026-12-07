@@ -60,6 +60,19 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     ok(await p.$("#dlg") == null, `${T}: al cambiar de pantalla se queda una ventana abierta`);
     await p.evaluate(() => { location.hash = "#rutas"; }); await p.waitForTimeout(250);
     ok(await p.$eval("#l-cuantas", e => /14|rutas de/.test(e.textContent)), `${T}: la lista no se ha filtrado`);
+    // 1.8.3 · la fila «N rutas de 105 · Ordenar · Mapa» no se pisa, con cualquier orden y con letra grande
+    for (const [fs, orden] of [["", "nombre"], ["", "cerca"], ["21px", "desnivel"]]){
+      await p.evaluate(([fs, o]) => { document.documentElement.style.fontSize = fs; document.querySelector("#l-orden").value = o; }, [fs, orden]);
+      await p.waitForTimeout(80);
+      const pisa = await p.evaluate(() => {
+        const r = s => document.querySelector(s).getBoundingClientRect();
+        const A = [r("#l-cuantas"), r("#l-orden"), r("#l-mapa")], m = document.querySelector(".pantalla").getBoundingClientRect();
+        const cruza = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+        return cruza(A[0], A[1]) || cruza(A[1], A[2]) || cruza(A[0], A[2]) || A.some(a => a.right > m.right + 1 || a.left < m.left - 1);
+      });
+      ok(!pisa, `${T}: en Rutas, el desplegable de ordenar pisa «Mapa» o el número de rutas (orden ${orden}${fs ? ", letra " + fs : ""})`);
+    }
+    await p.evaluate(() => { document.documentElement.style.fontSize = ""; document.querySelector("#l-orden").value = "nombre"; });
     // Rutas → mapa con los filtros
     await p.click("#l-mapa"); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(300);
     ok(await p.$eval('.chips [data-ver="filtros"]', b => b.getAttribute("aria-pressed") === "true").catch(() => false), `${T}: «Ver en el mapa» no usa los filtros de Rutas`);
