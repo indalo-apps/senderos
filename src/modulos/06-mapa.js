@@ -162,6 +162,8 @@ function puntosMapa(){
     t.setAttribute("x", mejor[0].toFixed(1)); t.setAttribute("y", mejor[1].toFixed(1));
     { const L = izq ? mejor[0] : mejor[0] - w / 2; puestos.push([L, mejor[1] - h * .8, L + w, mejor[1] + h * .25]); }
   });
+  // El punto de Almería, del mismo tamaño en pantalla a cualquier zoom
+  const ciu = $(".m-ciudad"); if (ciu) ciu.setAttribute("r", (5 * ms / k).toFixed(2));
   // Pueblos: un cuadradito y el nombre donde no pise puntos ni otros rótulos; si no cabe, solo el cuadradito
   const cerca = VB[2] <= MAPA.W / 1.8;
   $$(".m-pb").forEach(g => {

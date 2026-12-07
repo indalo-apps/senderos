@@ -87,6 +87,10 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
       const T = vis(".m-pb text"), Z = vis(".m-rot text.z"), P = [...document.querySelectorAll("#m-puntos .m-g .f, #m-puntos .m-p .f")].map(c => c.getBoundingClientRect());
       const pisa = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
       return T.every((a, i) => !P.some(b => pisa(a, b)) && !Z.some(b => pisa(a, b)) && T.every((b, j) => j <= i || !pisa(a, b))); }), `${T}: algún nombre de pueblo pisa un punto u otro nombre`);
+    // 1.8.1: muy de cerca, el punto de Almería y la costa no engordan
+    await p.evaluate(() => { for (let i = 0; i < 6; i++) document.querySelector("#z-mas").click(); }); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => document.querySelector(".m-ciudad").getBoundingClientRect().width < 16 && getComputedStyle(document.querySelector("#mapa-svg .m-borde")).vectorEffect === "non-scaling-stroke"), `${T}: de cerca el punto de Almería o la costa salen enormes`);
+    await p.evaluate(() => document.querySelector("#z-todo").click());
     // Revisión de diseño (1.2.2): ningún círculo con número tapa una ✓ o una ★
     ok(await p.evaluate(() => { const M = [...document.querySelectorAll("#m-puntos .m-p.h .f, #m-puntos .m-p.q .f")].map(e => e.getBoundingClientRect());
       return [...document.querySelectorAll("#m-puntos .m-g .f")].every(e => { const g = e.getBoundingClientRect(), gx = g.x + g.width / 2, gy = g.y + g.height / 2;
