@@ -183,9 +183,10 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
         await ir(h);
         const r = await p.evaluate(() => ({
           peq: [...document.querySelectorAll("button, a[href], input:not(.sr-only), select, summary")].filter(e => { const b = e.getBoundingClientRect(); return b.width && !e.closest(".texto, .creditos, .credito, .ayuda, p") && (b.height < 43.5 || b.width < 43.5); }).map(e => (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 25)),
-          sale: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1}));   // innerWidth crece con lo que se sale en el móvil: se mide con clientWidth
+          sale: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+          quien: [...document.querySelectorAll("body *")].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1).slice(-3).map(e => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (typeof e.className === "string" && e.className ? "." + e.className.split(" ")[0] : "")).join(", ")}));   // innerWidth crece con lo que se sale en el móvil: se mide con clientWidth
         ok(!r.peq.length, `${T} letra ${letra} ${h || "#inicio"}: menos de 44 px: ${r.peq.slice(0, 4).join(" · ")}`);
-        ok(!r.sale, `${T} letra ${letra} ${h || "#inicio"}: algo se sale por la derecha`);
+        ok(!r.sale, `${T} letra ${letra} ${h || "#inicio"}: algo se sale por la derecha (${r.quien})`);
         if (!h) ok(await p.evaluate(() => { const c = document.querySelector(".ini-mapa").getBoundingClientRect(), B = [...document.querySelectorAll(".im-z")].map(b => b.getBoundingClientRect());
           return B.every(b => b.left >= c.left - 1 && b.right <= c.right + 1) && B.every((a, i) => B.every((b, j) => i >= j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); }), `${T} letra ${letra}: los nombres de las sierras se salen o se pisan`);
       }

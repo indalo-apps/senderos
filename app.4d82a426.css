@@ -620,3 +620,10 @@ main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-lef
 @media (max-width:340px){ .ficha .marcar{flex-wrap:wrap} }
 html[data-letra="muy"] .ficha .marcar{flex-wrap:wrap}
 .barra-ruta>*{font-size:.8em;padding-left:2px;padding-right:2px}
+/* Letra muy grande: cada botón de estado ocupa lo que necesita y, si no caben, uno debajo del otro */
+html[data-letra="muy"] .ficha .marcar .btn{flex:1 1 auto;min-width:max-content}
+/* Con letras más anchas o muy grandes, nada de la ficha empuja la página a lo ancho */
+.cifras-ruta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cifra b{overflow-wrap:anywhere}
+.datos-txt div{grid-template-columns:minmax(0,38%) minmax(0,1fr)}
+.datos-txt dt,.datos-txt dd,.notas-ruta p{overflow-wrap:anywhere}
