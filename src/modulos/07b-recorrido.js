@@ -82,6 +82,10 @@ function pintarRecorrido(){
   const descP = `Perfil de altitud: sale a ${nf(p[0][2], 0)} m, sube hasta ${nf(t.max, 0)} m en el km ${nf(p[iMax][3])} y termina a ${nf(p[p.length - 1][2], 0)} m. ${REC.r.desnivel ? `Sube unos ${nf(REC.r.desnivel, 0)} m en total.` : ""}`;
 
   const s = sel != null ? t.w[sel] : null;
+  // Paso a paso: los cinco primeros; el resto con «Ver los N pasos» (se abre solo si hay un paso marcado más abajo o «¿Dónde estoy?» habla de él)
+  const sig = REC.yo && REC.yo.dist <= 300 ? t.w.findIndex(w => w.km > REC.yo.km + 0.02) : -1;
+  if ((sel != null && sel >= VISTOS) || sig >= VISTOS) REC.todos = true;
+  const todos = !!REC.todos;
   c.innerHTML = `
     <figure class="rec-plano">
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(desc)}"><polyline class="r-casco" points="${linea}"/><polyline class="r-linea" points="${linea}"/>${flechas}${marcas}${destacado}${tu}${escala}${norte}</svg>
@@ -93,7 +97,8 @@ function pintarRecorrido(){
     <button type="button" class="btn btn-2 rec-yo" id="rec-yo">${ico("ubicacion")}¿Dónde estoy en la ruta?</button>
     <p class="rec-msg" id="rec-msg" aria-live="polite">${yo ? yo.txt : ""}</p>
     <h3 class="rec-t">Paso a paso</h3>
-    <ol class="pasos">${t.w.map((w, i) => `<li><button type="button" data-paso="${i}" aria-pressed="${sel === i}"><span class="ps-n" aria-hidden="true">${i + 1}</span><span class="ps-tx"><b>${esc(w.n)}</b> <span>km ${nf(w.km)} · ${nf(w.e, 0)} m${w.t !== "cruce" && w.t !== "salida" ? " · " + TIPOS_PASO[w.t] : ""}</span></span></button></li>`).join("")}</ol>
+    <ol class="pasos" id="rec-pasos">${t.w.map((w, i) => `<li${i >= VISTOS && !todos ? " hidden" : ""}><button type="button" data-paso="${i}" aria-pressed="${sel === i}"><span class="ps-n" aria-hidden="true">${i + 1}</span><span class="ps-tx"><b>${esc(w.n)}</b> <span>km ${nf(w.km)} · ${nf(w.e, 0)} m${w.t !== "cruce" && w.t !== "salida" ? " · " + TIPOS_PASO[w.t] : ""}</span></span></button></li>`).join("")}</ol>
+    ${t.w.length > VISTOS && !todos ? `<button type="button" class="btn btn-2 btn-ancho" id="rec-todos" aria-controls="rec-pasos" aria-expanded="false">${ico("abajo")}Ver los ${t.w.length} pasos</button>` : ""}
     <p class="credito">Recorrido y puntos de paso: track de Senderos de Almería${t.fuente ? ` en <a href="${esc(t.fuente)}" target="_blank" rel="noopener">Wikiloc</a>` : ""}. Distancias y altitudes medidas sobre el track, orientativas.</p>`;
   $$("[data-paso]", c).forEach(b => b.onclick = () => {
     const i = +b.dataset.paso; REC.sel = REC.sel === i ? null : i; pintarRecorrido();
@@ -101,7 +106,10 @@ function pintarRecorrido(){
     if (REC.sel != null){ const pl = $(".rec-plano"); if (pl && pl.getBoundingClientRect().bottom < 0) pl.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
   });
   $("#rec-yo").onclick = dondeEnRuta;
+  const vt = $("#rec-todos");
+  if (vt) vt.onclick = () => { REC.todos = true; pintarRecorrido(); const b = $(`[data-paso="${VISTOS}"]`); if (b) b.focus(); };
 }
+const VISTOS = 5;
 const esc_ = s => esc(s).replace(/\n/g, " ");
 
 async function dondeEnRuta(){

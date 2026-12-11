@@ -5,13 +5,9 @@ function pintarFicha(m, r){
   const enlace = (u, i, t, sub) => u ? `<a class="enl" href="${esc(u)}" target="_blank" rel="noopener">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</a>` : "";
   const boton = (id, i, t, sub) => `<button type="button" class="enl" id="${id}">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</button>`;
   const h = S.h[r.id];
-  const detalles = [
-    ["Distancia", r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt) ? r.distanciaTxt : ""],
-    ["Desnivel", r.desnivelTxt?.length > 12 ? r.desnivelTxt : ""],
-    ["Duración", r.duracionTxt && /ida|vuelta|parada|sin contar/i.test(r.duracionTxt) ? r.duracionTxt : ""],
-    ["Dificultad", r.dificultadNota],
-    ["Tipo de camino", r.camino], ["Población más cercana", r.poblacion], ["Mapa IGN", r.ign]
-  ].filter(([, dato]) => dato);
+  // Datos cortos (dos columnas, a la izquierda) y notas largas (como texto); fuera lo que ya dicen las cifras de arriba
+  const detalles = [["Tipo de camino", r.camino], ["Población más cercana", r.poblacion], ["Mapa IGN", r.ign]].filter(([, dato]) => dato);
+  const notas = notasFicha(r);
   m.innerHTML = `<article class="pantalla ficha">
     <h1>${esc(r.corto)}</h1>
     <p class="sub">${baliza(r)}${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
@@ -32,14 +28,16 @@ function pintarFicha(m, r){
       <p class="ayuda" id="f-off-msg" role="status"></p>
       <button type="button" class="btn btn-3" id="f-off-quitar" hidden>Quitar de mis descargas</button>
     </div>
-    ${f ? `<figure class="foto-ficha"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
     <div class="marcar">
       <button type="button" class="btn ${h ? "btn-1" : "btn-2"}" id="f-hecha" aria-pressed="${!!h}">${ico("check")}<span>${h ? "Hecha" : "La he hecho"}</span></button>
       <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}<span>${quiero(r) ? "En mi lista" : "Quiero hacerla"}</span></button>
     </div>
     ${h ? `<div class="mi-nota"><p><b>${h.f ? "La hiciste el " + esc(fechaTexto(h.f)) : "La has hecho"}</b>${h.con ? " con " + esc(h.con) : ""}.</p>${h.nota ? `<p class="nota">${esc(h.nota)}</p>` : ""}<button type="button" class="btn btn-3" id="f-editar">${ico("lapiz")}Cambiar la fecha o la nota</button></div>` : ""}
+    ${f ? `<figure class="foto-ficha${(r.fa || 1.5) < 1.1 ? " entera" : ""}" style="--fondo:url('${f}')"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onload="if(this.naturalWidth<700)this.parentNode.classList.add('entera')" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
     <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}</div>
     ${r.ninos ? `<p class="ayuda">«Apta niños» es una indicación de Senderos de Almería. Ten en cuenta las cifras y las condiciones del recorrido.</p>` : ""}
+    ${r.resumen ? `<div id="f-resumen" class="entradilla"><h2 class="sr-only">En pocas palabras</h2>${r.resumen.split("\n").map(p => p.trim()).filter(p => p.length > 60 || /[.!?…»)]$/.test(p)).map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+    ${notas.length ? `<div class="notas-ruta">${notas.map(([titulo, dato]) => `<p><b>${titulo}.</b> ${esc(dato)}</p>`).join("")}</div>` : ""}
     ${detalles.length ? `<dl class="datos-txt">${detalles.map(([titulo, dato]) => `<div><dt>${titulo}</dt><dd>${esc(dato)}</dd></div>`).join("")}</dl>` : ""}
     ${r.tr ? `<h2 class="seccion" id="f-rec-titulo" tabindex="-1">El recorrido</h2><div class="recorrido" id="f-rec"><p class="ayuda">Cargando el recorrido…</p></div>` : ""}
     <h2 class="seccion">Para preparar la ruta</h2>
@@ -50,7 +48,6 @@ function pintarFicha(m, r){
       ${enlace(r.aemet, "tiempo", "El tiempo (AEMET)", "Previsión en el pueblo más cercano")}
       ${enlace(r.album, "fotos", "Álbum de fotos", "")}
     </div>
-    ${r.resumen ? `<div id="f-resumen"><h2 class="seccion">En pocas palabras</h2>${r.resumen.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     <h2 class="seccion">Descripción</h2>
     <nav class="indice" id="f-indice" aria-label="Apartados de la descripción" hidden></nav>
     <div class="texto" id="f-texto"><p class="ayuda">Cargando la descripción…</p></div>
@@ -78,6 +75,20 @@ function pintarFicha(m, r){
   const cp = $("#f-compartir"); if (cp) cp.onclick = () => navigator.share({title: r.nombre, text: `${r.nombre} (${r.zona}) · ${[km(r), horas(r.horas)].filter(Boolean).join(" · ")}`, url: r.web}).catch(() => {});
   cargarTexto(r);
   if (r.tr) cargarRecorrido(r); else REC = null;
+}
+// Notas largas de la ficha, solo si añaden algo a las cifras («Media» ya está arriba; «Media, hay cuatro tramos…» sí añade)
+function notasFicha(r){
+  const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const cifras = t => (String(t).match(/\d[\d.,]*/g) || []).length;
+  const N = [];
+  if (r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt)) N.push(["Distancia", r.distanciaTxt]);
+  if (r.desnivelTxt && cifras(r.desnivelTxt) >= 2) N.push(["Desnivel", r.desnivelTxt]);
+  if (r.duracionTxt && /ida|vuelta|parada|sin contar/i.test(r.duracionTxt)) N.push(["Duración", r.duracionTxt]);
+  if (r.dificultadNota){
+    const base = normal(r.dificultadTxt || ""), resto = r.dificultadNota.replace(/^[^,.:;(]+[,.:;]\s*/, m => normal(m) === base ? "" : m).trim();
+    if (resto && normal(resto) !== base) N.push(["Dificultad", mayus(resto)]);
+  }
+  return N;
 }
 // Palabras de 4 letras o más del resumen que aparecen en el primer tramo de la descripción
 function resumenRepetido(res, texto){

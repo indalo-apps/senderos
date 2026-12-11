@@ -1,5 +1,14 @@
 [
  [
+  "1.10",
+  [
+   "🥾 Ficha más clara: «La he hecho» y «Quiero hacerla» se ven nada más entrar, en una fila.",
+   "🖼️ La foto va de lado a lado y más baja; las pequeñas y las verticales salen enteras, sin estirarse ni recortarse.",
+   "📝 Fuera la tabla que repetía desnivel y dificultad: lo que añade va como texto, y el resumen como entradilla.",
+   "🧭 El paso a paso del recorrido es una línea con puntos y enseña los cinco primeros; el resto, con «Ver los 23 pasos»."
+  ]
+ ],
+ [
   "1.9.2",
   [
    "Las fichas muestran los datos esenciales al principio y distinguen la salida, el recorrido y Wikiloc.",

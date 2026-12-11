@@ -141,6 +141,10 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     // Ficha: datos y acciones en la primera pantalla, antes de la foto
     await ir("#r/5719");
     ok(await p.$$eval(".marcar .btn", L => L.every(b => b.getBoundingClientRect().height <= 58)), `${T}: los botones Hecha / Quiero hacerla se parten en dos líneas`);
+    // 1.10: «La he hecho» y «Quiero hacerla» en la primera pantalla, en una fila; sin la tabla que repetía desnivel y dificultad
+    ok(await aLaVista(".marcar"), `${T}: «La he hecho» y «Quiero hacerla» quedan debajo de la barra inferior`);
+    ok(await p.$$eval(".marcar .btn", L => L.length === 2 && Math.abs(L[0].getBoundingClientRect().top - L[1].getBoundingClientRect().top) < 2), `${T}: los botones de estado no van en una fila`);
+    ok(await p.$$eval(".datos-txt dt", L => L.every(d => !/^(Desnivel|Dificultad|Distancia|Duración)$/.test(d.textContent))), `${T}: la tabla de la ficha repite las cifras`);
     ok(await p.$$eval(".cifras-ruta .cifra", L => L.length === 4), `${T}: la ficha no tiene las cuatro cifras`);
     ok(await aLaVista(".cifras-ruta") && await aLaVista(".barra-ruta"), `${T}: los datos esenciales o las acciones quedan debajo de la barra inferior`);
     ok(await p.evaluate(() => document.querySelector(".barra-ruta").compareDocumentPosition(document.querySelector(".foto-ficha")) & Node.DOCUMENT_POSITION_FOLLOWING), `${T}: la foto aparece antes de las acciones`);
@@ -154,6 +158,10 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     await ir("#r/2780"); await p.waitForSelector(".pasos [data-paso]", {timeout: 4000}).catch(() => {});
     ok(await p.$$eval(".pasos [data-paso]", L => L.length === 23), `${T}: el recorrido no tiene sus 23 puntos de paso`);
     ok(await p.evaluate(() => { const s = document.querySelectorAll("#f-rec svg[role=img]"); return s.length === 2 && [...s].every(e => e.getBoundingClientRect().width > innerWidth * 0.75 && e.getAttribute("aria-label").length > 40); }), `${T}: faltan el plano o el perfil, o son estrechos o sin descripción`);
+    // 1.10: el paso a paso enseña los cinco primeros y «Ver los 23 pasos»
+    ok(await p.$$eval(".pasos li", L => L.filter(l => !l.hidden).length === 5) && await p.$("#rec-todos") != null, `${T}: el paso a paso no sale plegado a cinco pasos`);
+    await p.click("#rec-todos");
+    ok(await p.$$eval(".pasos li", L => L.every(l => !l.hidden)) && await p.$("#rec-todos") == null, `${T}: «Ver los 23 pasos» no abre la lista`);
     await p.click('[data-paso="8"]');
     ok(await p.evaluate(() => !!document.querySelector(".m-anillo") && !!document.querySelector(".p-sel") && document.querySelector('[data-paso="8"]').getAttribute("aria-pressed") === "true" && /Cerro de los Lobos/.test(document.querySelector("#rec-sel").textContent)), `${T}: tocar un paso no lo marca en el plano y el perfil`);
     await ir("#r/5719");
