@@ -899,11 +899,15 @@ function puntosMapa(){
     const x = +g.dataset.x, y = +g.dataset.y, fs = 11.5 * ms / k, q = 5 * ms / k, t = g.lastChild, rc = g.firstChild;
     rc.setAttribute("x", x - q / 2); rc.setAttribute("y", y - q / 2); rc.setAttribute("width", q); rc.setAttribute("height", q);
     t.style.fontSize = fs + "px"; t.style.strokeWidth = 3 / k + "px";
-    const w = t.textContent.length * fs * .55, h = fs * 1.1, sep = 5 / k;
+    // Medidas reales del nombre (las letras del sistema cambian de un aparato a otro)
+    t.style.display = "";
+    let w = t.textContent.length * fs * .55, arriba = fs * .88, abajo = fs * .28;
+    try { const b = t.getBBox(), y0 = +t.getAttribute("y") || 0; if (b.width > 0){ w = b.width + 3 / k; arriba = y0 - b.y + 1 / k; abajo = b.y + b.height - y0 + 1 / k; } } catch(e){}
+    const h = arriba + abajo, sep = 5 / k;
     let sitio = null;
     for (const [L, B, an] of [[x + sep, y + fs * .35, "start"], [x - sep - w, y + fs * .35, "end"], [x - w / 2, y - sep, "middle"], [x - w / 2, y + sep + fs * .8, "middle"],
       [x + sep, y - sep, "start"], [x - sep - w, y - sep, "end"], [x + sep, y + sep + fs * .8, "start"], [x - sep - w, y + sep + fs * .8, "end"]]){
-      const T = B - h * .8, Rr = L + w, Bb = B + h * .25;
+      const T = B - arriba, Rr = L + w, Bb = B + abajo;
       if (L < VB[0] || Rr > VB[0] + VB[2] - 54 / k || T < VB[1] || Bb > VB[1] + VB[3]) continue;
       if (obst.some(([ox, oy, orr]) => ox + orr > L && ox - orr < Rr && oy + orr > T && oy - orr < Bb)) continue;
       if (puestos.some(([a, b, c, d]) => a < Rr && c > L && b < Bb && d > T)) continue;
