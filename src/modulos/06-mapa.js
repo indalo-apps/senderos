@@ -44,7 +44,7 @@ function pintarMapa(m){
   if (VER_MAPA === "filtros" && !hayFiltros()) VER_MAPA = "";
   const opc = Object.entries(VER_OPC).filter(([v]) => v !== "filtros" || hayFiltros());
   m.innerHTML = `<section class="pantalla pantalla-mapa"><h1>Mapa</h1>
-    <p class="sub sub-1">Toca un punto para ver su ruta; un número son varias juntas.</p>
+    ${store.get("senderos-mapa-visto", false) ? "" : `<p class="sub sub-1">Toca un punto para ver su ruta; un número son varias juntas.</p>`}
     <div class="chips" role="group" aria-label="Qué rutas se ven">${opc.map(([v, t]) => `<button type="button" data-ver="${v}" aria-pressed="${VER_MAPA === v}">${esc(t)}${v === "filtros" ? ` (${filtrar().filter(r => r.x != null).length})` : ""}</button>`).join("")}</div>
     <div class="mapa-caja" id="mapa-caja">
       <svg id="mapa-svg" viewBox="0 0 ${MAPA.W} ${MAPA.H}" role="img" aria-label="Mapa de la provincia de Almería con la salida de cada ruta. Debajo está la lista de las rutas que se ven.">
@@ -56,16 +56,16 @@ function pintarMapa(m){
         <path class="m-vec m-velo" d="${MAPA.vecinas}"/><path class="m-borde" d="${MAPA.almeria}"/>
         ${BASE ? `<path class="m-rio" d="${BASE.rios}" vector-effect="non-scaling-stroke"/><path class="m-via-f" d="${BASE.autovias}" vector-effect="non-scaling-stroke"/><path class="m-via" d="${BASE.autovias}" vector-effect="non-scaling-stroke"/>
         <g class="m-pueblos" aria-hidden="true">${BASE.pueblos.map(([n, x, y, g]) => `<g class="m-pb${g ? " g" : ""}" data-x="${x}" data-y="${y}"><rect/><text>${esc(n)}</text></g>`).join("")}</g>` : ""}
-        <g class="m-rot" aria-hidden="true">${ROT_POS.map(([t, x, y, c, an]) => `<text class="${c}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${an || "middle"}">${esc(t)}</text>`).join("")}
-          <circle class="m-ciudad" cx="${ax}" cy="${ay}" r="6"/><text class="ciudad" x="${ax + 12}" y="${ay + 6}">Almería</text></g>
-        <g id="m-puntos"></g><g id="m-yo"></g></svg>
+        <g class="m-rot" aria-hidden="true">${ROT_POS.map(([t, x, y, c, an], i) => `<text class="${c}" data-o="${i}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${an || "middle"}">${esc(t)}</text>`).join("")}
+          <circle class="m-ciudad" cx="${ax}" cy="${ay}" r="6"/><text class="ciudad" data-o="-1" x="${ax + 12}" y="${ay + 6}">Almería</text></g>
+        <g id="m-puntos"></g><g class="m-rot m-rot-sobre" id="m-rot-sobre" aria-hidden="true"></g><g id="m-yo"></g></svg>
       <div class="mapa-zoom" role="group" aria-label="Mover el mapa">
         <button type="button" id="z-mas" aria-label="Acercar">${ico("mas")}</button><button type="button" id="z-menos" aria-label="Alejar">${ico("menos")}</button>
         <button type="button" id="z-todo" aria-label="Ver toda la provincia">${ico("ampliar")}</button><button type="button" id="z-yo" aria-label="Dónde estoy">${ico("ubicacion")}</button></div>
       <div class="mapa-sel" id="mapa-sel" aria-live="polite"></div>
     </div>
     <p class="ayuda" id="mapa-msg" aria-live="polite"></p>
-    <div class="leyenda">
+    <details class="leyenda-d"><summary>Leyenda</summary><div class="leyenda">
       ${BASE ? `<span><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="8" y="8" width="6" height="6" class="lg-pb"/></svg>Pueblo</span>
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 15c5-1 6-8 10-8s5 6 8 5" class="lg-rio"/></svg>Río o rambla</span>
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M1 11h20" class="lg-via-f"/><path d="M1 11h20" class="lg-via"/></svg>Autovía</span>` : ""}
@@ -74,12 +74,15 @@ function pintarMapa(m){
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m11 1.8 2.6 5.6 6.1.7-4.5 4.2 1.2 6L11 15.3l-5.4 3 1.2-6L2.3 8.1l6.1-.7z" class="lg-q"/></svg>La quiero hacer</span>
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" class="lg-g"/><text x="11" y="15" text-anchor="middle" class="lg-n">4</text></svg>Varias juntas</span>
       <span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" class="lg-yo1"/><circle cx="11" cy="11" r="4" class="lg-yo2"/></svg>Tú</span>
-    </div>
+    </div></details>
     <details class="lista-mapa"><summary id="mapa-n">Rutas que se ven en el mapa</summary><ul class="tarjetas" id="mapa-lista"></ul></details>
     <p class="credito">Límites provinciales: Code for America (click_that_hood, licencia MIT). Relieve: Terrain Tiles (Mapzen y AWS Open Data, a partir de SRTM). Pueblos, ríos y autovías: © colaboradores de OpenStreetMap (ODbL). Situación de las rutas: mapa de senderosdealmeria.es.</p>
   </section>`;
+  store.set("senderos-mapa-visto", true);
   VB = store.get("senderos-vb", null) || [0, 0, MAPA.W, MAPA.H];
   puntosMapa(); gestosMapa(); pintarSel();
+  // Los rótulos se colocan midiendo el texto: al llegar la letra de la app (más ancha que la del sistema), se vuelven a colocar
+  if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if ($("#mapa-svg")) puntosMapa(); });
   deslizable($(".chips"));
   const elegido = $('.chips [aria-pressed="true"]'); if (elegido && elegido.offsetLeft > $(".chips").clientWidth - 60) $(".chips").scrollLeft = elegido.offsetLeft - 20;
 }
@@ -139,28 +142,42 @@ function puntosMapa(){
   }
   // Rótulos con el mismo tamaño en pantalla, colocados donde no pisan puntos ni se salen del mapa
   const TAM = {z: 13, vec: 11, mar: 13, ciudad: 12.5};
+  const zb = $(".mapa-zoom"), cajaM = $("#mapa-caja"), BOTONES_ALTO = zb && cajaM ? zb.getBoundingClientRect().bottom - cajaM.getBoundingClientRect().top + 6 : 230;
   const obst = gruposMapa.map((g, i) => [centros[i][0], centros[i][1], (g.length > 1 ? radioGrupo(g.length) * ms : rPx * 1.85) / k]);
   const puestos = [];
-  $$(".m-rot text").forEach(t => {
+  $$(".m-rot text").sort((a, b) => a.dataset.o - b.dataset.o).forEach(t => {   // siempre en el mismo orden: el mar, Almería y las zonas
     const c = t.getAttribute("class"), fs = (TAM[c] || 12) * ms / k;
     t.style.fontSize = fs + "px";
     if (c === "z") t.style.strokeWidth = 3 / k + "px";
-    if (c !== "z" && c !== "ciudad") return;
-    if (!t.dataset.x){ t.dataset.x = t.getAttribute("x"); t.dataset.y = t.getAttribute("y"); }
-    const x0 = +t.dataset.x, y0 = +t.dataset.y, w = t.textContent.length * fs * .56, h = fs * 1.1;
+    t.style.display = "";
+    const ancho = () => { try { const b = t.getBBox().width; if (b > 0) return b + 4 / k; } catch(e){} return t.textContent.length * fs * (c === "vec" ? .75 : .56); };   // ancho real del texto (con su borde claro)
+    // Alto real de la línea: arriba (sobre la base) y abajo (bajo la base), en unidades del mapa
+    let arriba = fs * .88, abajo = fs * .28;
+    try { const b = t.getBBox(), y = +t.getAttribute("y"); if (b.height > 0){ arriba = y - b.y + 1 / k; abajo = b.y + b.height - y + 1 / k; } } catch(e){}
+    if (c === "mar"){ const x = +t.getAttribute("x"), y = +t.getAttribute("y"), w = ancho(); puestos.push([x - w / 2, y - arriba, x + w / 2, y + abajo]); return; }   // el del mar no se mueve, pero los demás lo respetan
+    if (c !== "z" && c !== "ciudad" && c !== "vec") return;
+    const w = ancho();
+    if (!t.dataset.x){ const an = t.getAttribute("text-anchor"), x = +t.getAttribute("x"); t.dataset.x = an === "start" ? x + w / 2 : an === "end" ? x - w / 2 : x; t.dataset.y = t.getAttribute("y"); if (c === "vec") t.setAttribute("text-anchor", "middle"); }
+    const x0 = +t.dataset.x, y0 = +t.dataset.y;
     const izq = c === "ciudad";                       // «Almería» se escribe a la derecha de su punto
     let mejor = [x0, y0], pm = 1e9;
-    for (const [dx, dy] of [[0, 0], [0, -22], [0, 22], [-38, 0], [38, 0], [-34, -20], [34, -20], [-34, 20], [34, 20], [0, -42], [0, 42], [-60, 0], [60, 0], [-50, -40], [50, -40], [-50, 40], [50, 40], [0, -62], [0, 62], [-80, 0], [80, 0], [-70, -28], [70, -28], [-70, 28], [70, 28]]){
+    for (const [dx, dy] of [[0, 0], [0, -22], [0, 22], [-38, 0], [38, 0], [-34, -20], [34, -20], [-34, 20], [34, 20], [0, -42], [0, 42], [-60, 0], [60, 0], [-50, -40], [50, -40], [-50, 40], [50, 40], [0, -62], [0, 62], [-80, 0], [80, 0], [-70, -28], [70, -28], [-70, 28], [70, 28], [0, -84], [0, 84], [-100, 0], [100, 0], [-90, -50], [90, -50], [-90, 50], [90, 50], [-120, -20], [120, -20], [-120, 20], [120, 20]].slice(0, c === "ciudad" ? 9 : 99)){
       const cx = x0 + dx / k, cy = y0 + dy / k;
-      const L = izq ? cx : cx - w / 2, Rr = L + w, T = cy - h * .8, B = cy + h * .25;
+      const L = izq ? cx : cx - w / 2, Rr = L + w, T = cy - arriba, B = cy + abajo;
       let n = obst.filter(([ox, oy, orr]) => ox + orr > L && ox - orr < Rr && oy + orr > T && oy - orr < B).length * 10;
-      if (L < VB[0] + 6 / k || Rr > VB[0] + VB[2] - 54 / k || T < VB[1] + 4 / k || B > VB[1] + VB[3] - 4 / k) n += 25;   // fuera, o bajo los botones
+      n += obst.filter(([ox, oy, orr]) => ox + orr * .45 > L && ox - orr * .45 < Rr && oy + orr * .45 > T && oy - orr * .45 < B).length * 20;   // y sobre todo, no tapar el número ni el punto
+      if (L < VB[0] + 6 / k || Rr > VB[0] + VB[2] - 6 / k || (Rr > VB[0] + VB[2] - 54 / k && T < VB[1] + BOTONES_ALTO / k) || T < VB[1] + 4 / k || B > VB[1] + VB[3] - 4 / k) n += 100;   // fuera, o bajo la columna de botones (solo arriba)   // fuera, o bajo los botones
       n += Math.hypot(dx, dy) / 18;
-      n += puestos.filter(([a, b, c, d]) => a < Rr && c > L && b < B && d > T).length * 15;   // ni encima de otro rótulo
+      n += puestos.filter(([a, b, c, d]) => a < Rr && c > L && b < B && d > T).length * 40;   // ni encima de otro rótulo
       if (n < pm){ pm = n; mejor = [cx, cy]; }
     }
+    // Sin sitio libre: los países vecinos no se ponen (quedarían bajo los botones o fuera); las zonas van por encima de los números, con su borde claro
+    t.style.display = pm >= 100 && c === "vec" ? "none" : "";
+    if (t.style.display === "none") return;
+    const sobre = c === "z" && pm >= 10, capa = sobre ? $("#m-rot-sobre") : $("#mapa-svg .m-rot:not(.m-rot-sobre)");
+    if (t.parentNode !== capa) capa.appendChild(t);
     t.setAttribute("x", mejor[0].toFixed(1)); t.setAttribute("y", mejor[1].toFixed(1));
-    { const L = izq ? mejor[0] : mejor[0] - w / 2; puestos.push([L, mejor[1] - h * .8, L + w, mejor[1] + h * .25]); }
+    { const L = izq ? mejor[0] : mejor[0] - w / 2, m = 2 / k; puestos.push([L - m, mejor[1] - arriba - m, L + w + m, mejor[1] + abajo + m]); }
   });
   // El punto de Almería, del mismo tamaño en pantalla a cualquier zoom
   const ciu = $(".m-ciudad"); if (ciu) ciu.setAttribute("r", (5 * ms / k).toFixed(2));

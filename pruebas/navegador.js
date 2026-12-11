@@ -66,7 +66,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   await p.evaluate(() => { Object.assign(FILTRO, FILTRO_VACIO); pintarResultados(); });
 
   await ir("");
-  await p.fill("#ini-q", "tijola"); await p.click("#ini-buscar button");
+  await p.fill("#ini-q", "tijola"); await p.press("#ini-q", "Enter");
   await p.waitForURL("**/#rutas");
   await p.locator("#l-lista .tj").filter({hasText: "La Cerrá de Tíjola"}).waitFor();
   ok(await p.locator("#l-lista .tj").count() === 1 && /Tíjola/.test(await p.locator("#l-lista").textContent()), "el botón Buscar no encuentra Tíjola sin tilde");

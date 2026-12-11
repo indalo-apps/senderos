@@ -582,3 +582,44 @@ html[data-letra="muy"] .ficha .marcar .btn{flex:1 1 auto;min-width:max-content}
 .cifra b{overflow-wrap:anywhere}
 .datos-txt div{grid-template-columns:minmax(0,38%) minmax(0,1fr)}
 .datos-txt dt,.datos-txt dd,.notas-ruta p{overflow-wrap:anywhere}
+
+/* 1.11 · Inicio, Rutas y Mapa */
+/* Inicio: buscador a todo lo ancho (la lupa e Intro bastan) */
+#ini-buscar input{width:100%}
+/* El mapa de las sierras, algo más bajo, para que asome «Una ruta para hoy» */
+.ini-mapa{max-width:min(100%,330px);margin-left:auto;margin-right:auto}
+/* Por qué se propone la ruta de hoy */
+.destacada .dt-por{font-size:.92em;color:var(--suave)}
+/* Para elegir rápido: dos columnas */
+.rapido{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rapido button{min-width:0;padding:4px 10px 4px 10px}
+.rapido button>span{min-width:0;display:flex;align-items:baseline;flex-wrap:wrap}
+html[data-letra="muy"] .rapido{grid-template-columns:minmax(0,1fr)}
+/* Rutas: filtros rápidos en una fila que se desliza */
+.l-rapidos{margin:2px 0 8px}
+.l-rapidos button .ico{width:18px;height:18px}
+/* Rutas ordenadas por zonas: encabezado de cada zona */
+.l-zona h2{font-size:1.1em;margin:18px 2px 4px;padding-bottom:4px;border-bottom:2px solid var(--borde)}
+.l-zona:first-child h2{margin-top:6px}
+.l-zona h2 span{font:600 .85em var(--cifra);color:var(--suave);margin-left:6px}
+.tarjetas>li.l-zona+li .tj{border-top:0}
+/* Mapa: más alto (la explicación sale solo la primera vez y la leyenda va plegada) */
+#mapa-svg{max-height:calc(100svh - var(--cab-h) - var(--tab-h) - 150px)}
+.leyenda-d{margin:8px 0 4px}
+.leyenda-d summary{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;color:var(--acento);cursor:pointer}
+.m-rot-sobre{pointer-events:none}
+.l-rapidos button{gap:6px}
+/* Rutas: el número de rutas y «Mapa» en la línea del título; ordenar, al principio de la fila de filtros rápidos */
+.l-cab{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin:6px 0 4px}
+.l-cab h1{margin:0}
+.l-cab .cuantas{flex:1 1 auto;margin:0;color:var(--suave);font-weight:600;white-space:nowrap}
+.l-cab .btn-3{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 4px}
+.l-cab .btn-3 .ico{width:20px;height:20px}
+.l-rapidos .orden{flex:none;min-width:0}
+.l-rapidos .orden select{min-height:44px;width:auto;border-radius:22px;padding-left:14px!important}
+.l-rapidos button{flex:none;min-height:44px}
+.fila-busca{margin-bottom:8px}
+.l-zona h2{font-size:1em;margin:12px 2px 0;padding-bottom:2px;border-bottom-width:1.5px}
+.l-zona:first-child h2{margin-top:0}
+/* Mapa: el primer día, con la explicación, el mapa se queda como antes para no pasar bajo la barra */
+.pantalla-mapa:has(.sub-1) #mapa-svg{max-height:calc(100svh - var(--cab-h) - var(--tab-h) - 196px)}

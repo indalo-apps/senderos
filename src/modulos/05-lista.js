@@ -1,13 +1,17 @@
 /* ---------- Lista de rutas con buscador y filtros ---------- */
-const FILTRO_VACIO = {q: "", zona: "", franja: "", nivel: "", ninos: false, mar: false, rio: false, cine: false, estado: ""};
+const FILTRO_VACIO = {q: "", zona: "", franja: "", tiempo: "", nivel: "", ninos: false, mar: false, rio: false, cine: false, estado: ""};
 const FILTRO = Object.assign({}, FILTRO_VACIO, store.get("senderos-filtro", {}));
-const ORDENES = {nombre: "Nombre", km: "Más cortas", desnivel: "Menos desnivel", recientes: "Más recientes", cerca: "Más cerca de mí"};
+const ORDENES = {zona: "Por zonas", nombre: "Nombre", km: "Más cortas", desnivel: "Menos desnivel", recientes: "Más recientes", cerca: "Más cerca de mí"};
+const TIEMPOS = {corto: "Hasta 2 h", media: "Media jornada (2 a 4 h)", dia: "Todo el día (más de 4 h)"};
+const enTiempo = (r, t) => !t || (r.horas != null && (t === "corto" ? r.horas <= 2 : t === "media" ? r.horas > 2 && r.horas <= 4 : r.horas > 4));
+// Filtros rápidos, a la vista bajo el buscador (los mismos que en la ventana de Filtros)
+const RAPIDOS = [["ninos", true, "nino", "Niños"], ["mar", true, "mar", "Mar"], ["franja", "paseo", "regla", "Menos de 5 km"], ["tiempo", "corto", "reloj", "Hasta 2 h"], ["estado", "pendientes", "mochila", "Sin hacer"]];
 const ESTADOS = {"": "Todas", pendientes: "Sin hacer", quiero: "Las que quiero hacer", hechas: "Hechas"};
 
 function filtrar(F = FILTRO){
   const q = normal(F.q).split(" ").filter(Boolean);
   return R.filter(r => (!q.length || q.every(w => r._q.includes(w)))
-    && (!F.zona || r.zona === F.zona) && (!F.franja || r.franja === F.franja) && (!F.nivel || grupoNivel(r.nivel) === F.nivel)
+    && (!F.zona || r.zona === F.zona) && (!F.franja || r.franja === F.franja) && enTiempo(r, F.tiempo) && (!F.nivel || grupoNivel(r.nivel) === F.nivel)
     && (!F.ninos || r.ninos) && (!F.mar || r.mar) && (!F.rio || r.rio) && (!F.cine || r.cine)
     && (F.estado !== "hechas" || hecha(r)) && (F.estado !== "pendientes" || !hecha(r)) && (F.estado !== "quiero" || quiero(r)));
 }
@@ -18,6 +22,7 @@ function ordenar(L){
   if (o === "desnivel") return L.sort((a, b) => n(a.desnivel, 1e9) - n(b.desnivel, 1e9));
   if (o === "recientes") return L.sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
   if (o === "cerca") return L.sort((a, b) => n(aMiKm(a), 1e9) - n(aMiKm(b), 1e9));
+  if (o === "zona") return L.sort((a, b) => ZONAS.indexOf(a.zona) - ZONAS.indexOf(b.zona) || ordenAZ(a.nombre, b.nombre));
   return L.sort((a, b) => ordenAZ(a.nombre, b.nombre));
 }
 // Filtros puestos, como etiquetas que se quitan con un toque
@@ -25,6 +30,7 @@ function filtrosPuestos(){
   const L = [];
   if (FILTRO.zona) L.push(["zona", FILTRO.zona]);
   if (FILTRO.franja) L.push(["franja", FRANJAS[FILTRO.franja]]);
+  if (FILTRO.tiempo) L.push(["tiempo", TIEMPOS[FILTRO.tiempo]]);
   if (FILTRO.nivel) L.push(["nivel", "Dificultad " + FILTRO.nivel]);
   if (FILTRO.ninos) L.push(["ninos", "Apta niños"]);
   if (FILTRO.mar) L.push(["mar", "Junto al mar"]);
@@ -34,20 +40,21 @@ function filtrosPuestos(){
   return L;
 }
 function pintarLista(m){
-  m.innerHTML = `<section class="pantalla"><h1>Rutas</h1>
+  m.innerHTML = `<section class="pantalla"><div class="l-cab"><h1>Rutas</h1><p class="cuantas" id="l-cuantas" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn-3" id="l-mapa" aria-label="Mapa: ver estas rutas en el mapa">${ico("mapa")}Mapa</button></div>
     <div class="fila-busca"><div class="buscador"><label class="sr-only" for="l-q">Buscar una ruta</label>
       ${ico("buscar", "lupa")}<input id="l-q" type="search" placeholder="Buscar ruta" value="${esc(FILTRO.q)}" enterkeyhint="search" autocomplete="off"></div>
       <button type="button" class="btn btn-2" id="l-filtros" aria-haspopup="dialog">${ico("filtro")}Filtros<span id="l-nf"></span></button></div>
+    <div class="chips l-rapidos" id="l-rapidos" role="group" aria-label="Ordenar y filtros rápidos"><label class="orden"><span class="sr-only">Ordenar</span><select id="l-orden" aria-label="Ordenar">${Object.entries(ORDENES).map(([v, t]) => `<option value="${v}"${PREF.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>${RAPIDOS.map(([k, v, i, t], n) => `<button type="button" data-rap="${n}" aria-pressed="false">${ico(i)}${t}</button>`).join("")}</div>
     <div class="puestos" id="l-puestos"></div>
-    <div class="cuantas-fila"><p class="cuantas" id="l-cuantas" role="status" aria-live="polite"></p>
-      <div class="cf-acciones"><label class="orden"><span class="sr-only">Ordenar</span><select id="l-orden" aria-label="Ordenar">${Object.entries(ORDENES).map(([v, t]) => `<option value="${v}"${PREF.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
-      <button type="button" class="btn btn-3" id="l-mapa" aria-label="Mapa: ver estas rutas en el mapa">${ico("mapa")}Mapa</button></div></div>
     <ul class="tarjetas" id="l-lista"></ul>
   </section>`;
   const q = $("#l-q");
   q.oninput = () => { FILTRO.q = q.value; pintarResultados(); };
   q.onkeydown = e => { if (e.key === "Enter") q.blur(); };
   $("#l-filtros").onclick = abrirFiltros;
+  $$("#l-rapidos [data-rap]").forEach(b => b.onclick = () => { const [k, v] = RAPIDOS[+b.dataset.rap]; FILTRO[k] = FILTRO[k] === v ? FILTRO_VACIO[k] : v; pintarResultados(); });
+  deslizable($("#l-rapidos"));
   $("#l-mapa").onclick = () => verFiltradasEnMapa();
   $("#l-orden").onchange = async e => {
     const v = e.target.value;
@@ -66,6 +73,7 @@ function abrirFiltros(){
   ventana(`<h2>Filtros</h2>
     <label class="campo"><span>Zona</span><select id="fz">${["", ...ZONAS].map(z => `<option value="${esc(z)}"${FILTRO.zona === z ? " selected" : ""}>${z ? esc(z) : "Todas las zonas"}</option>`).join("")}</select></label>
     <fieldset class="fset"><legend>Distancia</legend><div class="opciones">${op("franja", "", "Todas", !FILTRO.franja)}${op("franja", "paseo", "Menos de 5 km", FILTRO.franja === "paseo")}${op("franja", "corta", "5 a 15 km", FILTRO.franja === "corta")}${op("franja", "larga", "Más de 15 km", FILTRO.franja === "larga")}</div></fieldset>
+    <fieldset class="fset"><legend>Tiempo que tienes</legend><div class="opciones">${op("tiempo", "", "Todo", !FILTRO.tiempo)}${Object.entries(TIEMPOS).map(([v, t]) => op("tiempo", v, t, FILTRO.tiempo === v)).join("")}</div><p class="ayuda">Según la duración que da la ficha de cada ruta, sin contar paradas largas.</p></fieldset>
     <fieldset class="fset"><legend>Dificultad</legend><div class="opciones">${op("nivel", "", "Todas", !FILTRO.nivel)}${op("nivel", "baja", nivelSvg(1) + "Baja", FILTRO.nivel === "baja")}${op("nivel", "media", nivelSvg(3) + "Media", FILTRO.nivel === "media")}${op("nivel", "alta", nivelSvg(5) + "Alta", FILTRO.nivel === "alta")}</div><p class="ayuda">Baja incluye Fácil y Media-baja. Alta incluye Media-alta y Difícil.</p></fieldset>
     <fieldset class="fset"><legend>Que sea…</legend><div class="opciones">${[["ninos", "nino", "Apta niños"], ["mar", "mar", "Junto al mar"], ["rio", "rio", "Junto a un río"], ["cine", "cine", "Escenario de cine"]].map(([k, i, t]) => `<button type="button" data-t="${k}" aria-pressed="${!!FILTRO[k]}">${ico(i)}${t}</button>`).join("")}</div><p class="ayuda">Los criterios se combinan. «Apta niños» es una indicación de la fuente. Consulta la distancia, el desnivel y las notas de cada ruta.</p></fieldset>
     <fieldset class="fset"><legend>Mis rutas</legend><div class="opciones">${Object.entries(ESTADOS).map(([v, t]) => op("estado", v, t, FILTRO.estado === v)).join("")}</div></fieldset>
@@ -85,9 +93,12 @@ function pintarResultados(){
   $("#l-nf").textContent = puestos.length ? ` (${puestos.length})` : "";
   $("#l-puestos").innerHTML = puestos.map(([k, t]) => `<button type="button" data-quita="${k}" aria-label="${esc(t)}: quitar este filtro">${esc(t)}${ico("cerrar")}</button>`).join("");
   $$("#l-puestos [data-quita]").forEach(b => b.onclick = () => { const k = b.dataset.quita; FILTRO[k] = FILTRO_VACIO[k]; pintarResultados(); $("#l-filtros").focus(); });
-  $("#l-cuantas").textContent = L.length === R.length ? `${L.length} rutas` : L.length === 1 ? "1 ruta" : L.length ? `${L.length} rutas de ${R.length}` : "";
+  $$("#l-rapidos [data-rap]").forEach(b => { const [k, v] = RAPIDOS[+b.dataset.rap]; b.setAttribute("aria-pressed", FILTRO[k] === v); });
+  const nH = L.filter(hecha).length;
+  $("#l-cuantas").textContent = (L.length === R.length ? `${L.length} rutas` : L.length === 1 ? "1 ruta" : L.length ? `${L.length} rutas de ${R.length}` : "") + (L.length && nH ? ` · ✓ ${nH} ${nH === 1 ? "hecha" : "hechas"}` : "");
   $("#l-mapa").hidden = !L.length;
-  $("#l-lista").innerHTML = L.length ? L.map(r => tarjeta(r, "#rutas")).join("")
+  const porZonas = (PREF.orden === "zona") && L.length > 6;
+  $("#l-lista").innerHTML = L.length ? L.map((r, i) => (porZonas && (i === 0 || L[i - 1].zona !== r.zona) ? `<li class="l-zona"><h2>${esc(r.zona)} <span>${L.filter(x => x.zona === r.zona).length}</span></h2></li>` : "") + tarjeta(r, "#rutas")).join("")
     : `<li class="vacio"><p>No hay ninguna ruta así.</p><button type="button" class="btn btn-2" id="l-todo">Quitar los filtros y la búsqueda</button></li>`;
   const t = $("#l-todo"); if (t) t.onclick = () => { Object.assign(FILTRO, FILTRO_VACIO); pintarLista($("#main")); };
 }

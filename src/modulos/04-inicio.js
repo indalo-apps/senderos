@@ -1,7 +1,7 @@
 /* ---------- Inicio ---------- */
 function pintarInicio(m){
   const nH = R.filter(hecha).length;
-  const delDia = R.filter(r => r.f)[hash(hoyISO()) % R.filter(r => r.f).length];
+  const [delDia, porQue] = rutaParaHoy();
   const ultimas = R.slice().sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).slice(0, 3);
   const rapido = [
     ["nino", "Para niños", {ninos: true}, R.filter(r => r.ninos).length, "aptas"],
@@ -16,7 +16,7 @@ function pintarInicio(m){
     <h1 class="hola">Rutas a pie por Almería</h1>
     <p class="sub">${R.length} senderos de <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">senderosdealmeria.es</a>.</p>
     <form class="buscador" id="ini-buscar" role="search"><label class="sr-only" for="ini-q">Buscar una ruta</label>
-      ${ico("buscar", "lupa")}<input id="ini-q" type="search" placeholder="Nombre, pueblo o sierra" enterkeyhint="search" autocomplete="off"><button type="submit" class="btn btn-2">Buscar</button></form>
+      ${ico("buscar", "lupa")}<input id="ini-q" type="search" placeholder="Buscar ruta o pueblo" enterkeyhint="search" autocomplete="off"></form>
     <div class="ini-acc">
       <button type="button" class="btn btn-1" id="ini-cerca">${ico("ubicacion")}Rutas cerca de mí</button>
       ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span></button>` : ""}
@@ -28,7 +28,7 @@ function pintarInicio(m){
     ${delDia ? `<h2 class="seccion">Una ruta para hoy</h2>
     <button type="button" class="destacada" data-ir="#r/${delDia.id}" data-desde="#inicio">
       <img src="${fotoUrl(delDia, 960)}" alt="" width="960" height="${Math.round(960 / (delDia.fa || 1.5))}" decoding="async">
-      <span class="dt"><b>${esc(delDia.corto)}</b> <span>${baliza(delDia)}${esc(delDia.zona)}</span> <span class="dt-c">${esc([km(delDia), delDia.desnivel != null && "↑" + nf(delDia.desnivel, 0) + " m", horasCorto(delDia.horas)].filter(Boolean).join(" · "))}</span> ${dificultad(delDia)}</span></button>
+      <span class="dt"><b>${esc(delDia.corto)}</b> <span>${baliza(delDia)}${esc(delDia.zona)}</span> ${porQue ? `<span class="dt-por">${esc(porQue)}</span>` : ""} <span class="dt-c">${esc([km(delDia), delDia.desnivel != null && "↑" + nf(delDia.desnivel, 0) + " m", horasCorto(delDia.horas)].filter(Boolean).join(" · "))}</span> ${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
     <h2 class="seccion">Para elegir rápido</h2>
     <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b> <span>${n}<span class="sr-only"> rutas</span></span></span></button>`).join("")}</div>
@@ -43,6 +43,21 @@ function pintarInicio(m){
     catch(e){ msg.textContent = e.message; }
   };
   $("#ini-ajustes").onclick = abrirAjustes;
+}
+
+/* «Una ruta para hoy»: una que no hayas hecho, de la época (en verano, junto al agua o corta) y, si ya se sabe dónde estás, cerca */
+function rutaParaHoy(){
+  const mes = new Date().getMonth() + 1, verano = mes >= 6 && mes <= 9;
+  let L = R.filter(r => r.f && !hecha(r)), por = [];
+  if (!L.length) L = R.filter(r => r.f);
+  else if (R.some(hecha)) por.push("Aún no la has hecho");
+  if (verano){ const A = L.filter(r => r.mar || r.rio || (r.horas != null && r.horas <= 3)); if (A.length >= 5){ L = A; por.push("buena para el calor: junto al agua o corta"); } }
+  else if (mes === 12 || mes <= 2){ const A = L.filter(r => r.zona !== "Sierra Nevada"); if (A.length >= 5){ L = A; por.push("lejos de la nieve de Sierra Nevada"); } }
+  if (POS){ const A = L.slice().sort((a, b) => (aMiKm(a) ?? 1e9) - (aMiKm(b) ?? 1e9)).slice(0, 12); if (A.length >= 3){ L = A; } }
+  const r = L[hash(hoyISO()) % L.length];
+  if (r && POS && aMiKm(r) != null) por.push(`a ${nf(aMiKm(r), 0)} km de ti`);
+  const t = por.join(" · ");
+  return [r, t ? t.charAt(0).toUpperCase() + t.slice(1) + "." : ""];
 }
 
 /* Portada: la provincia con sus sierras, que se tocan para ver sus rutas */

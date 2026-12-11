@@ -38,7 +38,11 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
       return B.every(b => b.left >= c.left - 1 && b.right <= c.right + 1) && B.every((a, i) => B.every((b, j) => i >= j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); }), `${T}: los nombres de las sierras se salen del mapa o se pisan`);
     // 1.8.2: el mapa del inicio tiene el mismo fondo que la pestaña Mapa (relieve, ríos y autovías)
     ok(await p.evaluate(() => !!document.querySelector(".ini-mapa .m-relieve") && !!document.querySelector(".ini-mapa .m-rio") && !!document.querySelector(".ini-mapa .m-via")), `${T}: el mapa del inicio no tiene el relieve, los ríos o las autovías`);
-    ok(await p.evaluate(() => { const i = document.querySelector("#ini-q"); return i.scrollWidth <= i.clientWidth + 2 && i.getBoundingClientRect().width > innerWidth * 0.60 && document.querySelector("#ini-buscar button").getBoundingClientRect().width >= 44; }), `${T}: el buscador del inicio es estrecho`);
+    ok(await p.evaluate(() => { const i = document.querySelector("#ini-q"); return i.scrollWidth <= i.clientWidth + 2 && i.getBoundingClientRect().width > innerWidth * 0.80 && !document.querySelector("#ini-buscar button"); }), `${T}: el buscador del inicio es estrecho o lleva un botón que sobra`);
+    // 1.11: «Una ruta para hoy» asoma en la primera pantalla y dice por qué se propone (si hay motivo); los accesos rápidos, en dos columnas
+    await p.evaluate(() => scrollTo(0, 0));
+    ok(await p.evaluate(() => { const h = [...document.querySelectorAll("h2.seccion")].find(e => /para hoy/.test(e.textContent)), t = document.querySelector("#tabs").getBoundingClientRect().top, r = h.getBoundingClientRect(); return r.bottom <= t + 1 || r.top >= t - 1; }), `${T}: la barra de abajo corta el título «Una ruta para hoy»`);
+    ok(await p.$$eval(".rapido button", L => new Set(L.map(b => Math.round(b.getBoundingClientRect().left))).size === 2), `${T}: los accesos rápidos no van en dos columnas`);
 
     // Rutas: varias tarjetas a la vista y compactas
     await ir("#rutas");
@@ -62,6 +66,15 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     ok(await p.$("#dlg") == null, `${T}: al cambiar de pantalla se queda una ventana abierta`);
     await p.evaluate(() => { location.hash = "#rutas"; }); await p.waitForTimeout(250);
     ok(await p.$eval("#l-cuantas", e => /14|rutas de/.test(e.textContent)), `${T}: la lista no se ha filtrado`);
+    // 1.11 · filtros rápidos a la vista, filtro por tiempo y lista por zonas con encabezados
+    await ir("#rutas"); const filtroAntes = await p.evaluate(() => { const f = Object.assign({}, FILTRO); Object.assign(FILTRO, FILTRO_VACIO); PREF.orden = "zona"; pintarLista(document.querySelector("#main")); return f; });
+    ok(await aLaVista("#l-rapidos") && await p.$$eval("#l-rapidos button", L => L.length === 5 && L.every(b => b.getBoundingClientRect().height >= 44)), `${T}: los filtros rápidos no se ven o son pequeños`);
+    await p.click('#l-rapidos [data-rap="3"]');
+    ok(await p.evaluate(() => FILTRO.tiempo === "corto" && document.querySelector('#l-rapidos [data-rap="3"]').getAttribute("aria-pressed") === "true" && filtrar().every(r => r.horas <= 2) && filtrar().length > 0), `${T}: «Hasta 2 h» no filtra`);
+    await p.click('#l-rapidos [data-rap="3"]');
+    ok(await p.evaluate(() => !FILTRO.tiempo && filtrar().length === R.length), `${T}: «Hasta 2 h» no se quita con otro toque`);
+    ok(await p.evaluate(() => { const H = [...document.querySelectorAll(".l-zona h2")]; return H.length === ZONAS.length && document.querySelector("#l-lista").firstElementChild.classList.contains("l-zona"); }), `${T}: la lista por zonas no tiene un encabezado por zona`);
+    await p.evaluate(f => { Object.assign(FILTRO, f); PREF.orden = "nombre"; pintarLista(document.querySelector("#main")); }, filtroAntes);
     // 1.8.3 · la fila «N rutas de 105 · Ordenar · Mapa» no se pisa, con cualquier orden y con letra grande
     for (const [fs, orden] of [["", "nombre"], ["", "cerca"], ["21px", "desnivel"]]){
       await p.evaluate(([fs, o]) => { document.documentElement.style.fontSize = fs; document.querySelector("#l-orden").value = o; }, [fs, orden]);
@@ -130,6 +143,15 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
       const T = vis(".m-pb text"), Z = vis(".m-rot text.z"), P = [...document.querySelectorAll("#m-puntos .m-g .f, #m-puntos .m-p .f")].map(c => c.getBoundingClientRect());
       const pisa = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
       return T.every((a, i) => !P.some(b => pisa(a, b)) && !Z.some(b => pisa(a, b)) && T.every((b, j) => j <= i || !pisa(a, b))); }), `${T}: algún nombre de pueblo pisa un punto u otro nombre`);
+    // 1.11: a vista de provincia ningún rótulo de zona tapa el número de un grupo ni se sale; los rótulos no se pisan; nada bajo los botones
+    ok(await p.evaluate(() => { const caja = document.querySelector("#mapa-caja").getBoundingClientRect(), zb = document.querySelector(".mapa-zoom").getBoundingClientRect();
+      const R = [...document.querySelectorAll(".m-rot text")].filter(t => t.style.display !== "none" && t.getBBox().width).map(t => t.getBoundingClientRect());
+      const N = [...document.querySelectorAll("#m-puntos .m-g .cn")].map(t => t.getBoundingClientRect());
+      const pisa = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      return R.every((a, i) => !N.some(n => pisa(a, n)) && !pisa(a, zb) && a.bottom <= caja.bottom + 1 && a.right <= caja.right + 1 && R.every((b, j) => j <= i || !pisa(a, b))); }), `${T}: un rótulo del mapa tapa un número, otro rótulo o los botones, o se sale`);
+    // 1.11: la leyenda va plegada; la explicación del mapa sale solo la primera vez
+    ok(await p.$eval(".leyenda-d", d => !d.open), `${T}: la leyenda del mapa no va plegada`);
+    ok(await p.$(".pantalla-mapa .sub-1") == null, `${T}: la explicación del mapa sale también la segunda vez`);
     // 1.8.1: muy de cerca, el punto de Almería y la costa no engordan
     await p.evaluate(() => { for (let i = 0; i < 6; i++) document.querySelector("#z-mas").click(); }); await p.waitForTimeout(300);
     ok(await p.evaluate(() => document.querySelector(".m-ciudad").getBoundingClientRect().width < 16 && getComputedStyle(document.querySelector("#mapa-svg .m-borde")).vectorEffect === "non-scaling-stroke"), `${T}: de cerca el punto de Almería o la costa salen enormes`);

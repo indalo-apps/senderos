@@ -44,7 +44,7 @@ function migrar(d){
   d.esq = ESQUEMA; return d;
 }
 let S = migrar(Object.assign({h: {}, q: {}, off: {}}, store.get(CLAVE, {})));
-const PREF = Object.assign({letra: "grande", tema: "auto", orden: "nombre"}, store.get("senderos-pref", {}));
+const PREF = Object.assign({letra: "grande", tema: "auto", orden: "zona"}, store.get("senderos-pref", {}));
 let protegerPedido = false;
 function protegerDatos(){ try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e){} }
 function guardar(){

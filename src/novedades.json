@@ -1,5 +1,13 @@
 [
  [
+  "1.11",
+  [
+   "🔎 Inicio: el buscador va a todo lo ancho, los accesos rápidos en dos columnas y «Una ruta para hoy» elige una que no hayas hecho, de la época, y dice por qué.",
+   "🧭 Rutas: filtros rápidos a la vista (Niños, Mar, Menos de 5 km, Hasta 2 h, Sin hacer), filtro por el tiempo que tienes y lista por zonas, con cuántas llevas hechas.",
+   "🗺️ Mapa: más sitio para el mapa (la explicación sale solo la primera vez y la leyenda va plegada) y los nombres de las zonas ya no se tapan con los números ni con los botones."
+  ]
+ ],
+ [
   "1.10",
   [
    "🥾 Ficha más clara: «La he hecho» y «Quiero hacerla» se ven nada más entrar, en una fila.",
