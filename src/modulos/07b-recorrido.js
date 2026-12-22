@@ -65,7 +65,7 @@ function planoRecorrido({r, t, sel, yo}){
   const escala = `<g class="r-escala" transform="translate(${M - 8} ${H - 8})"><path d="M0 -5V0H${largo.toFixed(1)}V-5"/><text x="${(largo / 2).toFixed(1)}" y="-8" text-anchor="middle">${esM === 1000 ? "1 km" : "500 m"}</text></g>`;
   const norte = `<g class="r-norte" transform="translate(${W - 16} 18)"><path d="M0 -10L6 6L0 2L-6 6Z"/><text y="18" text-anchor="middle">N</text></g>`;
   const cumbre = t.w.find(w => w.t === "cumbre");
-  const desc = `Plano del recorrido, ${t.circular ? "circular" : "de ida"}, de ${nf(t.km)} km${cumbre ? `, con la cumbre (${esc_(cumbre.n)}, ${nf(cumbre.e, 0)} m) marcada con un triángulo` : ""}. La salida es el cuadrado; los cruces, puntos pequeños; los lugares, círculos.${r.mar ? " El mar va sombreado, con la costa marcada." : ""}`;
+  const desc = `Plano del recorrido, ${t.circular ? "circular" : "de ida"}, de ${nf(t.km)} km${cumbre ? `, con la cumbre (${esc_(cumbre.n)}, ${nf(cumbre.e, 0)} m) marcada con un triángulo` : ""}${t.w.length ? ". La salida es el cuadrado; los cruces, puntos pequeños; los lugares, círculos." : "."}${r.mar ? " El mar va sombreado, con la costa marcada." : ""}`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(desc)}">${fondo}<polyline class="r-casco" points="${linea}"/><polyline class="r-linea" points="${linea}"/>${flechas}${marcas}${destacado}${tu}${escala}${norte}</svg>`;
 }
 
@@ -99,17 +99,17 @@ function pintarRecorrido(){
       ${planoRecorrido(REC)}
       <figcaption class="leyenda"><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="m-salida" x="-6" y="-6" width="12" height="12" rx="2"/></svg>Salida${t.circular ? " y llegada" : ""}</span><span><svg viewBox="-9 -10 18 17" aria-hidden="true"><path class="m-cumbre" d="M0 -9L8 5H-8Z"/></svg>Cumbre</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-lugar" r="5.2"/></svg>Lugar</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-cruce" r="3.6"/></svg>Cruce</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="r-flecha" d="M-4 -4L3 0L-4 4"/></svg>Sentido</span></figcaption>
     </figure>
-    <p class="rec-sel" id="rec-sel" aria-live="polite">${s ? `<b>${sel + 1} · ${esc(s.n)}</b> · km ${nf(s.km)} · ${nf(s.e, 0)} m` : "Toca un punto de la lista para verlo en el plano y en el perfil."}</p>
+    ${t.w.length ? `<p class="rec-sel" id="rec-sel" aria-live="polite">${s ? `<b>${sel + 1} · ${esc(s.n)}</b> · km ${nf(s.km)} · ${nf(s.e, 0)} m` : "Toca un punto de la lista para verlo en el plano y en el perfil."}</p>` : ""}
     <figure class="rec-perfil"><svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${esc_(descP)}">${ejes}<polygon class="p-area" points="${area}"/><polyline class="p-linea" points="${lp}"/>${pSel}<text class="p-txt" x="${pl}" y="${pt - 2}">m</text></svg>
       <figcaption class="ayuda">Altitud: de ${nf(t.min, 0)} a ${nf(t.max, 0)} m${REC.r.desnivel ? ` · sube unos ${nf(REC.r.desnivel, 0)} m en total` : ""}</figcaption></figure>
     <button type="button" class="btn btn-1 rec-yo" id="rec-ir">${ico("andar")}Empezar la ruta</button>
-    <p class="ayuda">Te sigue con el GPS, sin internet: el próximo cruce, lo que queda y un aviso si te sales del camino.</p>
+    <p class="ayuda">Te sigue con el GPS, sin internet: ${t.w.length ? "el próximo cruce, " : ""}lo que queda y un aviso si te sales del camino.</p>
     <button type="button" class="btn btn-2 rec-yo" id="rec-yo">${ico("ubicacion")}¿Dónde estoy en la ruta?</button>
     <p class="rec-msg" id="rec-msg" aria-live="polite">${yo ? yo.txt : ""}</p>
-    <h3 class="rec-t">Paso a paso</h3>
+    ${t.w.length ? `<h3 class="rec-t">Paso a paso</h3>` : ""}
     <ol class="pasos" id="rec-pasos">${t.w.map((w, i) => `<li${i >= VISTOS && !todos ? " hidden" : ""}><button type="button" data-paso="${i}" aria-pressed="${sel === i}"><span class="ps-n" aria-hidden="true">${i + 1}</span><span class="ps-tx"><b>${esc(w.n)}</b> <span>km ${nf(w.km)} · ${nf(w.e, 0)} m${w.t !== "cruce" && w.t !== "salida" ? " · " + TIPOS_PASO[w.t] : ""}</span></span></button></li>`).join("")}</ol>
     ${t.w.length > VISTOS && !todos ? `<button type="button" class="btn btn-2 btn-ancho" id="rec-todos" aria-controls="rec-pasos" aria-expanded="false">${ico("abajo")}Ver los ${t.w.length} pasos</button>` : ""}
-    <p class="credito">Recorrido y puntos de paso: track de Senderos de Almería${t.fuente ? ` en <a href="${esc(t.fuente)}" target="_blank" rel="noopener">Wikiloc</a>` : ""}. Distancias y altitudes medidas sobre el track, orientativas.</p>`;
+    <p class="credito">Recorrido${t.w.length ? " y puntos de paso" : ""}: track de Senderos de Almería${t.fuente ? ` en <a href="${esc(t.fuente)}" target="_blank" rel="noopener">Wikiloc</a>` : ""}. Distancias y altitudes medidas sobre el track, orientativas.</p>`;
   $$("[data-paso]", c).forEach(b => b.onclick = () => {
     const i = +b.dataset.paso; REC.sel = REC.sel === i ? null : i; pintarRecorrido();
     const nb = $(`[data-paso="${i}"]`); if (nb) nb.focus({preventScroll: true});

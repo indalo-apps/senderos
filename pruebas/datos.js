@@ -53,9 +53,10 @@ for (const f of conTr){
   ok(r && f === t.id + ".json", "recorrido de una ruta que no existe: " + f);
   ok(t.p.length >= 50 && t.p.every(q => q.length === 4 && q[2] >= 0 && q[2] < 3500), "trazado raro en " + f);
   ok(t.p.every((q, i) => !i || q[3] >= t.p[i - 1][3]), "distancias que no crecen en " + f);
-  if (r.km) ok(Math.abs(t.km - r.km) / r.km < 0.2, `el recorrido de ${r.nombre} mide ${t.km} km y la ficha dice ${r.km}`);
+  const largo = !t.circular && r.km > t.km * 1.5 ? t.km * 2 : t.km;     // de ida: la ficha cuenta la vuelta
+  if (r.km) ok(Math.abs(largo - r.km) / r.km < 0.2, `el recorrido de ${r.nombre} mide ${t.km} km y la ficha dice ${r.km}`);
   if (r.lat != null) ok(mts([r.lat, r.lng], t.p[0]) < 1500, "el recorrido de " + r.nombre + " no sale donde la ruta");
-  ok(t.w.length && t.w.every((w, i) => w.n && w.km >= 0 && w.km <= t.km + 0.01 && (!i || w.km >= t.w[i - 1].km)), "puntos de paso desordenados en " + r.nombre);
+  ok(t.w.every((w, i) => w.n && w.km >= 0 && w.km <= t.km + 0.01 && (!i || w.km >= t.w[i - 1].km)), "puntos de paso desordenados en " + r.nombre);
   ok(fs.existsSync(R(`crudo/kml/${t.id}.kml`)), "falta el KML original de " + r.nombre);
 }
 ok(conTr.includes("2780.json"), "falta el recorrido del Playazo de Rodalquilar – Cerro de los Lobos");

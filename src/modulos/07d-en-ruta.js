@@ -40,16 +40,18 @@ function pasoViva(pos){
   if (fuera && !estaba && navigator.vibrate) navigator.vibrate([300, 150, 300]);
   const i = t.w.findIndex(w => w.km > y.km + 0.02), w = t.w[i], w2 = t.w[i + 1], c = $("#vv-sig");
   const fin = !fuera && t.km - y.km < 0.06 && v.max > t.km * 0.6;
+  const soloIda = !t.circular && r.km > t.km * 1.5;      // el recorrido es la ida y la ficha cuenta también la vuelta
   let h;
   if (fuera) h = `<p class="vv-d">${ico("aviso")}${v.max || y.dist < 300 ? "Fuera del camino" : "Lejos de la ruta"}</p><p>Estás a <b>${metrosTxt(y.dist)}</b>. El camino queda al <b>${y.rumbo}</b>.</p>`;
-  else if (fin) h = `<p class="vv-d">Has llegado</p><p>${nf(t.km)} km. ¡Bien hecho!</p>${hecha(r) ? "" : `<button type="button" class="btn btn-1" id="vv-hecha">${ico("check")}Apuntarla como hecha</button>`}`;
+  else if (fin) h = `<p class="vv-d">Has llegado</p><p>${soloIda ? `${nf(t.km)} km. La vuelta es por el mismo camino.` : `${nf(t.km)} km. ¡Bien hecho!`}</p>${hecha(r) ? "" : `<button type="button" class="btn btn-1" id="vv-hecha">${ico("check")}Apuntarla como hecha</button>`}`;
   else if (w) h = `<p class="vv-d">En ${metrosTxt((w.km - y.km) * 1000)}</p><p class="vv-n"><span class="ps-n">${i + 1}</span> <b>${esc(w.n)}</b></p>${w2 ? `<p class="vv-l">Después, a ${metrosTxt((w2.km - w.km) * 1000)}: ${esc(w2.n)}</p>` : ""}`;
+  else if (!t.w.length) h = `<p class="vv-d">Quedan ${metrosTxt((t.km - y.km) * 1000)}</p><p>Vas por el camino. Sigue la línea del plano.</p>`;
   else h = `<p class="vv-d">Llegando al final</p>`;
   c.classList.toggle("fuera", fuera);
   if (c.innerHTML !== h){ c.innerHTML = h; const b = $("#vv-hecha"); if (b) b.onclick = () => { cerrarViva(); marcarHecha(r); }; }
   $("#vv-plano").innerHTML = planoRecorrido({r, t, sel: !fuera && w ? i : null, yo: y});
   const km = fuera ? v.max : y.km;      // fuera del camino, lo último que se anduvo por él
-  const queda = r.horas ? r.horas * Math.max(0, 1 - km / t.km) : null, s = sol(pos.lat, pos.lng, new Date()), llega = queda != null ? new Date(Date.now() + queda * HORA) : null, noche = llega && llega > s.pone && new Date() < s.pone;
+  const queda = r.horas ? r.horas * Math.max(0, 1 - km / (soloIda ? t.km * 2 : t.km)) : null, s = sol(pos.lat, pos.lng, new Date()), llega = queda != null ? new Date(Date.now() + queda * HORA) : null, noche = llega && llega > s.pone && new Date() < s.pone;
   $("#vv-datos").innerHTML = `Km <b>${nf(km)}</b> de ${nf(t.km)}${fuera ? "" : ` · <b>${nf(y.e, 0)}</b> m`}${queda != null ? ` · quedan unas <b>${horasCorto(Math.max(5 / 60, Math.round(queda * 12) / 12)).replace(/ /g, "\u00a0")}</b>` : ""} · anochece a las <b>${horaTxt(s.pone)}</b>${noche ? `<br><b>${ico("aviso")}A este paso se hace de noche antes de llegar.</b>` : ""}${pos.acc > 50 ? `<br>GPS poco preciso ahora (± ${nf(Math.round(pos.acc), 0)} m)` : ""}`;
 }
 function cerrarViva(foco){

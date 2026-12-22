@@ -15,7 +15,7 @@ function metros(a, b){
 }
 const des = s => s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
 // «Cruce de senderos,a la izquierda» → «Cruce de senderos, a la izquierda»; sin punto final
-const limpiar = s => { s = des(s).replace(/\s*,\s*/g, ", ").replace(/\s*\.\s*(?=\S)/g, ". ").replace(/\s+/g, " ").replace(/[.\s]+$/, ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+const limpiar = s => { s = des(s).replace(/\s*,\s*/g, ", ").replace(/\s*\.\s*(?=\S)/g, ". ").replace(/\s+/g, " ").replace(/[.\s]+$/, ""); return s.charAt(0).toUpperCase() + s.slice(1).replace(/\bsel sendero\b/, "del sendero"); };
 // Pictogramas de Wikiloc → tipo de punto (para la forma en el mapa)
 const TIPO = {97: "salida", 74: "cruce", 94: "collado", 33: "cumbre", 90: "punto", 100: "monumento", 96: "ruinas", 125: "cortijo"};
 
@@ -23,7 +23,7 @@ function pasar(archivo){
   const kml = fs.readFileSync(archivo, "utf8");
   const wid = (kml.match(/wikiloc\.com\/[a-z-]+\/[a-z0-9-]+-(\d{5,})/) || [])[1];
   const base = path.basename(archivo).replace(/\.kml$/i, "").replace(/^[0-9a-f]{8}-/, "");
-  const r = RUTAS.find(r => wid && r.wikiloc && r.wikiloc.endsWith("-" + wid)) || RUTAS.find(r => r.slug === base) || RUTAS.find(r => String(r.id) === base);
+  const r = RUTAS.find(r => wid && r.wikiloc && (r.wikiloc.endsWith("-" + wid) || r.wikiloc.endsWith("id=" + wid))) || RUTAS.find(r => r.slug === base) || RUTAS.find(r => String(r.id) === base);
   if (!r) throw new Error(`${archivo}: no encuentro la ruta (Wikiloc ${wid || "?"})`);
   const coords = (kml.match(/<LineString>\s*<coordinates>([\s\S]*?)<\/coordinates>/) || [])[1];
   if (!coords) throw new Error(`${archivo}: no tiene trazado`);
@@ -33,8 +33,11 @@ function pasar(archivo){
   // Puntos de paso en el orden del archivo; cada uno se sitúa en el trazado a partir del anterior (en las idas y vueltas por el mismo camino, el de ida)
   const w = [];
   let desde = 0;
-  for (const pm of kml.split("<Placemark>").slice(1)){
-    if (!/waypointStyle/.test(pm)) continue;
+  const marcas = kml.split("<Placemark>").slice(1).filter(pm => /waypointStyle/.test(pm));
+  // Algún archivo los trae del final al principio: si el primero cae más adelante que el último, se les da la vuelta
+  const dondeCae = pm => { const c = ((pm.match(/<Point>\s*<coordinates>([^<]+)</) || [])[1] || "").split(",").map(Number); let k = 0, md = Infinity; p.forEach((q, i) => { const d = metros([c[1], c[0]], q); if (d < md){ md = d; k = i; } }); return k; };
+  if (marcas.length > 1 && metros(p[0], p[p.length - 1]) >= 150 && dondeCae(marcas[0]) > dondeCae(marcas[marcas.length - 1])) marcas.reverse();
+  for (const pm of marcas){
     const n = limpiar((pm.match(/<name>([\s\S]*?)<\/name>/) || [])[1] || "");
     const c = ((pm.match(/<Point>\s*<coordinates>([^<]+)</) || [])[1] || "").split(",").map(Number);
     const pic = +((pm.match(/pictograms\/(\d+)\.png/) || [])[1] || 0);
@@ -43,7 +46,7 @@ function pasar(archivo){
     let mejor = -1;
     for (let i = desde; i < p.length; i++){ const d = metros(q, p[i]); if (d < 30 && (i + 1 >= p.length || metros(q, p[i + 1]) >= d)){ mejor = i; break; } }
     if (mejor < 0){ let md = Infinity; for (let i = desde; i < p.length; i++){ const d = metros(q, p[i]); if (d < md){ md = d; mejor = i; } } }
-    if (/fin de la ruta|llegada/i.test(n)) mejor = p.length - 1;
+    if (/fin de la ruta|llegada/i.test(n) && pm === marcas[marcas.length - 1]) mejor = p.length - 1;   // «llegada a playa» a mitad de camino no es el final
     desde = mejor;
     w.push({n, t: TIPO[pic] || "punto", lat: +q[0].toFixed(5), lng: +q[1].toFixed(5), e: Math.round(p[mejor][2]), km: +(acum[mejor] / 1000).toFixed(2)});
   }
