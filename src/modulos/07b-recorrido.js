@@ -49,7 +49,8 @@ function planoRecorrido({r, t, sel, yo}){
     const ang = Math.atan2(by - ay, bx - ax) * 180 / Math.PI;
     flechas += `<path class="r-flecha" d="M-4 -4L3 0L-4 4" transform="translate(${cx} ${cy}) rotate(${ang.toFixed(0)})"/>`;
   }
-  const marcas = t.w.map((w, i) => { if (w.t === "salida" && i) return ""; const [x, y] = P(w.lat, w.lng); return marcaPaso(w, x, y, i, false); }).join("");
+  const marcas = t.w.map((w, i) => { if (w.t === "salida" && i) return ""; const [x, y] = P(w.lat, w.lng); return marcaPaso(w, x, y, i, false); }).join("")
+    + (t.w.some((w, i) => !i && w.t === "salida") ? "" : marcaPaso({t: "salida"}, ...P(p[0][0], p[0][1]), 0, false));   // la salida se marca siempre
   let destacado = "";
   if (sel != null){
     const w = t.w[sel], [x, y] = P(w.lat, w.lng);
@@ -97,7 +98,7 @@ function pintarRecorrido(){
   c.innerHTML = `
     <figure class="rec-plano">
       ${planoRecorrido(REC)}
-      <figcaption class="leyenda"><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="m-salida" x="-6" y="-6" width="12" height="12" rx="2"/></svg>Salida${t.circular ? " y llegada" : ""}</span><span><svg viewBox="-9 -10 18 17" aria-hidden="true"><path class="m-cumbre" d="M0 -9L8 5H-8Z"/></svg>Cumbre</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-lugar" r="5.2"/></svg>Lugar</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-cruce" r="3.6"/></svg>Cruce</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="r-flecha" d="M-4 -4L3 0L-4 4"/></svg>Sentido</span></figcaption>
+      <figcaption class="leyenda"><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="m-salida" x="-6" y="-6" width="12" height="12" rx="2"/></svg>Salida${t.circular ? " y llegada" : ""}</span>${t.w.some(w => w.t === "cumbre") ? `<span><svg viewBox="-9 -10 18 17" aria-hidden="true"><path class="m-cumbre" d="M0 -9L8 5H-8Z"/></svg>Cumbre</span>` : ""}${t.w.some(w => !["salida", "cumbre", "collado", "cruce"].includes(w.t)) ? `<span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-lugar" r="5.2"/></svg>Lugar</span>` : ""}${t.w.some(w => w.t === "cruce" || w.t === "collado") ? `<span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-cruce" r="3.6"/></svg>Cruce</span>` : ""}<span><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="r-flecha" d="M-4 -4L3 0L-4 4"/></svg>Sentido</span></figcaption>
     </figure>
     ${t.w.length ? `<p class="rec-sel" id="rec-sel" aria-live="polite">${s ? `<b>${sel + 1} · ${esc(s.n)}</b> · km ${nf(s.km)} · ${nf(s.e, 0)} m` : "Toca un punto de la lista para verlo en el plano y en el perfil."}</p>` : ""}
     <figure class="rec-perfil"><svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${esc_(descP)}">${ejes}<polygon class="p-area" points="${area}"/><polyline class="p-linea" points="${lp}"/>${pSel}<text class="p-txt" x="${pl}" y="${pt - 2}">m</text></svg>
