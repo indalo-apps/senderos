@@ -789,3 +789,6 @@ html[data-letra="muy"] .prev li+li{border-left:0;border-top:1px solid var(--line
   #dos-ficha{max-width:760px;padding:16px 0 28px}
 }
 @media (max-width:360px){.vv-sig .vv-d{font-size:1.8em}}
+/* Con letras del sistema más anchas (Android, ordenador), tampoco se sale nada de los botones de la ficha */
+.barra-ruta>* span{max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+.ficha .marcar .btn{flex:1 1 auto;padding:8px 5px;gap:5px;font-size:.92em}

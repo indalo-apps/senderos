@@ -1329,7 +1329,7 @@ function pintarDescarga(r){
   const b = $("#f-off"), msg = $("#f-off-msg");
   b.disabled = descargasEnCurso.has(r.id);
   b.classList.toggle("on", guardada);
-  $("span", b).textContent = guardada ? "Gestionar descarga" : solicitada ? "Completar descarga" : "Descargar ficha";
+  $("span", b).textContent = guardada ? "Gestionar descarga" : solicitada ? "Completar descarga" : "Guardar ficha";
   const quitar = $("#f-off-quitar");
   quitar.hidden = !solicitada || guardada;
   quitar.disabled = b.disabled;
