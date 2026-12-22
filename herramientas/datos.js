@@ -85,7 +85,7 @@ async function todo(tipo, campos){
       if (!hecha){ avisos.push("sin foto que valga: " + r.nombre); delete indice[r.id]; }
     }
     const f = indice[r.id];
-    if (f && f.an >= 300 && fs.existsSync(R(`fotos/${r.id}-480.webp`)) && (SIN_RED ? cand.includes(f.url) : true)){ r.f = 1; r.fa = Math.round(f.an / f.al * 100) / 100; r.foto = f.url; }
+    if (f && f.an >= 300 && fs.existsSync(R(`fotos/${r.id}-480.webp`)) && (SIN_RED ? !cand.length || cand.includes(f.url) : true)){ r.f = 1; r.fa = Math.round(f.an / f.al * 100) / 100; r.foto = f.url; }
     else { delete r.f; delete r.fa; }
   }
   fs.writeFileSync(indiceF, JSON.stringify(indice, null, 0).replace(/},"/g, '},\n"'));

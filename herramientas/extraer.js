@@ -68,7 +68,10 @@ function ficha(html){
     // («de 950 m a 1.180 m»), la diferencia; si no, la primera cifra. Antes se cogía siempre la primera, que a veces era la altitud.
     const t = f.desnivel, n = x => Math.round(num(x));
     let m;
-    if ((m = t.match(/desnivel[^.]*?(?:acumulado|de subida|positivo|descendido|total)[^.\d]*?([\d.,]+)\s*m\b/i))) out.desnivel = n(m[1]);
+    // «750 m de desnivel acumulado (altitud mínima 906 m…)» y «Sin desnivel destacable, a 300 m de altitud»: antes se cogía la altitud (2.0)
+    if ((m = t.match(/([\d.,]+)\s*m(?:etros)?\.?\s*(?:de\s+)?desnivel/i))) out.desnivel = n(m[1]);
+    else if (/^(sin desnivel|despreciable)/i.test(t)){ out.desnivel = 0; out.llano = true; }
+    else if ((m = t.match(/desnivel[^.]*?(?:acumulado|de subida|positivo|descendido|total)[^.\d]*?([\d.,]+)\s*m\b/i))) out.desnivel = n(m[1]);
     else if ((m = t.match(/\bde\s+([\d.,]+)\s*m(?:\s*de altitud)?\s+(?:a|hasta)\s+(?:los\s+)?([\d.,]+)\s*m/i))) out.desnivel = Math.abs(n(m[2]) - n(m[1]));
     else if ((m = t.match(/(?:partimos|parte|comienza|empieza|sale)[^.]*?([\d.,]+)\s*m[^.]*?(?:hasta|a|en)\s+(?:los\s+)?([\d.,]+)\s*m/i)) && !/acumulad/i.test(t)) out.desnivel = Math.abs(n(m[2]) - n(m[1]));
     else if ((m = t.match(/([\d.,]+)\s*m/i) || t.match(/([\d.,]+)/))) out.desnivel = n(m[1]);
@@ -84,6 +87,8 @@ function ficha(html){
     else if (/media hora/.test(d)) h = 0.5;
     else if (/menos de una hora/.test(d)) h = 0.75;
     else if (/una hora/.test(d)) h = 1;
+    // «5 horas y media», «1 hora y media»: la media hora se perdía (2.0)
+    if (h != null && Number.isInteger(h) && /\bhoras?\s+y\s+media\b/.test(d)) h += 0.5;
     if (h != null) out.horas = Math.round(h * 100) / 100;
     out.duracionTxt = f.duracion;
   }
@@ -180,9 +185,53 @@ function puntosMyMaps(htmlEmbed){
 }
 
 // Lo que la web no tiene bien etiquetado (se comprueba en pruebas/datos.js)
-const CORRECCIONES = {2780: {mar: true}};   // Playazo de Rodalquilar – Cerro de los Lobos: sale y llega al Playazo
+const CORRECCIONES = {
+  2780: {mar: true},                               // Playazo de Rodalquilar – Cerro de los Lobos: sale y llega al Playazo
+  6022: {lat: 37.30275, lng: -2.57929},            // Aldeire – Los Canos: no está en el mapa de la web; es el inicio de su track en Wikiloc (296803799)
+  356: {muni: "Serón"}, 4366: {muni: "Cuevas del Almanzora"},   // su enlace a la AEMET no lleva el municipio
+};
 const ZONAS = {"sierra-nevada": "Sierra Nevada", "cabo-de-gata": "Cabo de Gata", "sierra-de-los-filabres": "Filabres", "sierra-de-gador": "Sierra de Gádor", "sierra-de-maria-los-velez": "Sierra de María – Los Vélez", "otras-zonas": "Otras zonas"};
 const slugUrl = u => String(u || "").replace(/^https?:\/\/(www\.)?senderosdealmeria\.es/, "").replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
+// Rutas en las que la web da solo la ida: km y horas pasan a ser los de andar en total, y la ida va aparte (kmIda, horasIda).
+// Cada una lleva el texto de la web con el que se comprobó: si la web lo cambia, no se aplica y sale en el informe.
+const VUELTA = {
+  324: ["2 km (Sólo ida)", {km: 4, kmIda: 2, nota: "La web no dice si la hora es solo de ida."}],
+  478: ["1,06 km. (2,12 ida y vuelta, ya que es lineal)", {km: 2.12, kmIda: 1.06, horas: 0.67, horasIda: 0.33}],
+  639: ["13 km. (2 km. más para retornar al punto de inicio)", {km: 15, kmIda: 13}],
+  943: ["5,5 km (Solo ida, es una ruta lineal)", {km: 11, kmIda: 5.5, horas: 3, horasIda: 1.5}],
+  1489: ["2,2 km. (solo ida)", {km: 4.4, kmIda: 2.2, horas: 1.5, horasIda: 0.75}],
+  1524: ["6,1 km. (12,2 km ida y vuelta)", {km: 12.2, kmIda: 6.1}],
+  1802: ["4,4 Km. (solo ida. Ida y vuelta de 8 a 11 km. en función de la ruta de vuelta )", {km: 11, kmIda: 4.4}],
+  1941: ["5,9 km. (y otros tantos de vuelta al no ser ruta circular, salvo que situemos vehículos en ambos extremos de la ruta)", {km: 11.8, kmIda: 5.9}],
+  2168: ["7,4 km. Sendero lineal, por lo que que ida y vuelta serían 14,8 km. Ver alternativas en mapa y apartado «La vuelta» al final de la descripción", {km: 14.8, kmIda: 7.4, horas: 7, horasIda: 3.5}],
+  2309: ["9 km. Al ser sendero lineal, ida y vuelta serían 18 km. que se puede reducir a 11,4 km. dejando vehículos al principio de la ruta y en el Barranco del Palmer (ver descripción)", {km: 18, kmIda: 9, horas: 5.5}],
+  2374: ["9 km. Al ser sendero lineal hay que dejar vehículos al principio y al final de la ruta, o hacer ida y vuelta con lo que serían 18 km", {km: 18, kmIda: 9, horas: 5, horasIda: 2.5, nota: "La web da 2,5 horas; la app cuenta el doble, por la vuelta."}],
+  4535: ["4,2 km. senda + pista forestal (4,1 km) o Senda de Monterrey (4,3 km)", {km: 8.3, kmIda: 4.2}],
+  5440: ["15,8 km + vuelta (ver opciones en sección «Regreso»)", {km: 31.6, kmIda: 15.8, horas: 9, horasIda: 4.5, nota: "Volviendo por el mismo camino; el tiempo de vuelta es una estimación de la app."}],
+  5688: ["3,7 km + Vuelta. Total 12,85 km, si se sigue el recorrido circular explicado", {km: 12.85, kmIda: 3.7}],
+};
+function conVuelta(id, fi, nombre, avisos){
+  const t = fi.distanciaTxt || "", v = VUELTA[id];
+  if (v && v[0] === t) return Object.assign(fi, v[1]);
+  if (v) avisos.push(`REVISAR: ha cambiado la distancia de ${nombre} («${t}»); la ida y la vuelta se calculan solas`);
+  if (fi.km != null && /s[oó]lo (la )?ida|\+ ?vuelta|otros tantos|ida y vuelta (ser[ií]an|de)/i.test(t)){
+    fi.kmIda = fi.km; fi.km = Math.round(fi.km * 200) / 100;
+    if (fi.horas != null && /s[oó]lo (la )?ida/i.test(fi.duracionTxt || "")){ fi.horasIda = fi.horas; fi.horas = Math.round(fi.horas * 200) / 100; }
+    if (!v) avisos.push(`REVISAR: ${nombre} parece dar solo la ida («${t}»); se cuenta el doble`);
+  }
+  return fi;
+}
+// ---- Pueblos que toca cada ruta, para el buscador: el municipio (del enlace a la AEMET) y los que se nombran al menos dos veces en la descripción
+const {PUEBLOS, MUNICIPIOS, TEMAS} = typeof require !== "undefined" ? require("./pueblos.js") : {PUEBLOS: [], MUNICIPIOS: {}, TEMAS: {}};
+function lugares(r, texto){
+  const muni = MUNICIPIOS[(String(r.aemet || "").match(/(?:municipios|localidades)\/([a-z-]+?)-(?:id)?\d/) || [])[1]] || r.muni || null;
+  const t = " " + normal(r.nombre + " . " + r.nombre + " . " + sinTags(texto)).replace(/\b(sierra|santa|calle|virgen|puerto|rambla|rio) (de |del |de la )?[a-z]+/g, " ") + " ";
+  const ya = normal([muni, r.poblacion, r.nombre].join(" "));
+  const pueblos = PUEBLOS.filter(p => { const n = normal(p); return n !== "almeria" && !(" " + ya + " ").includes(" " + n + " ") && t.split(" " + n + " ").length > 2; });
+  const plano = " " + normal(sinTags(texto)) + " ";
+  const temas = Object.keys(TEMAS).filter(k => TEMAS[k].test(plano));
+  return {muni, pueblos, temas};
+}
 function franja(km){ return km == null ? null : km < 5 ? "paseo" : km <= 15 ? "corta" : "larga"; }
 
 // ---- Todo junto
@@ -227,6 +276,7 @@ function extraer({pages, posts, cats, embed}){
     const html = pg.content.rendered;
     const fi = ficha(html);
     if (fi.km == null && fi.horas == null && fi.desnivel == null) continue;   // no es una ruta (portada, zona, página de mapa…)
+    conVuelta(pg.id, fi, titulo(pg.title.rendered), avisos);
     const padre = porId.get(pg.parent);
     let zonaSlug = padre ? padre.slug : "otras-zonas";
     for (let a = padre, n = 0; a && n < 4; a = porId.get(a.parent), n++) if (ZONAS[a.slug]){ zonaSlug = a.slug; break; }
@@ -235,6 +285,12 @@ function extraer({pages, posts, cats, embed}){
     const slugs = new Set(cs.map(c => c.slug));
     const comarcas = cs.filter(c => catPorId.get(c.parent) && catPorId.get(c.parent).slug === "por-zonas").map(c => sinTags(c.name));
     const en = enlaces(html);
+    // El mapa a veces enlaza a una página de la web y no a la imagen: se busca la imagen dentro de esa página; si no la hay, no se pone
+    if (en.mapa) en.mapa = en.mapa.replace(/["'].*$/, "");
+    if (en.mapa && !/\.(jpe?g|png|gif|webp)(\?.*)?$/i.test(en.mapa)){
+      const pm = pagPorSlug.get(slugUrl(en.mapa)), im = pm ? [...pm.content.rendered.matchAll(/(?:href|src)="([^"]+\.(?:jpe?g|png|gif|webp))"/gi)].map(m => abs(des(m[1]))).filter(u => /uploads/.test(u)) : [];
+      if (im.length) en.mapa = im[im.length - 1].replace(/-\d+x\d+(\.\w+)$/, "$1"); else { delete en.mapa; avisos.push("el mapa no es una imagen: " + titulo(pg.title.rendered)); }
+    }
     const pt = puntoPorSlug.get(pg.slug) || puntoPorNombre.get(normal(sinTags(pg.title.rendered))) || (post && puntoPorNombre.get(normal(sinTags(post.title.rendered))));
     if (pt) usados.add(pt);
     // foto de portada: la destacada de la entrada; si no, la primera foto de la entrada o de la página que no sea mapa ni perfil
@@ -242,7 +298,7 @@ function extraer({pages, posts, cats, embed}){
       .filter(Boolean).map(u => abs(des(u)).replace(/\?.*$/, "")).filter(u => /\/wp-content\/uploads\//.test(u) && !/\/2015\/01\/|\/2020\/10\//.test(u) && !/mapa|perfil|croquis|track|icono|logo/i.test(u.split("/").pop()) && !/\.gif$/i.test(u));
     const parrafos = h => [...String(h || "").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => sinTags(m[1]));
     const resumen = post ? parrafos(post.content.rendered).filter(l => !/^ver (la )?descripci|recuerda que nos puedes seguir/i.test(l) && l.length > 40).slice(0, 3).join("\n") : "";
-    const nombre = titulo(pg.title.rendered);
+    const nombre = titulo(pg.title.rendered).replace(/\s+-\s*|\s*-\s+/g, " – ");   // «Rodalquilar- Cerro» → «Rodalquilar – Cerro»
     const r = {
       id: pg.id, slug: pg.slug, nombre,
       zona: ZONAS[zonaSlug] || "Otras zonas", zonaSlug: ZONAS[zonaSlug] ? zonaSlug : "otras-zonas",
@@ -258,11 +314,12 @@ function extraer({pages, posts, cats, embed}){
       fecha: (post ? post.date : pg.modified || "").slice(0, 10), mod: (pg.modified || "").slice(0, 10),
     };
     Object.assign(r, CORRECCIONES[pg.id] || {});
+    Object.assign(r, lugares(r, html));
     const codigo = (nombre.match(/\b((?:PR|GR|SL)-?A?\s?-?\d+)/i) || [])[1]; if (codigo) r.codigo = codigo.toUpperCase().replace(/\s+/g, " ");
     for (const k of Object.keys(r)) if (r[k] == null || r[k] === "" || (Array.isArray(r[k]) && !r[k].length)) delete r[k];
     rutas.push(r);
     textos[pg.id] = textoLimpio(html);
-    if (!pt) avisos.push("sin punto en el mapa: " + r.nombre);
+    if (r.lat == null) avisos.push("sin punto en el mapa: " + r.nombre);
     if (!post) avisos.push("sin entrada (categorías): " + r.nombre);
   }
   for (const p of puntos) if (!usados.has(p)) avisos.push("punto del mapa sin ruta: " + p.nombre);
