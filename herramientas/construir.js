@@ -17,6 +17,13 @@ const codigoApp = modulos.map(f => leer("src/modulos/" + f)).join("\n");
 const RUTAS = JSON.parse(leer("datos/rutas.json"));
 // Rutas con recorrido (trazados/<id>.json, de herramientas/trazado.js): la ficha lo enseña
 for (const r of RUTAS) if (fs.existsSync(R(`trazados/${r.id}.json`))) r.tr = 1;
+// Fondo (relieve y mar) del plano de cada recorrido, y lo que pesa cada ruta para guardarla sin conexión (KB)
+const FONDOS = fs.existsSync(R("trazados/fondos.json")) ? JSON.parse(leer("trazados/fondos.json")) : {};
+const peso = p => fs.existsSync(R(p)) ? fs.statSync(R(p)).size : 0;
+for (const r of RUTAS){
+  if (r.tr && FONDOS[r.id] && fs.existsSync(R(`trazados/${r.id}.webp`))) r.fondo = FONDOS[r.id];
+  r.kb = Math.round((peso(`textos/${r.id}.html`) + peso(`fotos/${r.id}-480.webp`) + peso(`fotos/${r.id}-960.webp`) + peso(`trazados/${r.id}.json`) + peso(`trazados/${r.id}.webp`)) / 1024);
+}
 const M = JSON.parse(leer("datos/mapa.json"));
 // Fondo del dibujo (herramientas/mapa-base.js): ríos, autovías y los pueblos que interesan para ir de senderismo
 if (fs.existsSync(R("datos/mapa-base.json"))){

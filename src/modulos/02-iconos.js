@@ -34,6 +34,12 @@ const ICO = {
   dado: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>',
   papelera: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   lapiz: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+  puntos: '<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',
+  calendario: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  medalla: '<circle cx="12" cy="15" r="6"/><path d="m8 10-3-7h5l2 5 2-5h5l-3 7"/><path d="m9.5 15 1.8 1.8 3.2-3.6"/>',
+  luna: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',
+  aviso: '<path d="M12 3 2 20h20z"/><path d="M12 10v5M12 17.6v.2"/>',
+  andar: '<circle cx="13" cy="4" r="2"/><path d="m9 21 3-7-3-3 2-4 4 1 2 3h3"/><path d="m12 14 4 3 1 4"/>',
   compartir: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',
 };
 const ico = (n, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n] || ""}</svg>`;
@@ -62,7 +68,8 @@ function etiquetas(r){
 function estado(r){
   const L = [];
   if (hecha(r)) L.push(`<span class="est est-h">${ico("check")}Hecha</span>`);
-  else if (quiero(r)) L.push(`<span class="est est-q">${ico("estrella")}La quiero hacer</span>`);
+  else if (quiero(r)) L.push(`<span class="est est-q">${ico("estrella")}La quiero hacer${diaQuiero(r) ? " · " + esc(fechaCorta(diaQuiero(r)).replace(/ \d{4}$/, "")) : ""}</span>`);
+  else if (esNueva(r)) L.push(`<span class="est est-n">Nueva</span>`);
   if (sinConexion(r)) L.push(`<span class="est est-o">${ico("nube")}Sin conexión</span>`);
   return L.join("");
 }

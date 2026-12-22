@@ -2,6 +2,7 @@
 function pintarInicio(m){
   const nH = R.filter(hecha).length;
   const [delDia, porQue] = rutaParaHoy();
+  const nuevas = nuevasParaTi().slice(0, 3);
   const ultimas = R.slice().sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).slice(0, 3);
   const rapido = [
     ["nino", "Para niños", {ninos: true}, R.filter(r => r.ninos).length, "aptas"],
@@ -22,14 +23,18 @@ function pintarInicio(m){
       ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span></button>` : ""}
     </div>
     <p class="ayuda" id="ini-msg" aria-live="polite"></p>
+    ${nuevas.length ? `<section class="nuevas" aria-label="Rutas nuevas"><div class="nv-cab"><h2>${nuevasParaTi().length === 1 ? "Una ruta nueva" : nuevasParaTi().length + " rutas nuevas"} desde tu última visita</h2><button type="button" class="btn btn-3" id="nv-ok">Entendido</button></div><ul class="tarjetas">${nuevas.map(r => tarjeta(r, "#inicio")).join("")}</ul></section>` : ""}
+    <div class="ini-dos"><div>
     <h2 class="sr-only">Por zonas</h2>
     ${mapaZonas(limpio)}
     ${R.some(r => r.zona === "Otras zonas") ? `<button type="button" class="otras" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: "Otras zonas"})))}'><b>Otras zonas</b> <span>${R.filter(r => r.zona === "Otras zonas").length} rutas</span>${ico("sigue", "fl")}</button>` : ""}
+    </div><div>
     ${delDia ? `<h2 class="seccion">Una ruta para hoy</h2>
     <button type="button" class="destacada" data-ir="#r/${delDia.id}" data-desde="#inicio">
       <img src="${fotoUrl(delDia, 960)}" alt="" width="960" height="${Math.round(960 / (delDia.fa || 1.5))}" decoding="async">
-      <span class="dt"><b>${esc(delDia.corto)}</b> <span>${baliza(delDia)}${esc(delDia.zona)}</span> ${porQue ? `<span class="dt-por">${esc(porQue)}</span>` : ""} <span class="dt-c">${esc([km(delDia), delDia.desnivel != null && "↑" + nf(delDia.desnivel, 0) + " m", horasCorto(delDia.horas)].filter(Boolean).join(" · "))}</span> ${dificultad(delDia)}</span></button>
+      <span class="dt"><b>${esc(delDia.corto)}</b> <span>${baliza(delDia)}${esc(delDia.zona)}</span> ${porQue ? `<span class="dt-por">${esc(porQue)}</span>` : ""} <span class="dt-c">${esc(cifrasLinea(delDia).join(" · "))}</span> ${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
+    </div></div>
     <h2 class="seccion">Para elegir rápido</h2>
     <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b> <span>${n}<span class="sr-only"> rutas</span></span></span></button>`).join("")}</div>
     <h2 class="seccion">Las últimas publicadas</h2>
@@ -43,6 +48,7 @@ function pintarInicio(m){
     catch(e){ msg.textContent = e.message; }
   };
   $("#ini-ajustes").onclick = abrirAjustes;
+  const nv = $("#nv-ok"); if (nv) nv.onclick = () => { darPorVistas(R); refrescar(); $("h1").focus?.({preventScroll: true}); };
 }
 
 /* «Una ruta para hoy»: una que no hayas hecho, de la época (en verano, junto al agua o corta) y, si ya se sabe dónde estás, cerca */

@@ -32,7 +32,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   p.on("pageerror", e => errores.push(e.message));
   p.on("console", m => { if (m.type() === "error" && !/Failed to load resource|ERR_INTERNET_DISCONNECTED|net::/.test(m.text())) errores.push(m.text()); });
   // Las imágenes de senderosdealmeria.es no se piden en las pruebas
-  await ctx.route(/senderosdealmeria\.es/, r => r.abort());
+  await ctx.route(/senderosdealmeria\.es|open-meteo/, r => r.abort());
 
   async function axe(nombre){
     await p.evaluate(AXE);
@@ -69,7 +69,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   await p.fill("#ini-q", "tijola"); await p.press("#ini-q", "Enter");
   await p.waitForURL("**/#rutas");
   await p.locator("#l-lista .tj").filter({hasText: "La Cerrá de Tíjola"}).waitFor();
-  ok(await p.locator("#l-lista .tj").count() === 1 && /Tíjola/.test(await p.locator("#l-lista").textContent()), "el botón Buscar no encuentra Tíjola sin tilde");
+  ok(/La Cerrá de Tíjola/.test(await p.locator("#l-lista .tj").first().textContent()) && /Tíjola/.test(await p.locator("#l-lista").textContent()), "el botón Buscar no encuentra Tíjola sin tilde");
   await p.evaluate(() => { Object.assign(FILTRO, FILTRO_VACIO); pintarResultados(); });
   await ir("#r/1936"); await p.click("#f-quiero");
   await ir("#mis");
@@ -83,6 +83,46 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   ok(await p.$eval("#f-hecha", b => b.getAttribute("aria-pressed") === "true"), "la ruta no queda marcada como hecha");
   await ir("#mis");
   ok(await p.$eval(".cifras div", e => /^\s*1\s*de \d+ rutas/.test(e.textContent)).catch(() => false), "Mis rutas no cuenta la ruta hecha");
+
+  // 2.0 · Quitar una ruta con nota pregunta antes; recuperar una copia vieja no pisa lo nuevo
+  await ir(id1); await p.click("#f-hecha"); await p.waitForSelector("#qh-si");
+  ok(await p.evaluate(id => !!S.h[id], id1.slice(3)), "la ruta con nota se borra sin preguntar");
+  await p.click('#dlg .btn[data-cierra]');
+  await ir("#mis");
+  const copia = f => ({name: "c.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(f))});
+  await p.setInputFiles("#mis-recuperar", copia({app: "senderos", fecha: "2026-12-01T10:00:00Z", datos: {esq: 1, h: {[id1.slice(3)]: {f: "2026-11-01", nota: "vieja", con: "", t: 1}, 869: {f: "2026-10-01", nota: "otra", con: "", t: 1}}, q: {1300: {d: "2027-02-03"}}}}));
+  await p.waitForSelector("#rc-si"); await p.click("#rc-si");
+  ok(await p.evaluate(id => S.h[id].nota === "Prueba" && S.h[869].nota === "otra" && S.q[1300].d === "2027-02-03", id1.slice(3)), "al recuperar una copia vieja se pierde la nota nueva, o no entra lo que faltaba");
+  ok(await p.locator(".mes").count() === 2 && await p.locator(".sellos li").count() >= 1, "Mis rutas no sale por meses o sin sellos");
+  await ir("#r/1300"); await p.waitForSelector("#q-cal");
+  const ics = await p.evaluate(() => citaICS(RID[1300], "2027-02-03"));
+  ok(/DTSTART;TZID=Europe\/Madrid:20270203T090000/.test(ics) && /END:VCALENDAR\r\n$/.test(ics) && ics.split("\r\n").every(l => Buffer.byteLength(l) <= 75), "la cita del calendario no está bien hecha");
+  await p.evaluate(() => { delete S.q[1300]; delete S.h[869]; guardar(); });
+
+  // 2.0 · Luz: en Almería, el 22 de diciembre amanece sobre las 8:18 y anochece sobre las 17:57; el 21 de junio, 6:55 y 21:34
+  const luz = await p.evaluate(() => [new Date(2026, 11, 22, 12), new Date(2026, 5, 21, 12)].flatMap(d => { const s = sol(36.84, -2.46, d); return [horaTxt(s.sale), horaTxt(s.pone)]; }));
+  const min = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  ok(["8:18", "17:57", "6:55", "21:34"].every((h, i) => Math.abs(min(luz[i]) - min(h)) <= 5), "horas de sol malas: " + luz.join(" "));
+
+  // 2.0 · Buscar por pueblo, por código pegado y por lo que se ve
+  const busca = q => p.evaluate(q => filtrar(Object.assign({}, FILTRO_VACIO, {q})).length, q);
+  for (const [q, n] of [["laujar", 5], ["berja", 5], ["carboneras", 4], ["pra297", 1], ["cascada", 5], ["facil", 5]]) ok(await busca(q) >= n, `buscar «${q}» da ${await busca(q)}`);
+
+  // 2.0 · En ruta: sigue al GPS, avisa al salirse, distingue la ida de la vuelta y suelta el GPS al terminar
+  await ctx.grantPermissions(["geolocation"]);
+  const tr = JSON.parse(fs.readFileSync(path.join(RAIZ, "trazados/2780.json"), "utf8")), en = km => { const q = tr.p.find(q => q[3] >= km); return {latitude: q[0], longitude: q[1], accuracy: 8}; };
+  await ctx.setGeolocation(en(0.3)); await ir("#r/2780"); await p.waitForSelector("#rec-ir"); await p.click("#rec-ir");
+  const dice = re => p.waitForFunction(s => new RegExp(s).test(document.querySelector("#viva")?.textContent || ""), re, {timeout: 6000}).then(() => true, () => false);
+  ok(await dice("Km 0,3 de"), "En ruta no sitúa en la ida (km 0,3)");
+  for (const k of [1, 2, 3, 4, 5, 6, 7, 8, 9]){ await ctx.setGeolocation(en(k)); await p.waitForTimeout(120); }
+  await ctx.setGeolocation(en(9.4)); ok(await dice("Km 9,4 de"), "En ruta confunde la vuelta con la ida");
+  await axe("En ruta");
+  for (const d of [0, 1, 2]){ await ctx.setGeolocation({latitude: 36.8500 + d * 1e-5, longitude: -2.0130, accuracy: 8}); await p.waitForTimeout(150); }
+  ok(await dice("Fuera del camino.*al (este|noreste|sureste)"), "En ruta no avisa al salirse, o no dice hacia dónde está el camino");
+  await ctx.setGeolocation(en(9.67)); ok(await dice("Has llegado"), "En ruta no dice que has llegado");
+  await p.click("#vv-112"); await p.waitForSelector('#dlg a[href="tel:112"]'); ok(await p.waitForFunction(() => /36°/.test(document.querySelector("#sos-pos").textContent), null, {timeout: 4000}).then(() => true, () => false), "el 112 no dice dónde estás");
+  await p.keyboard.press("Escape"); await p.click("#vv-fin");
+  ok(await p.evaluate(() => !VIVA && !document.querySelector("#viva") && !document.querySelector("#main").inert), "al terminar la ruta algo se queda abierto");
 
   // 4. El mapa pinta puntos y abre una ruta al tocar un punto suelto
   await ir("#mapa");
@@ -112,7 +152,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   await p.waitForFunction(() => /mapa de la ruta/.test(document.querySelector("#f-off-msg").textContent) && !document.querySelector("#f-off-msg").textContent.includes("Por guardar"));
   ok(await p.locator("#f-off").textContent() === "Gestionar descarga", "una descarga completa no se puede gestionar");
   await ctx.setOffline(true);
-  await p.click("#f-mapa");
+  await p.evaluate(url => verImagen(url, "Mapa de prueba"), mapaPrueba);
   await p.waitForFunction(() => document.querySelector("#dlg img")?.naturalWidth > 0);
   ok(await p.locator("#dlg img").count() === 1, "el mapa verificado no se abre sin conexión");
   await p.keyboard.press("Escape");

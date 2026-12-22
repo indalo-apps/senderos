@@ -1,27 +1,27 @@
 /* ---------- Ficha de una ruta ---------- */
 function pintarFicha(m, r){
   const f = fotoUrl(r, 960);
-  const cifra = (i, t, v, clase = "") => `<div class="cifra ${clase}">${i}<span class="cf-t">${t}</span>${v ? `<b>${v}</b>` : '<span class="cf-n">Sin dato</span>'}</div>`;
+  const cifra = (i, t, v, clase = "", nota = "") => `<div class="cifra ${clase}">${i}<span class="cf-t">${t}</span>${v ? `<b>${v}</b>${nota ? `<span class="cf-n">${nota}</span>` : ""}` : '<span class="cf-n">Sin dato</span>'}</div>`;
   const enlace = (u, i, t, sub) => u ? `<a class="enl" href="${esc(u)}" target="_blank" rel="noopener">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</a>` : "";
   const boton = (id, i, t, sub) => `<button type="button" class="enl" id="${id}">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</button>`;
   const h = S.h[r.id];
   // Datos cortos (dos columnas, a la izquierda) y notas largas (como texto); fuera lo que ya dicen las cifras de arriba
-  const detalles = [["Tipo de camino", r.camino], ["Población más cercana", r.poblacion], ["Mapa IGN", r.ign]].filter(([, dato]) => dato);
+  const detalles = [["Tipo de camino", r.camino], ["Población más cercana", r.poblacion], ["Municipio", r.muni && !normal(r.poblacion).includes(normal(r.muni)) ? r.muni : ""], ["Mapa IGN", r.ign]].filter(([, dato]) => dato);
   const notas = notasFicha(r);
   m.innerHTML = `<article class="pantalla ficha">
     <h1>${esc(r.corto)}</h1>
     <p class="sub">${baliza(r)}${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
     <h2 class="sr-only">Ficha</h2>
     <div class="cifras-ruta">
-      ${cifra(ico("regla"), "Distancia", km(r))}
-      ${cifra(ico("subida"), "Desnivel", desn(r) ? "↑ " + desn(r) : "")}
-      ${cifra(ico("reloj"), "Duración", horas(r.horas))}
+      ${cifra(ico("regla"), "Distancia", km(r), "", r.kmIda ? `${nf(r.kmIda)} km de ida` : "")}
+      ${cifra(ico("subida"), "Desnivel", desn(r), desn(r) === "Casi llano" ? "cifra-txt" : "")}
+      ${cifra(ico("reloj"), "Duración", horas(r.horas), "", r.horasIda ? `${horas(r.horasIda)} de ida` : "")}
       ${cifra(nivelSvg(r.nivel) || ico("perfil"), "Dificultad", esc(r.dificultadTxt || NIVELES[r.nivel]), "cifra-txt")}
     </div>
     <div class="barra-ruta" role="group" aria-label="Acciones de la ruta">
       ${r.lat != null ? `<button type="button" id="f-llegar" class="prin">${ico("coche")}<span>Cómo llegar</span></button>` : ""}
       ${r.tr ? `<button type="button" id="f-ir-rec">${ico("track")}<span>Ver recorrido</span></button>` : r.wikiloc ? `<a href="${esc(r.wikiloc)}" target="_blank" rel="noopener">${ico("track")}<span>Track en Wikiloc</span></a>` : ""}
-      ${r.lat != null ? `<button type="button" id="f-enmapa" aria-label="Punto de salida en el mapa">${ico("mapa")}<span>Punto de salida</span></button>` : ""}
+      ${r.lat != null ? `<button type="button" id="f-enmapa" aria-label="Dónde sale, en el mapa">${ico("mapa")}<span>Dónde sale</span></button>` : ""}
       <button type="button" id="f-off">${ico("nube")}<span></span></button>
     </div>
     <div id="f-off-estado">
@@ -32,6 +32,7 @@ function pintarFicha(m, r){
       <button type="button" class="btn ${h ? "btn-1" : "btn-2"}" id="f-hecha" aria-pressed="${!!h}">${ico("check")}<span>${h ? "Hecha" : "La he hecho"}</span></button>
       <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}<span>${quiero(r) ? "En mi lista" : "Quiero hacerla"}</span></button>
     </div>
+    ${quiero(r) && !h ? diaHtml(r) : ""}
     ${h ? `<div class="mi-nota"><p><b>${h.f ? "La hiciste el " + esc(fechaTexto(h.f)) : "La has hecho"}</b>${h.con ? " con " + esc(h.con) : ""}.</p>${h.nota ? `<p class="nota">${esc(h.nota)}</p>` : ""}<button type="button" class="btn btn-3" id="f-editar">${ico("lapiz")}Cambiar la fecha o la nota</button></div>` : ""}
     ${f ? `<figure class="foto-ficha${(r.fa || 1.5) < 1.1 ? " entera" : ""}" style="--fondo:url('${f}')"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onload="if(this.naturalWidth<700)this.parentNode.classList.add('entera')" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
     <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}</div>
@@ -39,12 +40,12 @@ function pintarFicha(m, r){
     ${r.resumen ? `<div id="f-resumen" class="entradilla"><h2 class="sr-only">En pocas palabras</h2>${r.resumen.split("\n").map(p => p.trim()).filter(p => p.length > 60 || /[.!?…»)]$/.test(p)).map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     ${notas.length ? `<div class="notas-ruta">${notas.map(([titulo, dato]) => `<p><b>${titulo}.</b> ${esc(dato)}</p>`).join("")}</div>` : ""}
     ${detalles.length ? `<dl class="datos-txt">${detalles.map(([titulo, dato]) => `<div><dt>${titulo}</dt><dd>${esc(dato)}</dd></div>`).join("")}</dl>` : ""}
+    ${r.lat != null ? `<h2 class="seccion">Luz y tiempo</h2><div class="luz" id="f-luz">${luzHtml(r)}</div><div id="f-tiempo" aria-live="polite"></div>` : ""}
     ${r.tr ? `<h2 class="seccion" id="f-rec-titulo" tabindex="-1">El recorrido</h2><div class="recorrido" id="f-rec"><p class="ayuda">Cargando el recorrido…</p></div>` : ""}
     <h2 class="seccion">Para preparar la ruta</h2>
     <div class="enlaces">
-      ${r.mapa ? boton("f-mapa", "mapa", "Mapa de la ruta") : ""}
-      ${r.perfil ? boton("f-perfil", "perfil", "Perfil de la ruta", "Las subidas y bajadas") : ""}
-      ${r.tr ? enlace(r.wikiloc, "track", "Track en Wikiloc") : ""}
+      ${r.mapa && !r.tr ? boton("f-mapa", "mapa", "Mapa de la ruta") : ""}
+      ${r.perfil && !r.tr ? boton("f-perfil", "perfil", "Perfil de la ruta", "Las subidas y bajadas") : ""}
       ${enlace(r.aemet, "tiempo", "El tiempo (AEMET)", "Previsión en el pueblo más cercano")}
       ${enlace(r.album, "fotos", "Álbum de fotos", "")}
     </div>
@@ -54,11 +55,13 @@ function pintarFicha(m, r){
     <button type="button" class="btn btn-2 btn-ancho" id="f-leer" aria-controls="f-texto-resto" aria-expanded="false" hidden>${ico("abajo")}Leer la descripción entera</button>
     <div class="aviso-monte"><p><b>Antes de salir:</b> mira la previsión, lleva agua, el track en el móvil y el mapa, y avisa de tu ruta. Los senderos cambian: un camino puede estar cortado o mal señalizado. Esta información es orientativa.</p></div>
     <p class="credito">Texto, fotos, mapa y perfil: <a href="${esc(r.web)}" target="_blank" rel="noopener">Senderos de Almería</a> (senderosdealmeria.es), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. En la app se ha quitado el diseño de la web y se han ordenado los datos de la ficha.${r.fecha ? ` Publicada el ${esc(fechaTexto(r.fecha))}` : ""}${r.mod && r.fecha && r.mod > r.fecha ? `; actualizada el ${esc(fechaTexto(r.mod))}` : ""}.</p>
-    <div class="acciones"><a class="btn btn-2" href="${esc(r.web)}" target="_blank" rel="noopener">${ico("web")}Ver en senderosdealmeria.es</a>${navigator.share ? `<button type="button" class="btn btn-2" id="f-compartir">${ico("compartir")}Compartir</button>` : ""}</div>
+    <div class="acciones"><a class="btn btn-2" href="${esc(r.web)}" target="_blank" rel="noopener">${ico("web")}Ver en senderosdealmeria.es</a></div>
   </article>`;
   $("#f-hecha").onclick = () => hecha(r) ? quitarHecha(r) : marcarHecha(r);
   const ed = $("#f-editar"); if (ed) ed.onclick = () => marcarHecha(r);
-  $("#f-quiero").onclick = () => { if (quiero(r)) delete S.q[r.id]; else S.q[r.id] = 1; guardar(); pintarFicha(m, r); $("#f-quiero").focus(); aviso(quiero(r) ? "☆ Añadida a las que quieres hacer." : "Quitada de las que quieres hacer."); };
+  $("#f-quiero").onclick = () => { cambiarQuiero(r); $("#f-quiero").focus({preventScroll: true}); };
+  conectarDia(r);
+  if (r.lat != null) cargarTiempo(r);
   $("#f-off").onclick = () => sinConexion(r) ? quitarSinConexion(r) : guardarSinConexion(r);
   $("#f-off-quitar").onclick = () => quitarSinConexion(r);
   pintarDescarga(r);
@@ -72,7 +75,6 @@ function pintarFicha(m, r){
   const em = $("#f-enmapa"); if (em) em.onclick = () => verEnMapa(r);
   const mp = $("#f-mapa"); if (mp) mp.onclick = () => verImagen(r.mapa, "Mapa de " + r.nombre);
   const pf = $("#f-perfil"); if (pf) pf.onclick = () => verImagen(r.perfil, "Perfil de " + r.nombre);
-  const cp = $("#f-compartir"); if (cp) cp.onclick = () => navigator.share({title: r.nombre, text: `${r.nombre} (${r.zona}) · ${[km(r), horas(r.horas)].filter(Boolean).join(" · ")}`, url: r.web}).catch(() => {});
   cargarTexto(r);
   if (r.tr) cargarRecorrido(r); else REC = null;
 }
@@ -84,6 +86,7 @@ function notasFicha(r){
   if (r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt)) N.push(["Distancia", r.distanciaTxt]);
   if (r.desnivelTxt && cifras(r.desnivelTxt) >= 2) N.push(["Desnivel", r.desnivelTxt]);
   if (r.duracionTxt && /ida|vuelta|parada|sin contar/i.test(r.duracionTxt)) N.push(["Duración", r.duracionTxt]);
+  if (r.nota) N.push([r.kmIda ? "Ida y vuelta" : "Nota", r.nota]);
   if (r.dificultadNota){
     const base = normal(r.dificultadTxt || ""), resto = r.dificultadNota.replace(/^[^,.:;(]+[,.:;]\s*/, m => normal(m) === base ? "" : m).trim();
     if (resto && normal(resto) !== base) N.push(["Dificultad", mayus(resto)]);
@@ -182,15 +185,28 @@ function marcarHecha(r){
     </form>`, "Ruta hecha");
   $("#f-h").onsubmit = e => {
     e.preventDefault();
-    S.h[r.id] = {f: $("#h-f").value || "", con: $("#h-con").value.trim(), nota: $("#h-nota").value.trim(), t: h.t || Date.now()};
+    S.h[r.id] = {f: $("#h-f").value || "", con: $("#h-con").value.trim(), nota: $("#h-nota").value.trim(), t: h.t || Date.now(), m: Date.now()};
     delete S.q[r.id];
-    guardar(); cerrarVentana(true); render(); aviso("✓ Apuntada en tus rutas hechas.");
+    guardar(); cerrarVentana(true); refrescar(); aviso(copiaPendiente() ? "✓ Apuntada. Guarda una copia en Mis rutas." : "✓ Apuntada en tus rutas hechas.");
   };
 }
+// Si hay algo escrito, se pregunta antes: se perderían la nota y con quién fuiste
 function quitarHecha(r){
+  const h = S.h[r.id];
+  if (!h.nota && !h.con) return quitarHechaYa(r);
+  ventana(`<h2>¿Quitarla de las hechas?</h2><p>Se borrará lo que apuntaste de <b>${esc(r.corto)}</b>${h.f ? ` el ${esc(fechaTexto(h.f))}` : ""}:</p>
+    <blockquote class="mi-cita">${h.con ? `<p>Con ${esc(h.con)}.</p>` : ""}${h.nota ? `<p>${esc(h.nota)}</p>` : ""}</blockquote>
+    <div class="acciones"><button type="button" class="btn btn-1" data-cierra>No, dejarla</button><button type="button" class="btn btn-2" id="qh-si">Sí, quitarla</button></div>`, "Quitar de las hechas");
+  $("#qh-si").onclick = () => { cerrarVentana(true); quitarHechaYa(r); };
+}
+function cambiarQuiero(r){
+  if (quiero(r)) delete S.q[r.id]; else S.q[r.id] = 1;
+  guardar(); refrescar(); aviso(quiero(r) ? "☆ Añadida a las que quieres hacer." : "Quitada de las que quieres hacer.");
+}
+function quitarHechaYa(r){
   const antes = S.h[r.id], q = S.q[r.id];
-  delete S.h[r.id]; guardar(); render();
-  aviso("Ya no está marcada como hecha.", () => { S.h[r.id] = antes; if (q) S.q[r.id] = q; guardar(); render(); });
+  delete S.h[r.id]; guardar(); refrescar();
+  aviso("Ya no está marcada como hecha.", () => { S.h[r.id] = antes; if (q) S.q[r.id] = q; guardar(); refrescar(); });
 }
 
 /* ---------- Guardar para sin conexión ---------- */
@@ -198,7 +214,7 @@ const descargasEnCurso = new Set();
 const urlAbsoluta = url => new URL(url, location.href).href;
 function recursosSinConexion(r){
   const recursos = [{nombre: "descripción", cache: "senderos-textos-1", urls: [urlAbsoluta(`textos/${r.id}.html`)]}];
-  if (r.tr) recursos.push({nombre: "recorrido", cache: "senderos-textos-1", urls: [urlAbsoluta(`trazados/${r.id}.json`)]});
+  if (r.tr) recursos.push({nombre: "recorrido", cache: "senderos-textos-1", urls: [urlAbsoluta(`trazados/${r.id}.json`)].concat(r.fondo ? [urlAbsoluta(`trazados/${r.id}.webp`)] : [])});
   if (r.f) recursos.push({nombre: "foto de portada", cache: "senderos-fotos-1", urls: [480, 960].map(w => urlAbsoluta(fotoUrl(r, w)))});
   if (r.mapa) recursos.push({nombre: "mapa de la ruta", cache: "senderos-web-1", urls: [r.mapa], externa: true});
   if (r.perfil) recursos.push({nombre: "perfil de la ruta", cache: "senderos-web-1", urls: [r.perfil], externa: true});
@@ -285,14 +301,41 @@ async function guardarSinConexion(r){
   }
   descargasEnCurso.add(r.id);
   pintarDescarga(r);
+  await bajarRuta(r);
+  if (ruta() === "#r/" + r.id && $("#f-off")) pintarDescarga(r);
+  if (ruta() === "#mis" && !$("#dlg")) pintarMis($("#main"));
+}
+async function bajarRuta(r){
+  descargasEnCurso.add(r.id);
   const recursos = recursosSinConexion(r), verificadas = new Set();
   await Promise.all(recursos.map(recurso => descargarRecurso(recurso, verificadas)));
   S.off[r.id] = {fecha: hoyISO(), imagenes: [...verificadas]};
   descargadas.set(r.id, recursos);
   guardar();
   descargasEnCurso.delete(r.id);
-  if (ruta() === "#r/" + r.id && $("#f-off")) pintarDescarga(r);
-  if (ruta() === "#mis" && !$("#dlg")) pintarMis($("#main"));
+  return recursos.every(x => x.disponible);
+}
+/* Varias rutas de una vez (una zona, o las que salen con los filtros) */
+let bajandoVarias = null;       // {hechas, total}
+function abrirDescargaVarias(L, titulo){
+  const faltan = L.filter(r => !sinConexion(r)), kb = faltan.reduce((t, r) => t + (r.kb || 0), 0), im = faltan.reduce((t, r) => t + !!r.mapa + !!r.perfil, 0);
+  ventana(`<h2>Guardar para sin conexión</h2><p class="sub">${esc(titulo || "Rutas elegidas")} · ${L.length} rutas</p>
+    ${faltan.length ? `<p>Se guardan la descripción, la foto, el mapa y el perfil de ${faltan.length === L.length ? "todas" : `las ${faltan.length} que faltan`}: unos ${nf(Math.max(1, kb / 1024), 0)} MB, más ${im} imágenes de mapas y perfiles de la web. Mejor con wifi.</p>` : "<p>✓ Ya están todas guardadas.</p>"}
+    <p id="dv-msg" role="status" class="ayuda"></p>
+    <div class="acciones">${faltan.length ? `<button type="button" class="btn btn-1" id="dv-ir">${ico("nube")}Guardar ${faltan.length} rutas</button>` : ""}<button type="button" class="btn btn-3" data-cierra>Cerrar</button></div>`, "Guardar varias rutas");
+  const b = $("#dv-ir"); if (!b) return;
+  if (bajandoVarias){ b.disabled = true; $("#dv-msg").textContent = "Ya hay una descarga en marcha."; return; }
+  b.onclick = async () => {
+    const msg = t => { const e = $("#dv-msg"); if (e) e.textContent = t; };
+    if (!window.caches || !navigator.serviceWorker?.controller){ msg("El guardado sin conexión aún no está disponible. Si acabas de abrir la app, inténtalo en unos segundos."); return; }
+    b.disabled = true; bajandoVarias = {hechas: 0, total: faltan.length};
+    let mal = 0; const cola = faltan.slice();
+    msg(`0 de ${faltan.length}…`);
+    await Promise.all([0, 1].map(async () => { for (let r; (r = cola.shift());){ try { if (!await bajarRuta(r)) mal++; } catch(e){ mal++; descargasEnCurso.delete(r.id); } bajandoVarias.hechas++; msg(`${bajandoVarias.hechas} de ${faltan.length}…`); } }));
+    bajandoVarias = null;
+    const fin = mal ? `Guardadas ${faltan.length - mal} de ${faltan.length}. A las demás les falta algo: vuelve a intentarlo con mejor conexión.` : `✓ ${faltan.length} rutas guardadas para verlas sin conexión.`;
+    if ($("#dv-msg")){ msg(fin); if (mal) b.disabled = false; else b.hidden = true; } else { refrescar(); aviso(fin); }
+  };
 }
 function quitarSinConexion(r){
   if (descargasEnCurso.has(r.id)) return;

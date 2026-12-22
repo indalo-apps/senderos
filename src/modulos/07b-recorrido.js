@@ -26,19 +26,21 @@ function marcaPaso(w, x, y, i, sel){
   return `<circle class="m-lugar" cx="${x}" cy="${y}" r="${5.2 * s}"/>`;
 }
 
-function pintarRecorrido(){
-  const c = $("#f-rec"); if (!c || !REC) return;
-  const {t, sel, yo} = REC, p = t.p;
+// El plano, para la ficha y para «En ruta»: relieve y mar de fondo (trazados/<id>.webp), trazado, puntos, y tú
+function planoRecorrido({r, t, sel, yo}){
+  const p = t.p;
   // Proyección local en metros y caja de 360 de ancho
   const lat0 = p.reduce((a, q) => a + q[0], 0) / p.length, k = Math.cos(lat0 * Math.PI / 180);
   const pr = (lat, lng) => [lng * 111320 * k, -lat * 110574];
   const xy = p.map(q => pr(q[0], q[1]));
   const xs = xy.map(q => q[0]), ys = xy.map(q => q[1]);
   let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const W = 360, M = 22, escP = Math.min((W - 2 * M) / (x1 - x0), (W * 1.15 - 2 * M) / (y1 - y0));
+  const W = 360, M = 24, escP = Math.min((W - 2 * M) / (x1 - x0), (W * 1.15 - 2 * M) / (y1 - y0));
   const H = Math.round((y1 - y0) * escP + 2 * M), dx = (W - (x1 - x0) * escP) / 2;
   const P = (lat, lng) => { const [a, b] = pr(lat, lng); return [+(dx + (a - x0) * escP).toFixed(1), +(M + (b - y0) * escP).toFixed(1)]; };
   const linea = p.map(q => P(q[0], q[1]).join(",")).join(" ");
+  let fondo = "";
+  if (r.fondo){ const [a, b] = P(r.fondo[0], r.fondo[1]), [c, d] = P(r.fondo[2], r.fondo[3]); fondo = `<rect class="r-suelo" x="-600" y="-600" width="${W + 1200}" height="${H + 1200}"/><image class="r-fondo" href="trazados/${r.id}.webp" x="${a}" y="${b}" width="${(c - a).toFixed(1)}" height="${(d - b).toFixed(1)}" preserveAspectRatio="none"/>`; }
   // Flechas del sentido de la marcha, cada kilómetro
   let flechas = "";
   for (let km = 0.5; km < t.km - 0.2; km += 1){
@@ -56,14 +58,20 @@ function pintarRecorrido(){
   let tu = "";
   if (yo && yo.dist < 2000){
     const [x, y] = P(yo.lat, yo.lng);
-    if (x > -20 && x < W + 20 && y > -20 && y < H + 20) tu = `<circle class="m-tu-h" cx="${x}" cy="${y}" r="11"/><circle class="m-tu" cx="${x}" cy="${y}" r="6"/><text class="m-tu-t" x="${x + 13}" y="${y + 5}">Tú</text>`;
+    if (x > -20 && x < W + 20 && y > -20 && y < H + 20) tu = `<circle class="m-tu-h" cx="${x}" cy="${y}" r="11"/><circle class="m-tu" cx="${x}" cy="${y}" r="6"/><text class="m-tu-t" x="${x > W - 50 ? x - 13 : x + 13}" y="${y + 5}"${x > W - 50 ? ' text-anchor="end"' : ""}>Tú</text>`;
   }
   // Escala: 500 m o 1 km
   const esM = (t.km > 6 ? 1000 : 500), largo = esM * escP;
   const escala = `<g class="r-escala" transform="translate(${M - 8} ${H - 8})"><path d="M0 -5V0H${largo.toFixed(1)}V-5"/><text x="${(largo / 2).toFixed(1)}" y="-8" text-anchor="middle">${esM === 1000 ? "1 km" : "500 m"}</text></g>`;
   const norte = `<g class="r-norte" transform="translate(${W - 16} 18)"><path d="M0 -10L6 6L0 2L-6 6Z"/><text y="18" text-anchor="middle">N</text></g>`;
   const cumbre = t.w.find(w => w.t === "cumbre");
-  const desc = `Plano del recorrido, ${t.circular ? "circular" : "de ida"}, de ${nf(t.km)} km${cumbre ? `, con la cumbre (${esc_(cumbre.n)}, ${nf(cumbre.e, 0)} m) marcada con un triángulo` : ""}. La salida es el cuadrado; los cruces, puntos pequeños; los lugares, círculos.`;
+  const desc = `Plano del recorrido, ${t.circular ? "circular" : "de ida"}, de ${nf(t.km)} km${cumbre ? `, con la cumbre (${esc_(cumbre.n)}, ${nf(cumbre.e, 0)} m) marcada con un triángulo` : ""}. La salida es el cuadrado; los cruces, puntos pequeños; los lugares, círculos.${r.mar ? " El mar va sombreado, con la costa marcada." : ""}`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(desc)}">${fondo}<polyline class="r-casco" points="${linea}"/><polyline class="r-linea" points="${linea}"/>${flechas}${marcas}${destacado}${tu}${escala}${norte}</svg>`;
+}
+
+function pintarRecorrido(){
+  const c = $("#f-rec"); if (!c || !REC) return;
+  const {t, sel, yo} = REC, p = t.p;
 
   // Perfil de altitud
   const PW = 360, PH = 150, pl = 36, pr2 = 8, pt = 12, pb = 26;
@@ -88,12 +96,14 @@ function pintarRecorrido(){
   const todos = !!REC.todos;
   c.innerHTML = `
     <figure class="rec-plano">
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(desc)}"><polyline class="r-casco" points="${linea}"/><polyline class="r-linea" points="${linea}"/>${flechas}${marcas}${destacado}${tu}${escala}${norte}</svg>
+      ${planoRecorrido(REC)}
       <figcaption class="leyenda"><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="m-salida" x="-6" y="-6" width="12" height="12" rx="2"/></svg>Salida${t.circular ? " y llegada" : ""}</span><span><svg viewBox="-9 -10 18 17" aria-hidden="true"><path class="m-cumbre" d="M0 -9L8 5H-8Z"/></svg>Cumbre</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-lugar" r="5.2"/></svg>Lugar</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-cruce" r="3.6"/></svg>Cruce</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="r-flecha" d="M-4 -4L3 0L-4 4"/></svg>Sentido</span></figcaption>
     </figure>
     <p class="rec-sel" id="rec-sel" aria-live="polite">${s ? `<b>${sel + 1} · ${esc(s.n)}</b> · km ${nf(s.km)} · ${nf(s.e, 0)} m` : "Toca un punto de la lista para verlo en el plano y en el perfil."}</p>
     <figure class="rec-perfil"><svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${esc_(descP)}">${ejes}<polygon class="p-area" points="${area}"/><polyline class="p-linea" points="${lp}"/>${pSel}<text class="p-txt" x="${pl}" y="${pt - 2}">m</text></svg>
       <figcaption class="ayuda">Altitud: de ${nf(t.min, 0)} a ${nf(t.max, 0)} m${REC.r.desnivel ? ` · sube unos ${nf(REC.r.desnivel, 0)} m en total` : ""}</figcaption></figure>
+    <button type="button" class="btn btn-1 rec-yo" id="rec-ir">${ico("andar")}Empezar la ruta</button>
+    <p class="ayuda">Te sigue con el GPS, sin internet: el próximo cruce, lo que queda y un aviso si te sales del camino.</p>
     <button type="button" class="btn btn-2 rec-yo" id="rec-yo">${ico("ubicacion")}¿Dónde estoy en la ruta?</button>
     <p class="rec-msg" id="rec-msg" aria-live="polite">${yo ? yo.txt : ""}</p>
     <h3 class="rec-t">Paso a paso</h3>
@@ -106,31 +116,47 @@ function pintarRecorrido(){
     if (REC.sel != null){ const pl = $(".rec-plano"); if (pl && pl.getBoundingClientRect().bottom < 0) pl.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
   });
   $("#rec-yo").onclick = dondeEnRuta;
+  $("#rec-ir").onclick = () => abrirViva(REC.r, REC.t);
   const vt = $("#rec-todos");
   if (vt) vt.onclick = () => { REC.todos = true; pintarRecorrido(); const b = $(`[data-paso="${VISTOS}"]`); if (b) b.focus(); };
 }
 const VISTOS = 5;
 const esc_ = s => esc(s).replace(/\n/g, " ");
 
+// Dónde caes en el recorrido: el punto más cercano de cada tramo. Si el camino pasa dos veces por el mismo sitio (la ida y la vuelta),
+// manda por dónde ibas (kmPrev); si no se sabe, la primera pasada.
+function situar(pos, t, kmPrev = null){
+  const p = t.p, ky = 110574, kx = 111320 * Math.cos(pos.lat * Math.PI / 180), C = [];
+  for (let i = 0; i < p.length - 1; i++){
+    const ax = (p[i][1] - pos.lng) * kx, ay = (p[i][0] - pos.lat) * ky, vx = (p[i + 1][1] - p[i][1]) * kx, vy = (p[i + 1][0] - p[i][0]) * ky;
+    const L2 = vx * vx + vy * vy, f = L2 ? Math.min(1, Math.max(0, -(ax * vx + ay * vy) / L2)) : 0, qx = ax + vx * f, qy = ay + vy * f;
+    C.push({dist: Math.hypot(qx, qy), km: p[i][3] + (p[i + 1][3] - p[i][3]) * f, e: p[i][2] + (p[i + 1][2] - p[i][2]) * f, dx: qx, dy: qy});
+  }
+  const dmin = Math.min(...C.map(c => c.dist)), L = C.filter(c => c.dist <= dmin + Math.max(25, Math.min(60, pos.acc || 0)));
+  let q;
+  if (kmPrev == null){ const k0 = Math.min(...L.map(c => c.km)); q = L.filter(c => c.km < k0 + 0.3).sort((a, b) => a.dist - b.dist)[0]; }
+  else { const pena = c => c.dist + Math.abs(c.km - kmPrev) * (c.km < kmPrev ? 90 : 60); q = L.sort((a, b) => pena(a) - pena(b))[0]; }
+  const otra = L.find(c => Math.abs(c.km - q.km) > 1);
+  const rumbo = ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"][Math.round(((Math.atan2(q.dx, q.dy) * 180 / Math.PI + 360) % 360) / 45) % 8];
+  return {lat: pos.lat, lng: pos.lng, dist: q.dist, km: q.km, e: q.e, rumbo, otra: otra ? otra.km : null, acc: pos.acc};
+}
+const metrosTxt = d => d < 1000 ? nf(Math.max(10, Math.round(d / 10) * 10), 0) + " m" : nf(d / 1000) + " km";
+
 async function dondeEnRuta(){
   const msg = $("#rec-msg"), b = $("#rec-yo"); if (!REC) return;
   b.disabled = true; msg.textContent = "Buscando dónde estás…";
   try {
-    const pos = await pedirPosicion();
-    const {t} = REC, p = t.p;
-    let mi = 0, md = Infinity;
-    p.forEach((q, i) => { const d = distanciaKm(pos, {lat: q[0], lng: q[1]}); if (d < md){ md = d; mi = i; } });
-    const dist = md * 1000, q = p[mi];
-    let txt;
-    if (dist > 300) txt = `Estás a ${dist < 1000 ? nf(Math.round(dist / 10) * 10, 0) + " m" : nf(md, md < 10 ? 1 : 0) + " km"} del recorrido. ${dist < 2000 ? "Te marco en el plano." : ""}`;
+    const {t} = REC, y = situar(await pedirPosicion(true), t, REC.yo && REC.yo.dist < 300 ? REC.yo.km : null), dist = y.dist;
+    if (!REC || !$("#rec-msg")) return;
+    if (dist > 300) y.txt = `Estás a ${metrosTxt(dist)} del recorrido, que te queda al ${y.rumbo}. ${dist < 2000 ? "Te marco en el plano." : ""}`;
     else {
-      const sig = t.w.find(w => w.km > q[3] + 0.02);
-      txt = `Vas por el km ${nf(q[3])} de ${nf(t.km)}, a ${q[2] ? nf(q[2], 0) + " m de altitud" : "nivel del mar"}${dist > 40 ? ` (a unos ${nf(Math.round(dist / 10) * 10, 0)} m del camino)` : ""}.${sig ? ` Lo siguiente: ${t.w.indexOf(sig) + 1} · ${sig.n}, dentro de ${(sig.km - q[3]) < 1 ? nf(Math.round((sig.km - q[3]) * 100) * 10, 0) + " m" : nf(sig.km - q[3]) + " km"}.` : " Estás llegando al final."}`;
+      const sig = t.w.find(w => w.km > y.km + 0.02);
+      y.txt = `Vas por el km ${nf(y.km)} de ${nf(t.km)}, a ${Math.round(y.e) ? nf(y.e, 0) + " m de altitud" : "nivel del mar"}${dist > 40 ? ` (a unos ${metrosTxt(dist)} del camino, que queda al ${y.rumbo})` : ""}.${y.otra != null ? ` Por aquí se pasa dos veces: si ya estás de vuelta, es el km ${nf(y.otra)}.` : ""}${sig ? ` Lo siguiente: ${t.w.indexOf(sig) + 1} · ${esc_(sig.n)}, dentro de ${metrosTxt((sig.km - y.km) * 1000)}.` : " Estás llegando al final."}`;
     }
-    REC.yo = {lat: pos.lat, lng: pos.lng, dist, km: q[3], e: q[2], txt};
+    REC.yo = y;
     pintarRecorrido();
     const nb = $("#rec-yo"); if (nb) nb.focus({preventScroll: true});
   } catch(e){
-    b.disabled = false; msg.textContent = e.message;
+    if ($("#rec-yo")){ b.disabled = false; msg.textContent = e.message; }
   }
 }

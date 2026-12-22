@@ -4,7 +4,7 @@ const proy = (lat, lng) => [(lng - MAPA.L0) * MAPA.c * MAPA.k, (MAPA.B1 - lat) *
 for (const r of R) if (r.lat != null){ [r.x, r.y] = proy(r.lat, r.lng); }
 const CON_PUNTO = R.filter(r => r.x != null);
 let VB = null, VER_MAPA = store.get("senderos-ver-mapa", ""), SEL = null;
-const VER_OPC = {"": "Todas", pendientes: "Sin hacer", quiero: "Las que quiero hacer", hechas: "Hechas", filtros: "Con mis filtros"};
+const VER_OPC = {"": "Todas", pendientes: "Sin hacer", quiero: "Quiero", hechas: "Hechas", filtros: "Con mis filtros"};
 if (!(VER_MAPA in VER_OPC)) VER_MAPA = "";
 const ROTULOS = [
   ["Mar Mediterráneo", 36.645, -2.45, "mar"], ["GRANADA", 37.62, -3.16, "vec", "start"], ["MURCIA", 37.88, -1.60, "vec", "end"],
@@ -154,7 +154,15 @@ function puntosMapa(){
     // Alto real de la línea: arriba (sobre la base) y abajo (bajo la base), en unidades del mapa
     let arriba = fs * .88, abajo = fs * .28;
     try { const b = t.getBBox(), y = +t.getAttribute("y"); if (b.height > 0){ arriba = y - b.y + 1 / k; abajo = b.y + b.height - y + 1 / k; } } catch(e){}
-    if (c === "mar"){ const x = +t.getAttribute("x"), y = +t.getAttribute("y"), w = ancho(); puestos.push([x - w / 2, y - arriba, x + w / 2, y + abajo]); return; }   // el del mar no se mueve, pero los demás lo respetan
+    if (c === "mar"){   // busca un hueco en el mar, sin pisar puntos; siempre abajo, donde solo hay agua
+      const w = ancho(); if (!t.dataset.x){ t.dataset.x = t.getAttribute("x"); t.dataset.y = t.getAttribute("y"); }
+      const X0 = +t.dataset.x, Y0 = +t.dataset.y; let m = [X0, Y0], pm = 1e9;
+      for (const dy of [0, 12, 22]) for (const dx of [0, -20, 20, -45, 45, -70, 70, -95]){
+        const x = X0 + dx / k, y = Y0 + dy / k; if (x - w / 2 < VB[0] + 4 / k || y + abajo > MAPA.H - 3 / k) continue;
+        const n = obst.filter(([ox, oy, orr]) => ox + orr > x - w / 2 && ox - orr < x + w / 2 && oy + orr > y - arriba && oy - orr < y + abajo).length * 30 + Math.hypot(dx, dy) / 10;
+        if (n < pm){ pm = n; m = [x, y]; }
+      }
+      t.setAttribute("x", m[0].toFixed(1)); t.setAttribute("y", m[1].toFixed(1)); puestos.push([m[0] - w / 2, m[1] - arriba, m[0] + w / 2, m[1] + abajo]); return; }
     if (c !== "z" && c !== "ciudad" && c !== "vec") return;
     const w = ancho();
     if (!t.dataset.x){ const an = t.getAttribute("text-anchor"), x = +t.getAttribute("x"); t.dataset.x = an === "start" ? x + w / 2 : an === "end" ? x - w / 2 : x; t.dataset.y = t.getAttribute("y"); if (c === "vec") t.setAttribute("text-anchor", "middle"); }
@@ -167,12 +175,15 @@ function puntosMapa(){
       let n = obst.filter(([ox, oy, orr]) => ox + orr > L && ox - orr < Rr && oy + orr > T && oy - orr < B).length * 10;
       n += obst.filter(([ox, oy, orr]) => ox + orr * .45 > L && ox - orr * .45 < Rr && oy + orr * .45 > T && oy - orr * .45 < B).length * 20;   // y sobre todo, no tapar el número ni el punto
       if (L < VB[0] + 6 / k || Rr > VB[0] + VB[2] - 6 / k || (Rr > VB[0] + VB[2] - 54 / k && T < VB[1] + BOTONES_ALTO / k) || T < VB[1] + 4 / k || B > VB[1] + VB[3] - 4 / k) n += 100;   // fuera, o bajo la columna de botones (solo arriba)   // fuera, o bajo los botones
-      n += Math.hypot(dx, dy) / 18;
+      if (c === "z" && Math.hypot(dx, dy) > 46) continue;   // más lejos, el nombre ya señalaría otra sierra (2.0: «Filabres» salía junto a Los Vélez)
+      n += Math.hypot(dx, dy) / 12;
       n += puestos.filter(([a, b, c, d]) => a < Rr && c > L && b < B && d > T).length * 40;   // ni encima de otro rótulo
       if (n < pm){ pm = n; mejor = [cx, cy]; }
     }
     // Sin sitio libre: los países vecinos no se ponen (quedarían bajo los botones o fuera); las zonas van por encima de los números, con su borde claro
-    t.style.display = pm >= 100 && c === "vec" ? "none" : "";
+    // Un nombre de sierra que solo cabe tapando un número o fuera de su sitio no se pone: al acercar, aparece
+    const tapa = c === "z" && (pm >= 100 || (() => { const L = mejor[0] - w / 2, T = mejor[1] - arriba; return obst.some(([ox, oy, orr]) => ox + orr * .7 > L && ox - orr * .7 < L + w && oy + orr * .7 > T && oy - orr * .7 < mejor[1] + abajo) || puestos.some(([a, b, cc, d]) => a < L + w && cc > L && b < mejor[1] + abajo && d > T); })());
+    t.style.display = (pm >= 100 && c === "vec") || tapa ? "none" : "";
     if (t.style.display === "none") return;
     const sobre = c === "z" && pm >= 10, capa = sobre ? $("#m-rot-sobre") : $("#mapa-svg .m-rot:not(.m-rot-sobre)");
     if (t.parentNode !== capa) capa.appendChild(t);

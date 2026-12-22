@@ -52,6 +52,7 @@ function abrirAjustes(){
       <p class="ayuda">El catálogo funciona sin internet una vez instalada la app. Cada ficha indica qué se ha descargado. Los enlaces a Wikiloc, AEMET y las apps de mapas requieren conexión. Si quieres ver también todas las fotos sin conexión, bájalas aquí (unos ${Math.round(nF * 0.03)} MB, mejor con wifi).</p>
       <div class="acciones"><button type="button" class="btn btn-2" id="aj-fotos">${ico("nube")}Bajar las fotos de todas las rutas</button></div>
       <p class="ayuda" id="aj-msg" aria-live="polite"></p>
+      <label class="campo"><span>Guardar las fichas de una zona entera</span><select id="aj-zona"><option value="">Elige una zona</option>${ZONAS.map(z => `<option>${esc(z)}</option>`).join("")}</select></label>
       <p class="ayuda">Lo que marcas (hechas, las que quieres hacer, notas) se guarda solo en este móvil. Haz una copia en <b>Mis rutas</b>.</p></section>
     <section class="aj-sec"><h3>Instalar en el móvil</h3>
       ${IK.instalada() ? `<p class="aviso-ok">✓ Ya la estás usando como app instalada.</p>` : `<button type="button" class="btn btn-2 btn-ancho" id="aj-instalar">📲 Cómo añadirla a la pantalla de inicio</button>`}</section>
@@ -70,7 +71,8 @@ function abrirAjustes(){
         <li><b>El mapa de la provincia</b>: límites de Code for America (click_that_hood, licencia MIT). Los nombres de las sierras están puestos a mano, de forma aproximada.</li>
         <li><b>Relieve del mapa</b>: Terrain Tiles (Mapzen y AWS Open Data, a partir de SRTM y otros modelos públicos).</li>
         <li><b>Pueblos, ríos y autovías del mapa</b>: © colaboradores de OpenStreetMap (licencia ODbL).</li>
-        <li><b>Los tracks</b> son de Senderos de Almería en Wikiloc. En las rutas que tienen el apartado «El recorrido», el track (trazado, altitudes y puntos de paso) va dentro de la app; en las demás, la app solo enlaza con Wikiloc. <b>El tiempo</b> está en AEMET: solo un enlace.</li>
+        <li><b>Los tracks</b> son de Senderos de Almería en Wikiloc. En las rutas que tienen el apartado «El recorrido», el track (trazado, altitudes y puntos de paso) va dentro de la app; en las demás, la app solo enlaza con Wikiloc. El relieve de su plano viene de Terrain Tiles.</li>
+        <li><b>La previsión del tiempo</b>: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (licencia CC BY 4.0), con los datos resumidos por día. La oficial está en AEMET, con un enlace en cada ficha. Las horas de luz se calculan en el móvil.</li>
       </ul></section>
     <section class="aj-sec"><h3>Aviso</h3>
       <p class="ayuda">Esta app no es de Senderos de Almería ni de ninguna administración: es una forma cómoda de consultar su contenido. Puede contener errores o estar desactualizada. El senderismo tiene riesgos: comprueba el estado de los caminos y la previsión, y en caso de duda consulta <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">senderosdealmeria.es</a>. En una emergencia, llama al <b>112</b>.</p></section>
@@ -82,8 +84,10 @@ function abrirAjustes(){
     $$(`#dlg .opciones button[data-g="${b.dataset.g}"]`).forEach(x => x.setAttribute("aria-pressed", x === b)); if (ruta() === "#mapa") puntosMapa(); });
   const ins = $("#aj-instalar"); if (ins) ins.onclick = () => { cerrarVentana(); IK.abrirInstalar(); };
   $("#aj-fotos").onclick = bajarFotos;
+  $("#aj-zona").onchange = e => { const z = e.target.value; if (z) abrirDescargaVarias(R.filter(r => r.zona === z), z); };
   $("#aj-priv").onclick = () => ventana(`<h2>Privacidad</h2><p>Esta app no recoge ningún dato. No hay cuentas, ni publicidad, ni estadísticas.</p>
-    <p>Lo que marcas se guarda solo en este móvil. Si usas «Dónde estoy» o «Rutas cerca de mí», el móvil te pide permiso; tu posición se usa solo en el móvil para ordenar las rutas y no se envía a ningún sitio.</p>
+    <p>Lo que marcas se guarda solo en este móvil. Si usas «Dónde estoy» o «Rutas cerca de mí», el móvil te pide permiso; tu posición se usa solo en el móvil y no se envía a ningún sitio. «Empezar la ruta» la sigue mientras está abierta; no guarda por dónde has pasado.</p>
+    <p>Al abrir una ficha se pide la previsión a Open-Meteo con las coordenadas de la salida de la ruta, no con las tuyas.</p>
     <p>Las imágenes de los mapas y perfiles se cargan desde senderosdealmeria.es, y los enlaces llevan a Wikiloc, AEMET, Google Fotos, Mapas de Apple y Google Maps, que tienen sus propias normas de privacidad.</p>
     <p>Si me escribes por correo, usaré tu dirección solo para contestarte.</p><div class="acciones"><button type="button" class="btn btn-1" data-cierra>Entendido</button></div>`, "Privacidad");
   $("#aj-buscar").onclick = e => IK.buscar(e.currentTarget, $("#aj-ver"));

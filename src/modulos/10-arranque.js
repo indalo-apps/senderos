@@ -5,7 +5,7 @@ function verNovedades(desdeV){
     <div class="acciones"><button type="button" class="btn btn-1" data-cierra>Entendido</button></div>`, "Novedades");
 }
 // La actualización no corta nada a medias: espera si hay una ventana abierta o se está escribiendo
-const enCurso = () => !!$("#dlg") || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+const enCurso = () => !!$("#dlg") || !!$("#viva") || !!bajandoVarias || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
 
 /* ---------- Arranque ---------- */
 if (Object.keys(S.off).length) revisarDescargas().finally(render); else render();

@@ -30,10 +30,15 @@ for (const r of R){
     .replace(/\(\s*\)/g, "").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").replace(/\s{2,}/g, " ").trim() : r.nombre;
 }
 // Busca en nombre, zona, comarca, población y código del sendero
-for (const r of R) r._q = normal([r.nombre, r.zona, (r.comarcas || []).join(" "), r.poblacion, r.codigo, r.camino].join(" "));
+// _q: lo que es la ruta (nombre, sierra, pueblo, municipio, código con y sin espacios, dificultad y etiquetas); _q2: pueblos y cosas que nombra su descripción
+for (const r of R){
+  r._q = normal([r.nombre, r.zona, (r.comarcas || []).join(" "), r.poblacion, r.muni, r.codigo, r.codigos.map(c => c.replace(/[^A-Z0-9]/g, "")).join(" "), r.camino, r.dificultadTxt || NIVELES[r.nivel],
+    r.ninos && "niños", r.mar && "mar playa", r.rio && "río", r.cine && "cine película", r.llano && "llana"].filter(Boolean).join(" "));
+  r._q2 = normal((r.pueblos || []).concat(r.temas || []).join(" "));
+}
 
 /* ---------- Lo guardado ---------- */
-// S.h: rutas hechas {id: {f: "2026-12-01", nota: "", con: ""}} · S.q: las que quiero hacer {id: 1} · S.off: descargas solicitadas {id: {fecha, imagenes}} (antes {id: fecha})
+// S.h: rutas hechas {id: {f: "2026-12-01", nota: "", con: "", t: cuándo se marcó, m: último cambio}} · S.q: las que quiero hacer {id: 1} o {id: {d: "2027-01-03"}} con su día · S.off: descargas solicitadas {id: {fecha, imagenes}} (antes {id: fecha})
 const CLAVE = "senderos-v1";
 const ESQUEMA = 1;
 const MIGRACIONES = {};
@@ -71,7 +76,17 @@ const CORREO = "bufete@abogadosmoreno.com";
 /* ---------- Formatos ---------- */
 const nf = (n, d = 1) => n == null ? "" : n.toLocaleString("es-ES", {maximumFractionDigits: d});
 const km = r => r.km != null ? nf(r.km) + " km" : "";
-const desn = r => r.desnivel != null ? nf(r.desnivel, 0) + " m" : "";
+const desn = r => r.llano || r.desnivel === 0 ? "Casi llano" : r.desnivel != null ? "↑ " + nf(r.desnivel, 0) + " m" : "";
+const horasCorto = h => { if (h == null) return ""; const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh && mm ? `${hh} h ${mm}` : hh ? `${hh} h` : `${mm} min`; };
+// Las tres cifras en una línea (tarjetas e inicio); los km son siempre los de andar en total, con la vuelta
+const cifrasLinea = r => [km(r), desn(r).replace("↑ ", "↑").replace("Casi llano", "llano"), horasCorto(r.horas)].filter(Boolean);
+const diaQuiero = r => (S.q[r.id] && S.q[r.id].d) || "";
+/* Rutas nuevas: las que no estaban la última vez que se abrió la app, y «Nueva» en las publicadas hace menos de 30 días */
+let VISTAS = store.get("senderos-vistas", null);
+if (!Array.isArray(VISTAS)){ VISTAS = R.map(r => r.id); store.set("senderos-vistas", VISTAS); }
+const nuevasParaTi = () => R.filter(r => !VISTAS.includes(r.id));
+function darPorVistas(L){ VISTAS = [...new Set(VISTAS.concat(L.map(r => r.id)))]; store.set("senderos-vistas", VISTAS); }
+const esNueva = r => !!r.fecha && Date.now() - new Date(r.fecha + "T12:00:00") < 30 * 864e5;
 function horas(h){
   if (h == null) return "";
   const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
@@ -97,12 +112,14 @@ function distanciaKm(a, b){
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
   return 6371 * 2 * Math.asin(Math.sqrt(h));
 }
-function pedirPosicion(){
+// precisa: GPS de verdad y posición de ahora mismo (en el camino); si no, vale una aproximada de hace unos minutos (para ordenar rutas)
+const FALLO_POS = e => e.code === 1 ? "No has dado permiso para usar tu ubicación. Puedes darlo en los ajustes del móvil (Privacidad › Localización)." : "No se ha podido saber dónde estás. Prueba otra vez al aire libre.";
+function pedirPosicion(precisa){
   return new Promise((ok, ko) => {
     if (!navigator.geolocation) return ko(new Error("Este navegador no sabe dónde estás."));
-    navigator.geolocation.getCurrentPosition(p => { POS = {lat: p.coords.latitude, lng: p.coords.longitude, t: Date.now()}; ok(POS); },
-      e => ko(new Error(e.code === 1 ? "No has dado permiso para usar tu ubicación. Puedes darlo en los ajustes del móvil (Privacidad › Localización)." : "No se ha podido saber dónde estás. Prueba otra vez al aire libre.")),
-      {enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 60e3});
+    navigator.geolocation.getCurrentPosition(p => { POS = {lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now()}; ok(POS); },
+      e => ko(new Error(FALLO_POS(e))),
+      precisa ? {enableHighAccuracy: true, timeout: 30000, maximumAge: 0} : {enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 60e3});
   });
 }
 const aMiKm = r => POS && r.lat != null ? distanciaKm(POS, r) : null;

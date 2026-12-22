@@ -17,6 +17,16 @@ for (const r of rutas){
   if (r.desnivel != null) ok(r.desnivel >= 0 && r.desnivel < 4000, "desnivel raro en " + r.nombre);
   // El desnivel no puede ser la altitud de salida (pasó en la 1.2: «1.940 m» en un sendero de 12 km con 526 m de subida)
   if (r.desnivel != null && r.km) ok(r.desnivel / r.km <= 150, "el desnivel de " + r.nombre + " parece una altitud: " + r.desnivel + " m en " + r.km + " km");
+  // Auditoría de la 1.11.2: la cifra tiene que ser la del texto (medias horas perdidas, altitudes por desniveles, idas sin decir)
+  const ent = t => +String(t).replace(/\./g, "").replace(",", ".");
+  if (/^\d+ horas? y media/i.test(r.duracionTxt || "") && !r.kmIda) ok(r.horas % 1 === 0.5, `${r.nombre}: «${r.duracionTxt}» y sale ${r.horas} h`);
+  { const m = String(r.desnivelTxt || "").match(/([\d.,]+)\s*m\.?\s*(?:de\s+)?desnivel/i); if (m) ok(r.desnivel === Math.round(ent(m[1])), `${r.nombre}: «${r.desnivelTxt}» y sale ${r.desnivel} m`); }
+  if (/^(sin desnivel|despreciable)/i.test(r.desnivelTxt || "")) ok(r.desnivel === 0 && r.llano, r.nombre + " es llana y sale con " + r.desnivel + " m");
+  if (/s[oó]lo (la )?ida|\+ ?vuelta|otros tantos/i.test(r.distanciaTxt || "")) ok(r.kmIda > 0 && r.km > r.kmIda, r.nombre + ": da solo la ida y no se dice");
+  if (r.kmIda) ok(r.km > r.kmIda && r.km <= r.kmIda * 3.6, "ida y total raros en " + r.nombre);
+  ok(r.km != null && r.franja === (r.km < 5 ? "paseo" : r.km <= 15 ? "corta" : "larga"), "la franja de distancia no es la del total en " + r.nombre);
+  if (r.mapa) ok(/\.(jpe?g|png|gif|webp)(\?[^"']*)?$/i.test(r.mapa), "el mapa de " + r.nombre + " no es una imagen: " + r.mapa);
+  ok(!/\S-\s|\s-\S/.test(r.nombre), "guion mal puesto en " + r.nombre);
   if (r.horas != null) ok(r.horas > 0 && r.horas < 15, "duración rara en " + r.nombre);
   if (r.nivel != null) ok([1, 2, 3, 4, 5].includes(r.nivel), "nivel raro en " + r.nombre);
   if (r.lat != null) ok(r.lat > 36.6 && r.lat < 38 && r.lng > -3.3 && r.lng < -1.5, "punto fuera de Almería: " + r.nombre);
@@ -61,5 +71,8 @@ ok(JSON.parse(leer("src/novedades.json"))[0][0] === v, "falta la novedad de la v
 const man = JSON.parse(leer("manifest.webmanifest"));
 for (const i of man.icons) ok(fs.existsSync(R(i.src)), "falta el icono " + i.src);
 for (const f of ["apple-touch-icon.png", "favicon-32.png", "icon-152.png", "icon-167.png", "og.png", "README.md", "LICENSE", ".nojekyll"]) ok(fs.existsSync(R(f)), "falta " + f);
-ok(leer("sw.js").includes("trazados\\/\\d+\\.json"), "sw.js no guarda los recorridos");
+ok(leer("sw.js").includes("trazados\\/\\d+\\.(json|webp)"), "sw.js no guarda los recorridos");
+const rut = id => rutas.find(r => r.id === id);
+ok(rut(873).desnivel === 619 && rut(1989).desnivel === 750 && rut(5688).km === 12.85 && rut(1321).horas === 1.5, "han vuelto las cifras malas de la 1.11.2");
+ok(rutas.filter(r => r.muni).length === rutas.length, "rutas sin municipio (no se encuentran por el pueblo): " + rutas.filter(r => !r.muni).map(r => r.nombre).join(", "));
 console.log(`datos: ${n} comprobaciones bien (${rutas.length} rutas, ${conTr.length} con recorrido)`);

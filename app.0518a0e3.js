@@ -1,5 +1,5 @@
-const VERSION = "1.11.2";
-const NOVEDADES = [["1.11.2",["🔄 Rutas puestas al día con senderosdealmeria.es: Senderos de Ubeire."]],["1.11.1",["🔄 Rutas puestas al día con senderosdealmeria.es: Aldeire – Los Canos."]],["1.11",["🔎 Inicio: el buscador va a todo lo ancho, los accesos rápidos en dos columnas y «Una ruta para hoy» elige una que no hayas hecho, de la época, y dice por qué.","🧭 Rutas: filtros rápidos a la vista (Niños, Mar, Menos de 5 km, Hasta 2 h, Sin hacer), filtro por el tiempo que tienes y lista por zonas, con cuántas llevas hechas.","🗺️ Mapa: más sitio para el mapa (la explicación sale solo la primera vez y la leyenda va plegada) y los nombres de las zonas ya no se tapan con los números ni con los botones."]],["1.10",["🥾 Ficha más clara: «La he hecho» y «Quiero hacerla» se ven nada más entrar, en una fila.","🖼️ La foto va de lado a lado y más baja; las pequeñas y las verticales salen enteras, sin estirarse ni recortarse.","📝 Fuera la tabla que repetía desnivel y dificultad: lo que añade va como texto, y el resumen como entradilla.","🧭 El paso a paso del recorrido es una línea con puntos y enseña los cinco primeros; el resto, con «Ver los 23 pasos»."]],["1.9.2",["Las fichas muestran los datos esenciales al principio y distinguen la salida, el recorrido y Wikiloc.","Las descargas indican qué se puede abrir sin conexión y permiten completar los recursos que faltan.","Mejoras en la búsqueda, los filtros, el plegado de la descripción y Mis rutas."]],["1.9.1",["🟩 Las tarjetas de las rutas hechas, en un verde más oscuro para que se distingan mejor de las demás."]],["1.9",["🟩 En la lista de rutas, las que ya has hecho salen con la tarjeta en verde claro y las que quieres hacer, en crema; las sin hacer, como siempre. La etiqueta «Hecha» o «La quiero hacer» sigue ahí, con su icono."]],["1.8.5",["🛠️ En las tarjetas de ruta, la etiqueta «Cine» ya no sale cortada en los iPhone de 375 de ancho: si las etiquetas no caben, bajan a otra línea. Lo mismo con los datos de km, desnivel y horas.","📅 Las fechas de las tarjetas son más cortas («30 nov 2026») y ya no se cortan.","🗺️ En el mapa, cuando eliges una ruta, la tarjeta ya no tapa los botones de acercar, alejar y «Dónde estoy»: pasan a una fila arriba."]],["1.8.4",["🛠️ En Rutas, el desplegable de ordenar ya no pisa el botón «Mapa» en el iPhone: si no caben al lado del número de rutas, bajan juntos a la línea de abajo."]],["1.8.2",["🏔️ El mapa de las sierras del inicio lleva el mismo fondo que la pestaña Mapa: relieve, ríos y autovías."]],["1.8.1",["🔍 Muy de cerca, el punto de Almería y la línea de costa ya no salen enormes."]],["1.8",["🗺️ Vuelve el dibujo de la provincia a la pestaña Mapa, ahora con el relieve de las sierras, los pueblos, los ríos y las ramblas principales y las autovías. Funciona sin conexión.","🧹 Fuera el mapa del IGN y los botones Topográfico y Satélite."]],["1.7.2",["🗺️ Fuera las rayas claras que salían entre los trozos del mapa topográfico y del satélite."]],["1.7.1",["🖐️ Mapa en el iPad: con el mapa alejado ya se puede arrastrar (antes volvía solo a su sitio), el pellizco se queda en el zoom que dejas sin dar saltos y no salen rayas entre los trozos del mapa."]],["1.7",["🗺️ Mapa nuevo: en la pestaña Mapa se ve el mapa topográfico del Instituto Geográfico Nacional, con relieve, pueblos, carreteras y caminos, y se mueve y acerca con los dedos.","🛰️ Botón «Satélite» para ver la foto aérea del IGN (PNOA), y «Dibujo» para el mapa de antes.","🔢 Las rutas que salen juntas forman un número: al tocarlo el mapa se acerca y se separan. De cerca sale el nombre de cada ruta, y las hechas (✓) y las que quieres hacer (★) se ven siempre.","📴 Sin conexión, la pestaña Mapa enseña el dibujo de la provincia, como hasta ahora."]],["1.6",["🎨 Revisión de diseño: la acción principal de cada pantalla va rellena («Rutas cerca de mí» en el inicio, «Cómo llegar» en la ficha) y las demás con borde o como texto.","🎨 Ajustes es ahora el engranaje de la esquina, sin competir con el nombre de la app.","📖 En la ficha, las descripciones largas salen plegadas con «Leer la descripción entera», la dificultad ya no se parte en dos líneas y los botones de arriba alinean sus nombres.","🗺️ Mapa: la cabecera ya no baja al entrar, los nombres de las sierras se leen mejor (sobre todo en oscuro) y la lista «Rutas que se ven en el mapa» vuelve a ponerse al día al abrirla.","✨ Tarjetas con la dificultad más grande, desplegable de ordenar con el estilo de la app y la misma letra de títulos en Android y Windows (Source Serif 4)."]],["1.5.2",["🔄 Rutas puestas al día con senderosdealmeria.es: Los Molinos y las Fuentes (PR-A 354)."]],["1.5.1",["🛠️ Con el lector de pantalla, los botones del inicio, de Mis rutas y del paso a paso ya no juntan el nombre y el número (antes se oía «Para niños49 rutas»).","🛠️ Sin conexión, las fotos de la descripción que no se pueden cargar ya no dejan enlaces vacíos."]],["1.5",["🥾 Primera ruta con el recorrido dentro de la app: Playazo de Rodalquilar – Cerro de los Lobos. Plano con el sentido de la marcha, perfil de altitud, sus 23 puntos de paso y «¿Dónde estoy en la ruta?», que funciona sin cobertura si guardas la ruta.","🛠️ Esa ruta sale ahora entre las de junto al mar.","🛠️ Con la letra muy grande, «La he hecho» y «Quiero hacerla» se ponen una debajo de la otra en lugar de salirse de la pantalla."]],["1.4",["🗺️ El inicio abre con el mapa de la provincia: toca una sierra para ver sus rutas; las que has hecho salen marcadas.","📷 «Una ruta para hoy» con la foto de borde a borde y sus cifras debajo.","🎨 Colores nuevos «cal, esparto y baliza»: fondo blanco de cal, tierra de esparto en los mapas y ocre de Tabernas en «La quiero hacer».","👆 «Para elegir rápido» en botones cortos con el número de rutas."]],["1.3",["🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.","🔢 Las cifras (km, desnivel, horas) van en una letra estrecha y clara, como la de los paneles de los senderos.","🧹 Listas más limpias: las rutas, las cifras de la ficha y de Mis rutas y los enlaces van separados por una línea, sin cajas."]],["1.2.2",["🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.","🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).","📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.","🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."]],["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
+const VERSION = "2.0";
+const NOVEDADES = [["2.0",["🔢 Cifras corregidas: tres desniveles que eran altitudes (Alfaro, La Jairola, Río Aguas), cinco duraciones que perdían media hora y catorce rutas que daban solo la ida. Ahora los km cuentan siempre la vuelta.","🥾 «Empezar la ruta» (en las que llevan el recorrido): te sigue con el GPS y la pantalla encendida, dice el próximo cruce y avisa si te sales del camino. El plano enseña el mar y el relieve.","🌙 En cada ficha, a qué hora anochece, hasta cuándo puedes salir y la previsión de tres días. Arriba, el botón 112 con tus coordenadas y «Compartir».","🔎 El buscador encuentra pueblos (Laujar, Berja, Carboneras…), códigos como PRA297 y cosas como «cascada» o «castaños».","✓ Marca rutas desde la lista con los tres puntos. «La quiero hacer» puede llevar día y pasar al calendario.","📒 Mis rutas es un diario por meses, con sellos. Tus notas ya no se borran sin preguntar y la app te recuerda guardar una copia.","📱 En el iPad, dos columnas y, en horizontal, la lista al lado de la ficha. Puedes guardar una zona entera para verla sin conexión."]],["1.11.2",["🔄 Rutas puestas al día con senderosdealmeria.es: Senderos de Ubeire."]],["1.11.1",["🔄 Rutas puestas al día con senderosdealmeria.es: Aldeire – Los Canos."]],["1.11",["🔎 Inicio: el buscador va a todo lo ancho, los accesos rápidos en dos columnas y «Una ruta para hoy» elige una que no hayas hecho, de la época, y dice por qué.","🧭 Rutas: filtros rápidos a la vista (Niños, Mar, Menos de 5 km, Hasta 2 h, Sin hacer), filtro por el tiempo que tienes y lista por zonas, con cuántas llevas hechas.","🗺️ Mapa: más sitio para el mapa (la explicación sale solo la primera vez y la leyenda va plegada) y los nombres de las zonas ya no se tapan con los números ni con los botones."]],["1.10",["🥾 Ficha más clara: «La he hecho» y «Quiero hacerla» se ven nada más entrar, en una fila.","🖼️ La foto va de lado a lado y más baja; las pequeñas y las verticales salen enteras, sin estirarse ni recortarse.","📝 Fuera la tabla que repetía desnivel y dificultad: lo que añade va como texto, y el resumen como entradilla.","🧭 El paso a paso del recorrido es una línea con puntos y enseña los cinco primeros; el resto, con «Ver los 23 pasos»."]],["1.9.2",["Las fichas muestran los datos esenciales al principio y distinguen la salida, el recorrido y Wikiloc.","Las descargas indican qué se puede abrir sin conexión y permiten completar los recursos que faltan.","Mejoras en la búsqueda, los filtros, el plegado de la descripción y Mis rutas."]],["1.9.1",["🟩 Las tarjetas de las rutas hechas, en un verde más oscuro para que se distingan mejor de las demás."]],["1.9",["🟩 En la lista de rutas, las que ya has hecho salen con la tarjeta en verde claro y las que quieres hacer, en crema; las sin hacer, como siempre. La etiqueta «Hecha» o «La quiero hacer» sigue ahí, con su icono."]],["1.8.5",["🛠️ En las tarjetas de ruta, la etiqueta «Cine» ya no sale cortada en los iPhone de 375 de ancho: si las etiquetas no caben, bajan a otra línea. Lo mismo con los datos de km, desnivel y horas.","📅 Las fechas de las tarjetas son más cortas («30 nov 2026») y ya no se cortan.","🗺️ En el mapa, cuando eliges una ruta, la tarjeta ya no tapa los botones de acercar, alejar y «Dónde estoy»: pasan a una fila arriba."]],["1.8.4",["🛠️ En Rutas, el desplegable de ordenar ya no pisa el botón «Mapa» en el iPhone: si no caben al lado del número de rutas, bajan juntos a la línea de abajo."]],["1.8.2",["🏔️ El mapa de las sierras del inicio lleva el mismo fondo que la pestaña Mapa: relieve, ríos y autovías."]],["1.8.1",["🔍 Muy de cerca, el punto de Almería y la línea de costa ya no salen enormes."]],["1.8",["🗺️ Vuelve el dibujo de la provincia a la pestaña Mapa, ahora con el relieve de las sierras, los pueblos, los ríos y las ramblas principales y las autovías. Funciona sin conexión.","🧹 Fuera el mapa del IGN y los botones Topográfico y Satélite."]],["1.7.2",["🗺️ Fuera las rayas claras que salían entre los trozos del mapa topográfico y del satélite."]],["1.7.1",["🖐️ Mapa en el iPad: con el mapa alejado ya se puede arrastrar (antes volvía solo a su sitio), el pellizco se queda en el zoom que dejas sin dar saltos y no salen rayas entre los trozos del mapa."]],["1.7",["🗺️ Mapa nuevo: en la pestaña Mapa se ve el mapa topográfico del Instituto Geográfico Nacional, con relieve, pueblos, carreteras y caminos, y se mueve y acerca con los dedos.","🛰️ Botón «Satélite» para ver la foto aérea del IGN (PNOA), y «Dibujo» para el mapa de antes.","🔢 Las rutas que salen juntas forman un número: al tocarlo el mapa se acerca y se separan. De cerca sale el nombre de cada ruta, y las hechas (✓) y las que quieres hacer (★) se ven siempre.","📴 Sin conexión, la pestaña Mapa enseña el dibujo de la provincia, como hasta ahora."]],["1.6",["🎨 Revisión de diseño: la acción principal de cada pantalla va rellena («Rutas cerca de mí» en el inicio, «Cómo llegar» en la ficha) y las demás con borde o como texto.","🎨 Ajustes es ahora el engranaje de la esquina, sin competir con el nombre de la app.","📖 En la ficha, las descripciones largas salen plegadas con «Leer la descripción entera», la dificultad ya no se parte en dos líneas y los botones de arriba alinean sus nombres.","🗺️ Mapa: la cabecera ya no baja al entrar, los nombres de las sierras se leen mejor (sobre todo en oscuro) y la lista «Rutas que se ven en el mapa» vuelve a ponerse al día al abrirla.","✨ Tarjetas con la dificultad más grande, desplegable de ordenar con el estilo de la app y la misma letra de títulos en Android y Windows (Source Serif 4)."]],["1.5.2",["🔄 Rutas puestas al día con senderosdealmeria.es: Los Molinos y las Fuentes (PR-A 354)."]],["1.5.1",["🛠️ Con el lector de pantalla, los botones del inicio, de Mis rutas y del paso a paso ya no juntan el nombre y el número (antes se oía «Para niños49 rutas»).","🛠️ Sin conexión, las fotos de la descripción que no se pueden cargar ya no dejan enlaces vacíos."]],["1.5",["🥾 Primera ruta con el recorrido dentro de la app: Playazo de Rodalquilar – Cerro de los Lobos. Plano con el sentido de la marcha, perfil de altitud, sus 23 puntos de paso y «¿Dónde estoy en la ruta?», que funciona sin cobertura si guardas la ruta.","🛠️ Esa ruta sale ahora entre las de junto al mar.","🛠️ Con la letra muy grande, «La he hecho» y «Quiero hacerla» se ponen una debajo de la otra en lugar de salirse de la pantalla."]],["1.4",["🗺️ El inicio abre con el mapa de la provincia: toca una sierra para ver sus rutas; las que has hecho salen marcadas.","📷 «Una ruta para hoy» con la foto de borde a borde y sus cifras debajo.","🎨 Colores nuevos «cal, esparto y baliza»: fondo blanco de cal, tierra de esparto en los mapas y ocre de Tabernas en «La quiero hacer».","👆 «Para elegir rápido» en botones cortos con el número de rutas."]],["1.3",["🥾 Cada sendero homologado lleva su baliza de dos franjas con el código (PR-A, SL-A o GR), como en el camino.","🔢 Las cifras (km, desnivel, horas) van en una letra estrecha y clara, como la de los paneles de los senderos.","🧹 Listas más limpias: las rutas, las cifras de la ficha y de Mis rutas y los enlaces van separados por una línea, sin cajas."]],["1.2.2",["🛠️ La pantalla ya no se mueve de lado: las tarjetas de ruta y el índice de la descripción se ajustan al ancho del móvil.","🗺️ En el mapa, los círculos con número se apartan de tus rutas hechas (✓) y de las que quieres hacer (★).","📖 Si «En pocas palabras» dice lo mismo que el principio de la descripción, ya no se repite.","🥾 El código del sendero (PR-A, SL-A, GR) sale aparte y no alarga el nombre de la ruta."]],["1.2.1",["🛠️ Desnivel corregido en seis rutas en las que salía la altitud de salida en lugar de la subida (por ejemplo, Barranco de las Morcillas: 526 m, no 1.940 m)."]],["1.2",["🗺️ En el mapa, tus rutas hechas (✓) y las que quieres hacer (★) se ven siempre, aunque estén junto a otras; los nombres de las sierras ya no quedan tapados ni cortados, y los de las rutas salen antes al acercar.","🎨 Mapa con la tierra en un tono suave y el borde más fino; la fila de botones avisa de que se puede deslizar.","🧾 Ficha más clara: distancia, desnivel, duración y dificultad en grande, el resto en una lista, sin datos repetidos; «Quiero hacerla» en una línea.","🏠 Inicio: «Llevas N rutas hechas» lleva a Mis rutas y los accesos rápidos tienen textos más cortos.","📊 Mis rutas: cifras más claras, barras más gruesas y, en oscuro, tarjetas que se distinguen mejor del fondo."]],["1.1",["🗺️ Mapa más grande y a la vista nada más entrar, con los botones encima. Al tocar una ruta, su tarjeta sale sobre el propio mapa.","📍 «En el mapa» en cada ficha, y «Mapa» en Rutas para ver en el mapa las rutas que has filtrado.","🧭 La ficha empieza con Cómo llegar · Track · En el mapa · Sin conexión, los datos van en dos columnas y la descripción tiene un índice de apartados.","📋 Tarjetas más compactas (se ven más rutas a la vez) y con palabra junto a cada icono: Niños, Mar, Río, Cine.","🔎 Filtros en una ventana desde abajo, con el botón «Ver 14 rutas» que dice cuántas salen; buscador más ancho; «Una ruta para hoy», más arriba.","🛠️ El aviso de instalar ya solo sale en el inicio y no tapa las ventanas, y una ventana abierta se cierra al cambiar de pantalla."]],["1.0.1",["🛠️ En la ficha ya no se repite el título «Descripción de la ruta…» y la fecha de actualización solo sale si es posterior a la de publicación."]],["1.0",["🥾 Primera versión: las rutas de senderosdealmeria.es con buscador y filtros (zona, distancia, dificultad, aptas para niños, junto al mar o a un río…).","🗺️ Mapa de la provincia con la salida de cada ruta y «Dónde estoy».","📶 Las fichas se leen sin cobertura, y cada ruta se puede guardar entera (con su mapa y su perfil) para el monte.","✓ Mis rutas: marca las que has hecho (con fecha y nota) y las que quieres hacer.","🔄 Las rutas se ponen al día solas cada lunes con la web."]]];
 /* ===== Kit común de las apps de indalo-apps (copiado de la Tabla periódica) =====
    Ayuda para instalar según el móvil, aviso para instalar y búsqueda de versión.
    Uso: IK.init({nombre, clave, version, onBuscar, esInicio})                        */
@@ -272,10 +272,15 @@ for (const r of R){
     .replace(/\(\s*\)/g, "").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").replace(/\s{2,}/g, " ").trim() : r.nombre;
 }
 // Busca en nombre, zona, comarca, población y código del sendero
-for (const r of R) r._q = normal([r.nombre, r.zona, (r.comarcas || []).join(" "), r.poblacion, r.codigo, r.camino].join(" "));
+// _q: lo que es la ruta (nombre, sierra, pueblo, municipio, código con y sin espacios, dificultad y etiquetas); _q2: pueblos y cosas que nombra su descripción
+for (const r of R){
+  r._q = normal([r.nombre, r.zona, (r.comarcas || []).join(" "), r.poblacion, r.muni, r.codigo, r.codigos.map(c => c.replace(/[^A-Z0-9]/g, "")).join(" "), r.camino, r.dificultadTxt || NIVELES[r.nivel],
+    r.ninos && "niños", r.mar && "mar playa", r.rio && "río", r.cine && "cine película", r.llano && "llana"].filter(Boolean).join(" "));
+  r._q2 = normal((r.pueblos || []).concat(r.temas || []).join(" "));
+}
 
 /* ---------- Lo guardado ---------- */
-// S.h: rutas hechas {id: {f: "2026-12-01", nota: "", con: ""}} · S.q: las que quiero hacer {id: 1} · S.off: descargas solicitadas {id: {fecha, imagenes}} (antes {id: fecha})
+// S.h: rutas hechas {id: {f: "2026-12-01", nota: "", con: "", t: cuándo se marcó, m: último cambio}} · S.q: las que quiero hacer {id: 1} o {id: {d: "2027-01-03"}} con su día · S.off: descargas solicitadas {id: {fecha, imagenes}} (antes {id: fecha})
 const CLAVE = "senderos-v1";
 const ESQUEMA = 1;
 const MIGRACIONES = {};
@@ -313,7 +318,17 @@ const CORREO = "bufete@abogadosmoreno.com";
 /* ---------- Formatos ---------- */
 const nf = (n, d = 1) => n == null ? "" : n.toLocaleString("es-ES", {maximumFractionDigits: d});
 const km = r => r.km != null ? nf(r.km) + " km" : "";
-const desn = r => r.desnivel != null ? nf(r.desnivel, 0) + " m" : "";
+const desn = r => r.llano || r.desnivel === 0 ? "Casi llano" : r.desnivel != null ? "↑ " + nf(r.desnivel, 0) + " m" : "";
+const horasCorto = h => { if (h == null) return ""; const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh && mm ? `${hh} h ${mm}` : hh ? `${hh} h` : `${mm} min`; };
+// Las tres cifras en una línea (tarjetas e inicio); los km son siempre los de andar en total, con la vuelta
+const cifrasLinea = r => [km(r), desn(r).replace("↑ ", "↑").replace("Casi llano", "llano"), horasCorto(r.horas)].filter(Boolean);
+const diaQuiero = r => (S.q[r.id] && S.q[r.id].d) || "";
+/* Rutas nuevas: las que no estaban la última vez que se abrió la app, y «Nueva» en las publicadas hace menos de 30 días */
+let VISTAS = store.get("senderos-vistas", null);
+if (!Array.isArray(VISTAS)){ VISTAS = R.map(r => r.id); store.set("senderos-vistas", VISTAS); }
+const nuevasParaTi = () => R.filter(r => !VISTAS.includes(r.id));
+function darPorVistas(L){ VISTAS = [...new Set(VISTAS.concat(L.map(r => r.id)))]; store.set("senderos-vistas", VISTAS); }
+const esNueva = r => !!r.fecha && Date.now() - new Date(r.fecha + "T12:00:00") < 30 * 864e5;
 function horas(h){
   if (h == null) return "";
   const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
@@ -339,12 +354,14 @@ function distanciaKm(a, b){
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
   return 6371 * 2 * Math.asin(Math.sqrt(h));
 }
-function pedirPosicion(){
+// precisa: GPS de verdad y posición de ahora mismo (en el camino); si no, vale una aproximada de hace unos minutos (para ordenar rutas)
+const FALLO_POS = e => e.code === 1 ? "No has dado permiso para usar tu ubicación. Puedes darlo en los ajustes del móvil (Privacidad › Localización)." : "No se ha podido saber dónde estás. Prueba otra vez al aire libre.";
+function pedirPosicion(precisa){
   return new Promise((ok, ko) => {
     if (!navigator.geolocation) return ko(new Error("Este navegador no sabe dónde estás."));
-    navigator.geolocation.getCurrentPosition(p => { POS = {lat: p.coords.latitude, lng: p.coords.longitude, t: Date.now()}; ok(POS); },
-      e => ko(new Error(e.code === 1 ? "No has dado permiso para usar tu ubicación. Puedes darlo en los ajustes del móvil (Privacidad › Localización)." : "No se ha podido saber dónde estás. Prueba otra vez al aire libre.")),
-      {enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 60e3});
+    navigator.geolocation.getCurrentPosition(p => { POS = {lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now()}; ok(POS); },
+      e => ko(new Error(FALLO_POS(e))),
+      precisa ? {enableHighAccuracy: true, timeout: 30000, maximumAge: 0} : {enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 60e3});
   });
 }
 const aMiKm = r => POS && r.lat != null ? distanciaKm(POS, r) : null;
@@ -398,6 +415,12 @@ const ICO = {
   dado: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>',
   papelera: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   lapiz: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+  puntos: '<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',
+  calendario: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  medalla: '<circle cx="12" cy="15" r="6"/><path d="m8 10-3-7h5l2 5 2-5h5l-3 7"/><path d="m9.5 15 1.8 1.8 3.2-3.6"/>',
+  luna: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',
+  aviso: '<path d="M12 3 2 20h20z"/><path d="M12 10v5M12 17.6v.2"/>',
+  andar: '<circle cx="13" cy="4" r="2"/><path d="m9 21 3-7-3-3 2-4 4 1 2 3h3"/><path d="m12 14 4 3 1 4"/>',
   compartir: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',
 };
 const ico = (n, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n] || ""}</svg>`;
@@ -426,7 +449,8 @@ function etiquetas(r){
 function estado(r){
   const L = [];
   if (hecha(r)) L.push(`<span class="est est-h">${ico("check")}Hecha</span>`);
-  else if (quiero(r)) L.push(`<span class="est est-q">${ico("estrella")}La quiero hacer</span>`);
+  else if (quiero(r)) L.push(`<span class="est est-q">${ico("estrella")}La quiero hacer${diaQuiero(r) ? " · " + esc(fechaCorta(diaQuiero(r)).replace(/ \d{4}$/, "")) : ""}</span>`);
+  else if (esNueva(r)) L.push(`<span class="est est-n">Nueva</span>`);
   if (sinConexion(r)) L.push(`<span class="est est-o">${ico("nube")}Sin conexión</span>`);
   return L.join("");
 }
@@ -446,14 +470,21 @@ document.addEventListener("click", e => {
   ir(b.dataset.ir);
 });
 
-function cabecera(atras){
+function cabecera(atras, r){
   const c = $("#cab");
   const aj = `<button type="button" class="btn-ajustes" id="abrir-ajustes" aria-label="Ajustes" title="Ajustes">${ico("ajustes")}</button>`;
   c.innerHTML = atras
-    ? `<button type="button" class="volver" data-ir="${atras}" aria-label="Volver a ${esc(NOMBRE_RUTA[atras] || "Inicio")}">${ico("atras")}${esc(NOMBRE_RUTA[atras] || "Inicio")}</button><span class="esp"></span>${aj}`
+    ? `<button type="button" class="volver" data-ir="${atras}" aria-label="Volver a ${esc(NOMBRE_RUTA[atras] || "Inicio")}">${ico("atras")}${esc(NOMBRE_RUTA[atras] || "Inicio")}</button><span class="esp"></span>${r ? `<button type="button" class="btn-112" id="abrir-112" aria-label="112: ayuda en una emergencia">112</button><button type="button" class="btn-ajustes" id="f-compartir" aria-label="Compartir esta ruta" title="Compartir">${ico("compartir")}</button>` : ""}${aj}`
     : `<span class="marca"><img src="icon-192.png" alt="" width="34" height="34">Senderos</span><span class="esp"></span>${aj}`;
   $("#abrir-ajustes").onclick = abrirAjustes;
+  if (r){ $("#abrir-112").onclick = () => abrir112(r); $("#f-compartir").onclick = () => compartirRuta(r); }
 }
+// En pantallas anchas (iPad en horizontal), la ficha se abre al lado de la lista de Rutas
+const ANCHA = matchMedia("(min-width:1000px)");
+const enDos = r => ANCHA.matches && r.startsWith("#r/") && desde === "#rutas";
+ANCHA.addEventListener?.("change", () => refrescar());
+// Vuelve a pintar la pantalla sin moverla de sitio
+function refrescar(){ const y = scrollY; pintarPantalla(ruta()); scrollTo(0, y); }
 function tabActual(r){
   if (TABS.some(t => t[0] === r)) return r;
   if (r.startsWith("#r/")) return TABS.some(t => t[0] === desde) ? desde : "#rutas";
@@ -481,17 +512,25 @@ function render(){
   catch(e){ pintarPantalla(antes); }
 }
 function pintarPantalla(antes){
-  const r = ruta(), m = $("#main");
+  const r = ruta(); let m = $("#main");
+  if ($("#viva") && antes !== r) cerrarViva();
   if ($("#dlg")) cerrarVentana(true);              // al cambiar de pantalla (también con el botón atrás) no se queda una ventana encima
+  const dos = enDos(r) && !!RID[r.slice(3)];
+  if (dos){
+    if (!$("#dos-lista")){ m.innerHTML = '<div class="dos"><div class="dos-lista" id="dos-lista" tabindex="-1"></div><div id="dos-ficha"></div></div>'; pintarLista($("#dos-lista")); const L = $("#dos-lista"), b = $(`[data-ir="${r}"]`, L); if (b) L.scrollTop = b.getBoundingClientRect().top - L.getBoundingClientRect().top - 160; }
+    else pintarResultados();
+    $$("#dos-lista .tj").forEach(b => b.dataset.ir === r ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    m = $("#dos-ficha");
+  }
   if (r === "#rutas"){ cabecera(null); pintarLista(m); }
   else if (r === "#mapa"){ cabecera(null); pintarMapa(m); }
   else if (r === "#mis"){ cabecera(null); pintarMis(m); }
-  else if (r.startsWith("#r/") && RID[r.slice(3)]){ cabecera(NOMBRE_RUTA[desde] ? desde : "#rutas"); pintarFicha(m, RID[r.slice(3)]); }
+  else if (r.startsWith("#r/") && RID[r.slice(3)]){ cabecera(NOMBRE_RUTA[desde] ? desde : "#rutas", RID[r.slice(3)]); pintarFicha(m, RID[r.slice(3)]); darPorVistas([RID[r.slice(3)]]); }
   else { cabecera(null); pintarInicio(m); }
   pintarTabs(tabActual(r));
   ajustarCab();
   // El aviso de instalar solo va en el inicio: el kit lo revisa cuando cambia una clase, así que se marca la pantalla en <body>
-  document.body.className = "en-" + (tabActual(r).slice(1) || "inicio") + (r.startsWith("#r/") ? " en-ficha" : "");   // ojo: ninguna clase de la página puede llamarse «en-…» (la 1.5 tenía .en-mapa y el mapa bajaba 12 px)
+  document.body.className = "en-" + (tabActual(r).slice(1) || "inicio") + (r.startsWith("#r/") ? " en-ficha" : "") + (dos ? " en-dos" : "");   // ojo: ninguna clase de la página puede llamarse «en-…» (la 1.5 tenía .en-mapa y el mapa bajaba 12 px)
   const h = m.querySelector("h1");
   if (h && !primeraVez){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); }
   primeraVez = false;
@@ -503,17 +542,28 @@ function pintarPantalla(antes){
 /* ---------- Tarjeta de ruta (lista, inicio, mis rutas) ---------- */
 // Compacta: nombre (dos líneas como mucho), zona, datos en una línea y dificultad con etiquetas (icono + palabra)
 const ETI_CORTA = {nino: "Niños", mar: "Mar", rio: "Río", cine: "Cine"};
-function horasCorto(h){ if (h == null) return ""; const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh && mm ? `${hh} h ${mm}` : hh ? `${hh} h` : `${mm} min`; }
 function tarjeta(r, origen, extra = ""){
   const f = fotoUrl(r, 480), d = aMiKm(r);
-  const datos = [km(r), r.desnivel != null && "↑" + nf(r.desnivel, 0) + " m", horasCorto(r.horas)].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join(" · ");
-  return `<li><button type="button" class="tj${hecha(r) ? " tj-h" : quiero(r) ? " tj-q" : ""}" data-ir="#r/${r.id}" data-desde="${origen}">
+  const mas = origen === "#rutas";     // en la lista, el botón de puntos marca la ruta sin entrar en la ficha
+  const datos = cifrasLinea(r).map(x => `<span>${esc(x)}</span>`).join(" · ");
+  return `<li${mas ? ' class="con-mas"' : ""}><button type="button" class="tj${hecha(r) ? " tj-h" : quiero(r) ? " tj-q" : ""}" data-ir="#r/${r.id}" data-desde="${origen}">
     ${f ? `<img src="${f}" alt="" width="76" height="76" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tj-sin',innerHTML:ICO_SIN}))">` : `<span class="tj-sin">${ICO_SIN}</span>`}
     <span class="tj-t"><b>${esc(r.corto)}</b>
-      <span class="tj-z">${baliza(r)}${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion ? " · " + esc(r.poblacion) : ""}</span>
+      <span class="tj-z">${baliza(r)}${esc(r.zona)}${d != null ? ` · a ${nf(d, d < 10 ? 1 : 0)} km` : r.poblacion || r.muni ? " · " + esc(r.poblacion || r.muni) : ""}</span>
       <span class="tj-d">${datos}</span>
       <span class="tj-e">${dificultad(r)}${estado(r)}${r.tr ? `<span class="eti">${ico("track")}Recorrido en la app</span>` : ""}${etiquetas(r).map(([i]) => `<span class="eti">${ico(i)}${ETI_CORTA[i]}</span>`).join("")}</span>
-      ${extra}</span></button></li>`;
+      ${extra}</span></button>${mas ? `<button type="button" class="tj-mas" data-marcar="${r.id}" aria-haspopup="dialog" aria-label="Marcar ${esc(r.corto)}">${ico("puntos")}</button>` : ""}</li>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-marcar]"); if (b) abrirMarcar(RID[b.dataset.marcar]); });
+function abrirMarcar(r){
+  const h = hecha(r), q = quiero(r);
+  ventana(`<h2>${esc(r.corto)}</h2><p class="sub">${esc(cifrasLinea(r).join(" · "))}</p>
+    <div class="menu-marcar">
+      <button type="button" class="btn ${h ? "btn-2" : "btn-1"}" id="mk-h">${ico("check")}${h ? "Cambiar la fecha o la nota" : "La he hecho"}</button>
+      ${h ? "" : `<button type="button" class="btn btn-2" id="mk-q">${ico("estrella")}${q ? "Quitar de las que quiero hacer" : "La quiero hacer"}</button>`}
+      <button type="button" class="btn btn-3" data-cierra>Cancelar</button></div>`, "Marcar la ruta");
+  $("#mk-h").onclick = () => marcarHecha(r);
+  const k = $("#mk-q"); if (k) k.onclick = () => { cerrarVentana(true); cambiarQuiero(r); };
 }
 // Código del sendero con su baliza de dos franjas (blanco sobre amarillo PR, verde SL, rojo GR); lo que manda es el texto
 function baliza(r){
@@ -525,6 +575,7 @@ const ICO_SIN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 1
 function pintarInicio(m){
   const nH = R.filter(hecha).length;
   const [delDia, porQue] = rutaParaHoy();
+  const nuevas = nuevasParaTi().slice(0, 3);
   const ultimas = R.slice().sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).slice(0, 3);
   const rapido = [
     ["nino", "Para niños", {ninos: true}, R.filter(r => r.ninos).length, "aptas"],
@@ -545,14 +596,18 @@ function pintarInicio(m){
       ${nH ? `<button type="button" class="llevas" data-ir="#mis">${ico("check")}<span>Llevas <b>${nH}</b> ${nH === 1 ? "ruta hecha" : "rutas hechas"}</span></button>` : ""}
     </div>
     <p class="ayuda" id="ini-msg" aria-live="polite"></p>
+    ${nuevas.length ? `<section class="nuevas" aria-label="Rutas nuevas"><div class="nv-cab"><h2>${nuevasParaTi().length === 1 ? "Una ruta nueva" : nuevasParaTi().length + " rutas nuevas"} desde tu última visita</h2><button type="button" class="btn btn-3" id="nv-ok">Entendido</button></div><ul class="tarjetas">${nuevas.map(r => tarjeta(r, "#inicio")).join("")}</ul></section>` : ""}
+    <div class="ini-dos"><div>
     <h2 class="sr-only">Por zonas</h2>
     ${mapaZonas(limpio)}
     ${R.some(r => r.zona === "Otras zonas") ? `<button type="button" class="otras" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), {zona: "Otras zonas"})))}'><b>Otras zonas</b> <span>${R.filter(r => r.zona === "Otras zonas").length} rutas</span>${ico("sigue", "fl")}</button>` : ""}
+    </div><div>
     ${delDia ? `<h2 class="seccion">Una ruta para hoy</h2>
     <button type="button" class="destacada" data-ir="#r/${delDia.id}" data-desde="#inicio">
       <img src="${fotoUrl(delDia, 960)}" alt="" width="960" height="${Math.round(960 / (delDia.fa || 1.5))}" decoding="async">
-      <span class="dt"><b>${esc(delDia.corto)}</b> <span>${baliza(delDia)}${esc(delDia.zona)}</span> ${porQue ? `<span class="dt-por">${esc(porQue)}</span>` : ""} <span class="dt-c">${esc([km(delDia), delDia.desnivel != null && "↑" + nf(delDia.desnivel, 0) + " m", horasCorto(delDia.horas)].filter(Boolean).join(" · "))}</span> ${dificultad(delDia)}</span></button>
+      <span class="dt"><b>${esc(delDia.corto)}</b> <span>${baliza(delDia)}${esc(delDia.zona)}</span> ${porQue ? `<span class="dt-por">${esc(porQue)}</span>` : ""} <span class="dt-c">${esc(cifrasLinea(delDia).join(" · "))}</span> ${dificultad(delDia)}</span></button>
     <p class="credito">Foto: Senderos de Almería (CC BY 4.0)</p>` : ""}
+    </div></div>
     <h2 class="seccion">Para elegir rápido</h2>
     <div class="rapido">${rapido.map(([i, t, f, n]) => `<button type="button" data-ir="#rutas" data-desde="#inicio" data-filtro='${esc(JSON.stringify(Object.assign(JSON.parse(limpio), f)))}'>${ico(i)}<span><b>${t}</b> <span>${n}<span class="sr-only"> rutas</span></span></span></button>`).join("")}</div>
     <h2 class="seccion">Las últimas publicadas</h2>
@@ -566,6 +621,7 @@ function pintarInicio(m){
     catch(e){ msg.textContent = e.message; }
   };
   $("#ini-ajustes").onclick = abrirAjustes;
+  const nv = $("#nv-ok"); if (nv) nv.onclick = () => { darPorVistas(R); refrescar(); $("h1").focus?.({preventScroll: true}); };
 }
 
 /* «Una ruta para hoy»: una que no hayas hecho, de la época (en verano, junto al agua o corta) y, si ya se sabe dónde estás, cerca */
@@ -607,15 +663,15 @@ function mapaZonas(limpio){
 const FILTRO_VACIO = {q: "", zona: "", franja: "", tiempo: "", nivel: "", ninos: false, mar: false, rio: false, cine: false, estado: ""};
 const FILTRO = Object.assign({}, FILTRO_VACIO, store.get("senderos-filtro", {}));
 const ORDENES = {zona: "Por zonas", nombre: "Nombre", km: "Más cortas", desnivel: "Menos desnivel", recientes: "Más recientes", cerca: "Más cerca de mí"};
-const TIEMPOS = {corto: "Hasta 2 h", media: "Media jornada (2 a 4 h)", dia: "Todo el día (más de 4 h)"};
+const TIEMPOS = {corto: "Hasta 2 h", media: "De 2 a 4 h", dia: "Más de 4 h"};
 const enTiempo = (r, t) => !t || (r.horas != null && (t === "corto" ? r.horas <= 2 : t === "media" ? r.horas > 2 && r.horas <= 4 : r.horas > 4));
 // Filtros rápidos, a la vista bajo el buscador (los mismos que en la ventana de Filtros)
 const RAPIDOS = [["ninos", true, "nino", "Niños"], ["mar", true, "mar", "Mar"], ["franja", "paseo", "regla", "Menos de 5 km"], ["tiempo", "corto", "reloj", "Hasta 2 h"], ["estado", "pendientes", "mochila", "Sin hacer"]];
-const ESTADOS = {"": "Todas", pendientes: "Sin hacer", quiero: "Las que quiero hacer", hechas: "Hechas"};
+const ESTADOS = {"": "Todas", pendientes: "Sin hacer", quiero: "Quiero hacer", hechas: "Hechas"};
 
 function filtrar(F = FILTRO){
   const q = normal(F.q).split(" ").filter(Boolean);
-  return R.filter(r => (!q.length || q.every(w => r._q.includes(w)))
+  return R.filter(r => (!q.length || q.every(w => r._q.includes(w) || r._q2.includes(w)))
     && (!F.zona || r.zona === F.zona) && (!F.franja || r.franja === F.franja) && enTiempo(r, F.tiempo) && (!F.nivel || grupoNivel(r.nivel) === F.nivel)
     && (!F.ninos || r.ninos) && (!F.mar || r.mar) && (!F.rio || r.rio) && (!F.cine || r.cine)
     && (F.estado !== "hechas" || hecha(r)) && (F.estado !== "pendientes" || !hecha(r)) && (F.estado !== "quiero" || quiero(r)));
@@ -646,12 +702,13 @@ function filtrosPuestos(){
 }
 function pintarLista(m){
   m.innerHTML = `<section class="pantalla"><div class="l-cab"><h1>Rutas</h1><p class="cuantas" id="l-cuantas" role="status" aria-live="polite"></p>
-      <button type="button" class="btn btn-3" id="l-mapa" aria-label="Mapa: ver estas rutas en el mapa">${ico("mapa")}Mapa</button></div>
+      <button type="button" class="btn btn-3" id="l-mapa" aria-label="Mapa: ver estas rutas en el mapa">${ico("mapa")}<span>Mapa</span></button></div>
     <div class="fila-busca"><div class="buscador"><label class="sr-only" for="l-q">Buscar una ruta</label>
-      ${ico("buscar", "lupa")}<input id="l-q" type="search" placeholder="Buscar ruta" value="${esc(FILTRO.q)}" enterkeyhint="search" autocomplete="off"></div>
+      ${ico("buscar", "lupa")}<input id="l-q" type="search" placeholder="Ruta o pueblo" value="${esc(FILTRO.q)}" enterkeyhint="search" autocomplete="off"></div>
       <button type="button" class="btn btn-2" id="l-filtros" aria-haspopup="dialog">${ico("filtro")}Filtros<span id="l-nf"></span></button></div>
     <div class="chips l-rapidos" id="l-rapidos" role="group" aria-label="Ordenar y filtros rápidos"><label class="orden"><span class="sr-only">Ordenar</span><select id="l-orden" aria-label="Ordenar">${Object.entries(ORDENES).map(([v, t]) => `<option value="${v}"${PREF.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>${RAPIDOS.map(([k, v, i, t], n) => `<button type="button" data-rap="${n}" aria-pressed="false">${ico(i)}${t}</button>`).join("")}</div>
     <div class="puestos" id="l-puestos"></div>
+    <div id="l-zona-off"></div>
     <ul class="tarjetas" id="l-lista"></ul>
   </section>`;
   const q = $("#l-q");
@@ -675,14 +732,15 @@ function pintarLista(m){
 // Los filtros, en una ventana desde abajo; el botón del pie dice cuántas rutas salen y se pone al día con cada toque
 function abrirFiltros(){
   const op = (g, v, t, act) => `<button type="button" data-g="${g}" data-v="${esc(v)}" aria-pressed="${act}">${t}</button>`;
-  ventana(`<h2>Filtros</h2>
+  ventana(`<div class="filtros"><h2>Filtros</h2>
     <label class="campo"><span>Zona</span><select id="fz">${["", ...ZONAS].map(z => `<option value="${esc(z)}"${FILTRO.zona === z ? " selected" : ""}>${z ? esc(z) : "Todas las zonas"}</option>`).join("")}</select></label>
-    <fieldset class="fset"><legend>Distancia</legend><div class="opciones">${op("franja", "", "Todas", !FILTRO.franja)}${op("franja", "paseo", "Menos de 5 km", FILTRO.franja === "paseo")}${op("franja", "corta", "5 a 15 km", FILTRO.franja === "corta")}${op("franja", "larga", "Más de 15 km", FILTRO.franja === "larga")}</div></fieldset>
-    <fieldset class="fset"><legend>Tiempo que tienes</legend><div class="opciones">${op("tiempo", "", "Todo", !FILTRO.tiempo)}${Object.entries(TIEMPOS).map(([v, t]) => op("tiempo", v, t, FILTRO.tiempo === v)).join("")}</div><p class="ayuda">Según la duración que da la ficha de cada ruta, sin contar paradas largas.</p></fieldset>
-    <fieldset class="fset"><legend>Dificultad</legend><div class="opciones">${op("nivel", "", "Todas", !FILTRO.nivel)}${op("nivel", "baja", nivelSvg(1) + "Baja", FILTRO.nivel === "baja")}${op("nivel", "media", nivelSvg(3) + "Media", FILTRO.nivel === "media")}${op("nivel", "alta", nivelSvg(5) + "Alta", FILTRO.nivel === "alta")}</div><p class="ayuda">Baja incluye Fácil y Media-baja. Alta incluye Media-alta y Difícil.</p></fieldset>
-    <fieldset class="fset"><legend>Que sea…</legend><div class="opciones">${[["ninos", "nino", "Apta niños"], ["mar", "mar", "Junto al mar"], ["rio", "rio", "Junto a un río"], ["cine", "cine", "Escenario de cine"]].map(([k, i, t]) => `<button type="button" data-t="${k}" aria-pressed="${!!FILTRO[k]}">${ico(i)}${t}</button>`).join("")}</div><p class="ayuda">Los criterios se combinan. «Apta niños» es una indicación de la fuente. Consulta la distancia, el desnivel y las notas de cada ruta.</p></fieldset>
+    <fieldset class="fset"><legend>Distancia (km)</legend><div class="opciones">${op("franja", "", "Todas", !FILTRO.franja)}${op("franja", "paseo", "Hasta 5", FILTRO.franja === "paseo")}${op("franja", "corta", "5 a 15", FILTRO.franja === "corta")}${op("franja", "larga", "Más de 15", FILTRO.franja === "larga")}</div></fieldset>
+    <fieldset class="fset"><legend>Tiempo que tienes (horas)</legend><div class="opciones">${op("tiempo", "", "Todo", !FILTRO.tiempo)}${Object.entries(TIEMPOS).map(([v, t]) => op("tiempo", v, {corto: "Hasta 2", media: "2 a 4", dia: "Más de 4"}[v], FILTRO.tiempo === v)).join("")}</div></fieldset>
+    <fieldset class="fset"><legend>Dificultad</legend><div class="opciones">${op("nivel", "", "Todas", !FILTRO.nivel)}${op("nivel", "baja", nivelSvg(1) + "Baja", FILTRO.nivel === "baja")}${op("nivel", "media", nivelSvg(3) + "Media", FILTRO.nivel === "media")}${op("nivel", "alta", nivelSvg(5) + "Alta", FILTRO.nivel === "alta")}</div></fieldset>
+    <fieldset class="fset"><legend>Que sea…</legend><div class="opciones">${[["ninos", "nino", "Apta niños"], ["mar", "mar", "Junto al mar"], ["rio", "rio", "Junto a un río"], ["cine", "cine", "Escenario de cine"]].map(([k, i, t]) => `<button type="button" data-t="${k}" aria-pressed="${!!FILTRO[k]}">${ico(i)}${t}</button>`).join("")}</div></fieldset>
     <fieldset class="fset"><legend>Mis rutas</legend><div class="opciones">${Object.entries(ESTADOS).map(([v, t]) => op("estado", v, t, FILTRO.estado === v)).join("")}</div></fieldset>
-    <div class="pie-fijo"><button type="button" class="btn btn-3" id="f-limpiar">Quitar filtros</button><button type="button" class="btn btn-1" id="f-ver" data-cierra></button></div>`, "Filtros");
+    <details class="aj-det"><summary>Cómo se cuentan</summary><p class="ayuda">Los criterios se combinan. Distancia y tiempo cuentan la vuelta, sin paradas largas. Baja incluye Fácil y Media-baja; Alta, Media-alta y Difícil. «Apta niños» lo dice Senderos de Almería: mira también la distancia y el desnivel.</p></details>
+    <div class="pie-fijo"><button type="button" class="btn btn-3" id="f-limpiar">Quitar filtros</button><button type="button" class="btn btn-1" id="f-ver" data-cierra></button></div></div>`, "Filtros");
   const contar = () => { const n = filtrar().length; $("#f-ver").textContent = n === 1 ? "Ver 1 ruta" : n ? `Ver ${n} rutas` : "No sale ninguna ruta"; $("#f-ver").disabled = !n; pintarResultados(); };
   $("#fz").onchange = e => { FILTRO.zona = e.target.value; contar(); };
   $$("#dlg [data-g]").forEach(b => b.onclick = () => { FILTRO[b.dataset.g] = b.dataset.v;
@@ -700,10 +758,18 @@ function pintarResultados(){
   $$("#l-puestos [data-quita]").forEach(b => b.onclick = () => { const k = b.dataset.quita; FILTRO[k] = FILTRO_VACIO[k]; pintarResultados(); $("#l-filtros").focus(); });
   $$("#l-rapidos [data-rap]").forEach(b => { const [k, v] = RAPIDOS[+b.dataset.rap]; b.setAttribute("aria-pressed", FILTRO[k] === v); });
   const nH = L.filter(hecha).length;
-  $("#l-cuantas").textContent = (L.length === R.length ? `${L.length} rutas` : L.length === 1 ? "1 ruta" : L.length ? `${L.length} rutas de ${R.length}` : "") + (L.length && nH ? ` · ✓ ${nH} ${nH === 1 ? "hecha" : "hechas"}` : "");
+  $("#l-cuantas").textContent = "";
+  if (L.length) $("#l-cuantas").innerHTML = `${L.length === R.length ? `${L.length} rutas` : L.length === 1 ? "1 ruta" : `${L.length} de ${R.length}<span class="sr-only"> rutas</span>`}${nH ? ` · ✓ ${nH}<span class="sr-only"> ${nH === 1 ? "hecha" : "hechas"}</span>` : ""}`;
+  // Con una zona elegida, se puede guardar entera para verla sin conexión
+  $("#l-zona-off").innerHTML = FILTRO.zona && L.length > 1 ? `<button type="button" class="btn btn-3" id="l-guardar">${ico("nube")}Guardar estas ${L.length} sin conexión</button>` : "";
+  const lg = $("#l-guardar"); if (lg) lg.onclick = () => abrirDescargaVarias(filtrar(), FILTRO.zona);
   $("#l-mapa").hidden = !L.length;
-  const porZonas = (PREF.orden === "zona") && L.length > 6;
-  $("#l-lista").innerHTML = L.length ? L.map((r, i) => (porZonas && (i === 0 || L[i - 1].zona !== r.zona) ? `<li class="l-zona"><h2>${esc(r.zona)} <span>${L.filter(x => x.zona === r.zona).length}</span></h2></li>` : "") + tarjeta(r, "#rutas")).join("")
+  // Al buscar, primero las rutas que son de ese sitio y después las que solo lo nombran en su descripción
+  const pal = normal(FILTRO.q).split(" ").filter(Boolean), directa = r => pal.every(w => r._q.includes(w));
+  const nDir = pal.length ? L.filter(directa).length : L.length;
+  if (pal.length && nDir < L.length) L.sort((a, b) => directa(b) - directa(a));
+  const porZonas = (PREF.orden === "zona") && L.length > 6 && nDir === L.length;
+  $("#l-lista").innerHTML = L.length ? L.map((r, i) => (porZonas && (i === 0 || L[i - 1].zona !== r.zona) ? `<li class="l-zona"><h2>${esc(r.zona)} <span>${L.filter(x => x.zona === r.zona).length}</span></h2></li>` : "") + (i === nDir ? `<li class="l-zona"><h2>${nDir ? "También lo nombran" : "Lo nombran en su descripción"} <span>${L.length - nDir}</span></h2></li>` : "") + tarjeta(r, "#rutas")).join("")
     : `<li class="vacio"><p>No hay ninguna ruta así.</p><button type="button" class="btn btn-2" id="l-todo">Quitar los filtros y la búsqueda</button></li>`;
   const t = $("#l-todo"); if (t) t.onclick = () => { Object.assign(FILTRO, FILTRO_VACIO); pintarLista($("#main")); };
 }
@@ -715,7 +781,7 @@ const proy = (lat, lng) => [(lng - MAPA.L0) * MAPA.c * MAPA.k, (MAPA.B1 - lat) *
 for (const r of R) if (r.lat != null){ [r.x, r.y] = proy(r.lat, r.lng); }
 const CON_PUNTO = R.filter(r => r.x != null);
 let VB = null, VER_MAPA = store.get("senderos-ver-mapa", ""), SEL = null;
-const VER_OPC = {"": "Todas", pendientes: "Sin hacer", quiero: "Las que quiero hacer", hechas: "Hechas", filtros: "Con mis filtros"};
+const VER_OPC = {"": "Todas", pendientes: "Sin hacer", quiero: "Quiero", hechas: "Hechas", filtros: "Con mis filtros"};
 if (!(VER_MAPA in VER_OPC)) VER_MAPA = "";
 const ROTULOS = [
   ["Mar Mediterráneo", 36.645, -2.45, "mar"], ["GRANADA", 37.62, -3.16, "vec", "start"], ["MURCIA", 37.88, -1.60, "vec", "end"],
@@ -865,7 +931,15 @@ function puntosMapa(){
     // Alto real de la línea: arriba (sobre la base) y abajo (bajo la base), en unidades del mapa
     let arriba = fs * .88, abajo = fs * .28;
     try { const b = t.getBBox(), y = +t.getAttribute("y"); if (b.height > 0){ arriba = y - b.y + 1 / k; abajo = b.y + b.height - y + 1 / k; } } catch(e){}
-    if (c === "mar"){ const x = +t.getAttribute("x"), y = +t.getAttribute("y"), w = ancho(); puestos.push([x - w / 2, y - arriba, x + w / 2, y + abajo]); return; }   // el del mar no se mueve, pero los demás lo respetan
+    if (c === "mar"){   // busca un hueco en el mar, sin pisar puntos; siempre abajo, donde solo hay agua
+      const w = ancho(); if (!t.dataset.x){ t.dataset.x = t.getAttribute("x"); t.dataset.y = t.getAttribute("y"); }
+      const X0 = +t.dataset.x, Y0 = +t.dataset.y; let m = [X0, Y0], pm = 1e9;
+      for (const dy of [0, 12, 22]) for (const dx of [0, -20, 20, -45, 45, -70, 70, -95]){
+        const x = X0 + dx / k, y = Y0 + dy / k; if (x - w / 2 < VB[0] + 4 / k || y + abajo > MAPA.H - 3 / k) continue;
+        const n = obst.filter(([ox, oy, orr]) => ox + orr > x - w / 2 && ox - orr < x + w / 2 && oy + orr > y - arriba && oy - orr < y + abajo).length * 30 + Math.hypot(dx, dy) / 10;
+        if (n < pm){ pm = n; m = [x, y]; }
+      }
+      t.setAttribute("x", m[0].toFixed(1)); t.setAttribute("y", m[1].toFixed(1)); puestos.push([m[0] - w / 2, m[1] - arriba, m[0] + w / 2, m[1] + abajo]); return; }
     if (c !== "z" && c !== "ciudad" && c !== "vec") return;
     const w = ancho();
     if (!t.dataset.x){ const an = t.getAttribute("text-anchor"), x = +t.getAttribute("x"); t.dataset.x = an === "start" ? x + w / 2 : an === "end" ? x - w / 2 : x; t.dataset.y = t.getAttribute("y"); if (c === "vec") t.setAttribute("text-anchor", "middle"); }
@@ -878,12 +952,15 @@ function puntosMapa(){
       let n = obst.filter(([ox, oy, orr]) => ox + orr > L && ox - orr < Rr && oy + orr > T && oy - orr < B).length * 10;
       n += obst.filter(([ox, oy, orr]) => ox + orr * .45 > L && ox - orr * .45 < Rr && oy + orr * .45 > T && oy - orr * .45 < B).length * 20;   // y sobre todo, no tapar el número ni el punto
       if (L < VB[0] + 6 / k || Rr > VB[0] + VB[2] - 6 / k || (Rr > VB[0] + VB[2] - 54 / k && T < VB[1] + BOTONES_ALTO / k) || T < VB[1] + 4 / k || B > VB[1] + VB[3] - 4 / k) n += 100;   // fuera, o bajo la columna de botones (solo arriba)   // fuera, o bajo los botones
-      n += Math.hypot(dx, dy) / 18;
+      if (c === "z" && Math.hypot(dx, dy) > 46) continue;   // más lejos, el nombre ya señalaría otra sierra (2.0: «Filabres» salía junto a Los Vélez)
+      n += Math.hypot(dx, dy) / 12;
       n += puestos.filter(([a, b, c, d]) => a < Rr && c > L && b < B && d > T).length * 40;   // ni encima de otro rótulo
       if (n < pm){ pm = n; mejor = [cx, cy]; }
     }
     // Sin sitio libre: los países vecinos no se ponen (quedarían bajo los botones o fuera); las zonas van por encima de los números, con su borde claro
-    t.style.display = pm >= 100 && c === "vec" ? "none" : "";
+    // Un nombre de sierra que solo cabe tapando un número o fuera de su sitio no se pone: al acercar, aparece
+    const tapa = c === "z" && (pm >= 100 || (() => { const L = mejor[0] - w / 2, T = mejor[1] - arriba; return obst.some(([ox, oy, orr]) => ox + orr * .7 > L && ox - orr * .7 < L + w && oy + orr * .7 > T && oy - orr * .7 < mejor[1] + abajo) || puestos.some(([a, b, cc, d]) => a < L + w && cc > L && b < mejor[1] + abajo && d > T); })());
+    t.style.display = (pm >= 100 && c === "vec") || tapa ? "none" : "";
     if (t.style.display === "none") return;
     const sobre = c === "z" && pm >= 10, capa = sobre ? $("#m-rot-sobre") : $("#mapa-svg .m-rot:not(.m-rot-sobre)");
     if (t.parentNode !== capa) capa.appendChild(t);
@@ -1007,27 +1084,27 @@ function elegirCerca(L){
 /* ---------- Ficha de una ruta ---------- */
 function pintarFicha(m, r){
   const f = fotoUrl(r, 960);
-  const cifra = (i, t, v, clase = "") => `<div class="cifra ${clase}">${i}<span class="cf-t">${t}</span>${v ? `<b>${v}</b>` : '<span class="cf-n">Sin dato</span>'}</div>`;
+  const cifra = (i, t, v, clase = "", nota = "") => `<div class="cifra ${clase}">${i}<span class="cf-t">${t}</span>${v ? `<b>${v}</b>${nota ? `<span class="cf-n">${nota}</span>` : ""}` : '<span class="cf-n">Sin dato</span>'}</div>`;
   const enlace = (u, i, t, sub) => u ? `<a class="enl" href="${esc(u)}" target="_blank" rel="noopener">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</a>` : "";
   const boton = (id, i, t, sub) => `<button type="button" class="enl" id="${id}">${ico(i)}<span><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ico("sigue", "fl")}</button>`;
   const h = S.h[r.id];
   // Datos cortos (dos columnas, a la izquierda) y notas largas (como texto); fuera lo que ya dicen las cifras de arriba
-  const detalles = [["Tipo de camino", r.camino], ["Población más cercana", r.poblacion], ["Mapa IGN", r.ign]].filter(([, dato]) => dato);
+  const detalles = [["Tipo de camino", r.camino], ["Población más cercana", r.poblacion], ["Municipio", r.muni && !normal(r.poblacion).includes(normal(r.muni)) ? r.muni : ""], ["Mapa IGN", r.ign]].filter(([, dato]) => dato);
   const notas = notasFicha(r);
   m.innerHTML = `<article class="pantalla ficha">
     <h1>${esc(r.corto)}</h1>
     <p class="sub">${baliza(r)}${esc([r.zona, ...(r.comarcas || []).filter(c => !normal(c).includes(normal(r.zona)) && !normal(r.zona).includes(normal(c)))].join(" · "))}${r.poblacion ? " · " + esc(r.poblacion) : ""}</p>
     <h2 class="sr-only">Ficha</h2>
     <div class="cifras-ruta">
-      ${cifra(ico("regla"), "Distancia", km(r))}
-      ${cifra(ico("subida"), "Desnivel", desn(r) ? "↑ " + desn(r) : "")}
-      ${cifra(ico("reloj"), "Duración", horas(r.horas))}
+      ${cifra(ico("regla"), "Distancia", km(r), "", r.kmIda ? `${nf(r.kmIda)} km de ida` : "")}
+      ${cifra(ico("subida"), "Desnivel", desn(r), desn(r) === "Casi llano" ? "cifra-txt" : "")}
+      ${cifra(ico("reloj"), "Duración", horas(r.horas), "", r.horasIda ? `${horas(r.horasIda)} de ida` : "")}
       ${cifra(nivelSvg(r.nivel) || ico("perfil"), "Dificultad", esc(r.dificultadTxt || NIVELES[r.nivel]), "cifra-txt")}
     </div>
     <div class="barra-ruta" role="group" aria-label="Acciones de la ruta">
       ${r.lat != null ? `<button type="button" id="f-llegar" class="prin">${ico("coche")}<span>Cómo llegar</span></button>` : ""}
       ${r.tr ? `<button type="button" id="f-ir-rec">${ico("track")}<span>Ver recorrido</span></button>` : r.wikiloc ? `<a href="${esc(r.wikiloc)}" target="_blank" rel="noopener">${ico("track")}<span>Track en Wikiloc</span></a>` : ""}
-      ${r.lat != null ? `<button type="button" id="f-enmapa" aria-label="Punto de salida en el mapa">${ico("mapa")}<span>Punto de salida</span></button>` : ""}
+      ${r.lat != null ? `<button type="button" id="f-enmapa" aria-label="Dónde sale, en el mapa">${ico("mapa")}<span>Dónde sale</span></button>` : ""}
       <button type="button" id="f-off">${ico("nube")}<span></span></button>
     </div>
     <div id="f-off-estado">
@@ -1038,6 +1115,7 @@ function pintarFicha(m, r){
       <button type="button" class="btn ${h ? "btn-1" : "btn-2"}" id="f-hecha" aria-pressed="${!!h}">${ico("check")}<span>${h ? "Hecha" : "La he hecho"}</span></button>
       <button type="button" class="btn ${quiero(r) ? "btn-1" : "btn-2"}" id="f-quiero" aria-pressed="${quiero(r)}">${ico("estrella")}<span>${quiero(r) ? "En mi lista" : "Quiero hacerla"}</span></button>
     </div>
+    ${quiero(r) && !h ? diaHtml(r) : ""}
     ${h ? `<div class="mi-nota"><p><b>${h.f ? "La hiciste el " + esc(fechaTexto(h.f)) : "La has hecho"}</b>${h.con ? " con " + esc(h.con) : ""}.</p>${h.nota ? `<p class="nota">${esc(h.nota)}</p>` : ""}<button type="button" class="btn btn-3" id="f-editar">${ico("lapiz")}Cambiar la fecha o la nota</button></div>` : ""}
     ${f ? `<figure class="foto-ficha${(r.fa || 1.5) < 1.1 ? " entera" : ""}" style="--fondo:url('${f}')"><img src="${f}" alt="" width="960" height="${Math.round(960 / (r.fa || 1.5))}" decoding="async" onload="if(this.naturalWidth<700)this.parentNode.classList.add('entera')" onerror="this.parentNode.remove()"><figcaption>Foto: Senderos de Almería (CC BY 4.0)</figcaption></figure>` : ""}
     <div class="etis">${etiquetas(r).map(([i, t]) => `<span class="eti eti-t">${ico(i)}${t}</span>`).join("")}</div>
@@ -1045,12 +1123,12 @@ function pintarFicha(m, r){
     ${r.resumen ? `<div id="f-resumen" class="entradilla"><h2 class="sr-only">En pocas palabras</h2>${r.resumen.split("\n").map(p => p.trim()).filter(p => p.length > 60 || /[.!?…»)]$/.test(p)).map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     ${notas.length ? `<div class="notas-ruta">${notas.map(([titulo, dato]) => `<p><b>${titulo}.</b> ${esc(dato)}</p>`).join("")}</div>` : ""}
     ${detalles.length ? `<dl class="datos-txt">${detalles.map(([titulo, dato]) => `<div><dt>${titulo}</dt><dd>${esc(dato)}</dd></div>`).join("")}</dl>` : ""}
+    ${r.lat != null ? `<h2 class="seccion">Luz y tiempo</h2><div class="luz" id="f-luz">${luzHtml(r)}</div><div id="f-tiempo" aria-live="polite"></div>` : ""}
     ${r.tr ? `<h2 class="seccion" id="f-rec-titulo" tabindex="-1">El recorrido</h2><div class="recorrido" id="f-rec"><p class="ayuda">Cargando el recorrido…</p></div>` : ""}
     <h2 class="seccion">Para preparar la ruta</h2>
     <div class="enlaces">
-      ${r.mapa ? boton("f-mapa", "mapa", "Mapa de la ruta") : ""}
-      ${r.perfil ? boton("f-perfil", "perfil", "Perfil de la ruta", "Las subidas y bajadas") : ""}
-      ${r.tr ? enlace(r.wikiloc, "track", "Track en Wikiloc") : ""}
+      ${r.mapa && !r.tr ? boton("f-mapa", "mapa", "Mapa de la ruta") : ""}
+      ${r.perfil && !r.tr ? boton("f-perfil", "perfil", "Perfil de la ruta", "Las subidas y bajadas") : ""}
       ${enlace(r.aemet, "tiempo", "El tiempo (AEMET)", "Previsión en el pueblo más cercano")}
       ${enlace(r.album, "fotos", "Álbum de fotos", "")}
     </div>
@@ -1060,11 +1138,13 @@ function pintarFicha(m, r){
     <button type="button" class="btn btn-2 btn-ancho" id="f-leer" aria-controls="f-texto-resto" aria-expanded="false" hidden>${ico("abajo")}Leer la descripción entera</button>
     <div class="aviso-monte"><p><b>Antes de salir:</b> mira la previsión, lleva agua, el track en el móvil y el mapa, y avisa de tu ruta. Los senderos cambian: un camino puede estar cortado o mal señalizado. Esta información es orientativa.</p></div>
     <p class="credito">Texto, fotos, mapa y perfil: <a href="${esc(r.web)}" target="_blank" rel="noopener">Senderos de Almería</a> (senderosdealmeria.es), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. En la app se ha quitado el diseño de la web y se han ordenado los datos de la ficha.${r.fecha ? ` Publicada el ${esc(fechaTexto(r.fecha))}` : ""}${r.mod && r.fecha && r.mod > r.fecha ? `; actualizada el ${esc(fechaTexto(r.mod))}` : ""}.</p>
-    <div class="acciones"><a class="btn btn-2" href="${esc(r.web)}" target="_blank" rel="noopener">${ico("web")}Ver en senderosdealmeria.es</a>${navigator.share ? `<button type="button" class="btn btn-2" id="f-compartir">${ico("compartir")}Compartir</button>` : ""}</div>
+    <div class="acciones"><a class="btn btn-2" href="${esc(r.web)}" target="_blank" rel="noopener">${ico("web")}Ver en senderosdealmeria.es</a></div>
   </article>`;
   $("#f-hecha").onclick = () => hecha(r) ? quitarHecha(r) : marcarHecha(r);
   const ed = $("#f-editar"); if (ed) ed.onclick = () => marcarHecha(r);
-  $("#f-quiero").onclick = () => { if (quiero(r)) delete S.q[r.id]; else S.q[r.id] = 1; guardar(); pintarFicha(m, r); $("#f-quiero").focus(); aviso(quiero(r) ? "☆ Añadida a las que quieres hacer." : "Quitada de las que quieres hacer."); };
+  $("#f-quiero").onclick = () => { cambiarQuiero(r); $("#f-quiero").focus({preventScroll: true}); };
+  conectarDia(r);
+  if (r.lat != null) cargarTiempo(r);
   $("#f-off").onclick = () => sinConexion(r) ? quitarSinConexion(r) : guardarSinConexion(r);
   $("#f-off-quitar").onclick = () => quitarSinConexion(r);
   pintarDescarga(r);
@@ -1078,7 +1158,6 @@ function pintarFicha(m, r){
   const em = $("#f-enmapa"); if (em) em.onclick = () => verEnMapa(r);
   const mp = $("#f-mapa"); if (mp) mp.onclick = () => verImagen(r.mapa, "Mapa de " + r.nombre);
   const pf = $("#f-perfil"); if (pf) pf.onclick = () => verImagen(r.perfil, "Perfil de " + r.nombre);
-  const cp = $("#f-compartir"); if (cp) cp.onclick = () => navigator.share({title: r.nombre, text: `${r.nombre} (${r.zona}) · ${[km(r), horas(r.horas)].filter(Boolean).join(" · ")}`, url: r.web}).catch(() => {});
   cargarTexto(r);
   if (r.tr) cargarRecorrido(r); else REC = null;
 }
@@ -1090,6 +1169,7 @@ function notasFicha(r){
   if (r.distanciaTxt && !/^[\d.,]+\s*km$/i.test(r.distanciaTxt)) N.push(["Distancia", r.distanciaTxt]);
   if (r.desnivelTxt && cifras(r.desnivelTxt) >= 2) N.push(["Desnivel", r.desnivelTxt]);
   if (r.duracionTxt && /ida|vuelta|parada|sin contar/i.test(r.duracionTxt)) N.push(["Duración", r.duracionTxt]);
+  if (r.nota) N.push([r.kmIda ? "Ida y vuelta" : "Nota", r.nota]);
   if (r.dificultadNota){
     const base = normal(r.dificultadTxt || ""), resto = r.dificultadNota.replace(/^[^,.:;(]+[,.:;]\s*/, m => normal(m) === base ? "" : m).trim();
     if (resto && normal(resto) !== base) N.push(["Dificultad", mayus(resto)]);
@@ -1188,15 +1268,28 @@ function marcarHecha(r){
     </form>`, "Ruta hecha");
   $("#f-h").onsubmit = e => {
     e.preventDefault();
-    S.h[r.id] = {f: $("#h-f").value || "", con: $("#h-con").value.trim(), nota: $("#h-nota").value.trim(), t: h.t || Date.now()};
+    S.h[r.id] = {f: $("#h-f").value || "", con: $("#h-con").value.trim(), nota: $("#h-nota").value.trim(), t: h.t || Date.now(), m: Date.now()};
     delete S.q[r.id];
-    guardar(); cerrarVentana(true); render(); aviso("✓ Apuntada en tus rutas hechas.");
+    guardar(); cerrarVentana(true); refrescar(); aviso(copiaPendiente() ? "✓ Apuntada. Guarda una copia en Mis rutas." : "✓ Apuntada en tus rutas hechas.");
   };
 }
+// Si hay algo escrito, se pregunta antes: se perderían la nota y con quién fuiste
 function quitarHecha(r){
+  const h = S.h[r.id];
+  if (!h.nota && !h.con) return quitarHechaYa(r);
+  ventana(`<h2>¿Quitarla de las hechas?</h2><p>Se borrará lo que apuntaste de <b>${esc(r.corto)}</b>${h.f ? ` el ${esc(fechaTexto(h.f))}` : ""}:</p>
+    <blockquote class="mi-cita">${h.con ? `<p>Con ${esc(h.con)}.</p>` : ""}${h.nota ? `<p>${esc(h.nota)}</p>` : ""}</blockquote>
+    <div class="acciones"><button type="button" class="btn btn-1" data-cierra>No, dejarla</button><button type="button" class="btn btn-2" id="qh-si">Sí, quitarla</button></div>`, "Quitar de las hechas");
+  $("#qh-si").onclick = () => { cerrarVentana(true); quitarHechaYa(r); };
+}
+function cambiarQuiero(r){
+  if (quiero(r)) delete S.q[r.id]; else S.q[r.id] = 1;
+  guardar(); refrescar(); aviso(quiero(r) ? "☆ Añadida a las que quieres hacer." : "Quitada de las que quieres hacer.");
+}
+function quitarHechaYa(r){
   const antes = S.h[r.id], q = S.q[r.id];
-  delete S.h[r.id]; guardar(); render();
-  aviso("Ya no está marcada como hecha.", () => { S.h[r.id] = antes; if (q) S.q[r.id] = q; guardar(); render(); });
+  delete S.h[r.id]; guardar(); refrescar();
+  aviso("Ya no está marcada como hecha.", () => { S.h[r.id] = antes; if (q) S.q[r.id] = q; guardar(); refrescar(); });
 }
 
 /* ---------- Guardar para sin conexión ---------- */
@@ -1204,7 +1297,7 @@ const descargasEnCurso = new Set();
 const urlAbsoluta = url => new URL(url, location.href).href;
 function recursosSinConexion(r){
   const recursos = [{nombre: "descripción", cache: "senderos-textos-1", urls: [urlAbsoluta(`textos/${r.id}.html`)]}];
-  if (r.tr) recursos.push({nombre: "recorrido", cache: "senderos-textos-1", urls: [urlAbsoluta(`trazados/${r.id}.json`)]});
+  if (r.tr) recursos.push({nombre: "recorrido", cache: "senderos-textos-1", urls: [urlAbsoluta(`trazados/${r.id}.json`)].concat(r.fondo ? [urlAbsoluta(`trazados/${r.id}.webp`)] : [])});
   if (r.f) recursos.push({nombre: "foto de portada", cache: "senderos-fotos-1", urls: [480, 960].map(w => urlAbsoluta(fotoUrl(r, w)))});
   if (r.mapa) recursos.push({nombre: "mapa de la ruta", cache: "senderos-web-1", urls: [r.mapa], externa: true});
   if (r.perfil) recursos.push({nombre: "perfil de la ruta", cache: "senderos-web-1", urls: [r.perfil], externa: true});
@@ -1291,14 +1384,41 @@ async function guardarSinConexion(r){
   }
   descargasEnCurso.add(r.id);
   pintarDescarga(r);
+  await bajarRuta(r);
+  if (ruta() === "#r/" + r.id && $("#f-off")) pintarDescarga(r);
+  if (ruta() === "#mis" && !$("#dlg")) pintarMis($("#main"));
+}
+async function bajarRuta(r){
+  descargasEnCurso.add(r.id);
   const recursos = recursosSinConexion(r), verificadas = new Set();
   await Promise.all(recursos.map(recurso => descargarRecurso(recurso, verificadas)));
   S.off[r.id] = {fecha: hoyISO(), imagenes: [...verificadas]};
   descargadas.set(r.id, recursos);
   guardar();
   descargasEnCurso.delete(r.id);
-  if (ruta() === "#r/" + r.id && $("#f-off")) pintarDescarga(r);
-  if (ruta() === "#mis" && !$("#dlg")) pintarMis($("#main"));
+  return recursos.every(x => x.disponible);
+}
+/* Varias rutas de una vez (una zona, o las que salen con los filtros) */
+let bajandoVarias = null;       // {hechas, total}
+function abrirDescargaVarias(L, titulo){
+  const faltan = L.filter(r => !sinConexion(r)), kb = faltan.reduce((t, r) => t + (r.kb || 0), 0), im = faltan.reduce((t, r) => t + !!r.mapa + !!r.perfil, 0);
+  ventana(`<h2>Guardar para sin conexión</h2><p class="sub">${esc(titulo || "Rutas elegidas")} · ${L.length} rutas</p>
+    ${faltan.length ? `<p>Se guardan la descripción, la foto, el mapa y el perfil de ${faltan.length === L.length ? "todas" : `las ${faltan.length} que faltan`}: unos ${nf(Math.max(1, kb / 1024), 0)} MB, más ${im} imágenes de mapas y perfiles de la web. Mejor con wifi.</p>` : "<p>✓ Ya están todas guardadas.</p>"}
+    <p id="dv-msg" role="status" class="ayuda"></p>
+    <div class="acciones">${faltan.length ? `<button type="button" class="btn btn-1" id="dv-ir">${ico("nube")}Guardar ${faltan.length} rutas</button>` : ""}<button type="button" class="btn btn-3" data-cierra>Cerrar</button></div>`, "Guardar varias rutas");
+  const b = $("#dv-ir"); if (!b) return;
+  if (bajandoVarias){ b.disabled = true; $("#dv-msg").textContent = "Ya hay una descarga en marcha."; return; }
+  b.onclick = async () => {
+    const msg = t => { const e = $("#dv-msg"); if (e) e.textContent = t; };
+    if (!window.caches || !navigator.serviceWorker?.controller){ msg("El guardado sin conexión aún no está disponible. Si acabas de abrir la app, inténtalo en unos segundos."); return; }
+    b.disabled = true; bajandoVarias = {hechas: 0, total: faltan.length};
+    let mal = 0; const cola = faltan.slice();
+    msg(`0 de ${faltan.length}…`);
+    await Promise.all([0, 1].map(async () => { for (let r; (r = cola.shift());){ try { if (!await bajarRuta(r)) mal++; } catch(e){ mal++; descargasEnCurso.delete(r.id); } bajandoVarias.hechas++; msg(`${bajandoVarias.hechas} de ${faltan.length}…`); } }));
+    bajandoVarias = null;
+    const fin = mal ? `Guardadas ${faltan.length - mal} de ${faltan.length}. A las demás les falta algo: vuelve a intentarlo con mejor conexión.` : `✓ ${faltan.length} rutas guardadas para verlas sin conexión.`;
+    if ($("#dv-msg")){ msg(fin); if (mal) b.disabled = false; else b.hidden = true; } else { refrescar(); aviso(fin); }
+  };
 }
 function quitarSinConexion(r){
   if (descargasEnCurso.has(r.id)) return;
@@ -1344,19 +1464,21 @@ function marcaPaso(w, x, y, i, sel){
   return `<circle class="m-lugar" cx="${x}" cy="${y}" r="${5.2 * s}"/>`;
 }
 
-function pintarRecorrido(){
-  const c = $("#f-rec"); if (!c || !REC) return;
-  const {t, sel, yo} = REC, p = t.p;
+// El plano, para la ficha y para «En ruta»: relieve y mar de fondo (trazados/<id>.webp), trazado, puntos, y tú
+function planoRecorrido({r, t, sel, yo}){
+  const p = t.p;
   // Proyección local en metros y caja de 360 de ancho
   const lat0 = p.reduce((a, q) => a + q[0], 0) / p.length, k = Math.cos(lat0 * Math.PI / 180);
   const pr = (lat, lng) => [lng * 111320 * k, -lat * 110574];
   const xy = p.map(q => pr(q[0], q[1]));
   const xs = xy.map(q => q[0]), ys = xy.map(q => q[1]);
   let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const W = 360, M = 22, escP = Math.min((W - 2 * M) / (x1 - x0), (W * 1.15 - 2 * M) / (y1 - y0));
+  const W = 360, M = 24, escP = Math.min((W - 2 * M) / (x1 - x0), (W * 1.15 - 2 * M) / (y1 - y0));
   const H = Math.round((y1 - y0) * escP + 2 * M), dx = (W - (x1 - x0) * escP) / 2;
   const P = (lat, lng) => { const [a, b] = pr(lat, lng); return [+(dx + (a - x0) * escP).toFixed(1), +(M + (b - y0) * escP).toFixed(1)]; };
   const linea = p.map(q => P(q[0], q[1]).join(",")).join(" ");
+  let fondo = "";
+  if (r.fondo){ const [a, b] = P(r.fondo[0], r.fondo[1]), [c, d] = P(r.fondo[2], r.fondo[3]); fondo = `<rect class="r-suelo" x="-600" y="-600" width="${W + 1200}" height="${H + 1200}"/><image class="r-fondo" href="trazados/${r.id}.webp" x="${a}" y="${b}" width="${(c - a).toFixed(1)}" height="${(d - b).toFixed(1)}" preserveAspectRatio="none"/>`; }
   // Flechas del sentido de la marcha, cada kilómetro
   let flechas = "";
   for (let km = 0.5; km < t.km - 0.2; km += 1){
@@ -1374,14 +1496,20 @@ function pintarRecorrido(){
   let tu = "";
   if (yo && yo.dist < 2000){
     const [x, y] = P(yo.lat, yo.lng);
-    if (x > -20 && x < W + 20 && y > -20 && y < H + 20) tu = `<circle class="m-tu-h" cx="${x}" cy="${y}" r="11"/><circle class="m-tu" cx="${x}" cy="${y}" r="6"/><text class="m-tu-t" x="${x + 13}" y="${y + 5}">Tú</text>`;
+    if (x > -20 && x < W + 20 && y > -20 && y < H + 20) tu = `<circle class="m-tu-h" cx="${x}" cy="${y}" r="11"/><circle class="m-tu" cx="${x}" cy="${y}" r="6"/><text class="m-tu-t" x="${x > W - 50 ? x - 13 : x + 13}" y="${y + 5}"${x > W - 50 ? ' text-anchor="end"' : ""}>Tú</text>`;
   }
   // Escala: 500 m o 1 km
   const esM = (t.km > 6 ? 1000 : 500), largo = esM * escP;
   const escala = `<g class="r-escala" transform="translate(${M - 8} ${H - 8})"><path d="M0 -5V0H${largo.toFixed(1)}V-5"/><text x="${(largo / 2).toFixed(1)}" y="-8" text-anchor="middle">${esM === 1000 ? "1 km" : "500 m"}</text></g>`;
   const norte = `<g class="r-norte" transform="translate(${W - 16} 18)"><path d="M0 -10L6 6L0 2L-6 6Z"/><text y="18" text-anchor="middle">N</text></g>`;
   const cumbre = t.w.find(w => w.t === "cumbre");
-  const desc = `Plano del recorrido, ${t.circular ? "circular" : "de ida"}, de ${nf(t.km)} km${cumbre ? `, con la cumbre (${esc_(cumbre.n)}, ${nf(cumbre.e, 0)} m) marcada con un triángulo` : ""}. La salida es el cuadrado; los cruces, puntos pequeños; los lugares, círculos.`;
+  const desc = `Plano del recorrido, ${t.circular ? "circular" : "de ida"}, de ${nf(t.km)} km${cumbre ? `, con la cumbre (${esc_(cumbre.n)}, ${nf(cumbre.e, 0)} m) marcada con un triángulo` : ""}. La salida es el cuadrado; los cruces, puntos pequeños; los lugares, círculos.${r.mar ? " El mar va sombreado, con la costa marcada." : ""}`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(desc)}">${fondo}<polyline class="r-casco" points="${linea}"/><polyline class="r-linea" points="${linea}"/>${flechas}${marcas}${destacado}${tu}${escala}${norte}</svg>`;
+}
+
+function pintarRecorrido(){
+  const c = $("#f-rec"); if (!c || !REC) return;
+  const {t, sel, yo} = REC, p = t.p;
 
   // Perfil de altitud
   const PW = 360, PH = 150, pl = 36, pr2 = 8, pt = 12, pb = 26;
@@ -1406,12 +1534,14 @@ function pintarRecorrido(){
   const todos = !!REC.todos;
   c.innerHTML = `
     <figure class="rec-plano">
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(desc)}"><polyline class="r-casco" points="${linea}"/><polyline class="r-linea" points="${linea}"/>${flechas}${marcas}${destacado}${tu}${escala}${norte}</svg>
+      ${planoRecorrido(REC)}
       <figcaption class="leyenda"><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="m-salida" x="-6" y="-6" width="12" height="12" rx="2"/></svg>Salida${t.circular ? " y llegada" : ""}</span><span><svg viewBox="-9 -10 18 17" aria-hidden="true"><path class="m-cumbre" d="M0 -9L8 5H-8Z"/></svg>Cumbre</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-lugar" r="5.2"/></svg>Lugar</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-cruce" r="3.6"/></svg>Cruce</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="r-flecha" d="M-4 -4L3 0L-4 4"/></svg>Sentido</span></figcaption>
     </figure>
     <p class="rec-sel" id="rec-sel" aria-live="polite">${s ? `<b>${sel + 1} · ${esc(s.n)}</b> · km ${nf(s.km)} · ${nf(s.e, 0)} m` : "Toca un punto de la lista para verlo en el plano y en el perfil."}</p>
     <figure class="rec-perfil"><svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${esc_(descP)}">${ejes}<polygon class="p-area" points="${area}"/><polyline class="p-linea" points="${lp}"/>${pSel}<text class="p-txt" x="${pl}" y="${pt - 2}">m</text></svg>
       <figcaption class="ayuda">Altitud: de ${nf(t.min, 0)} a ${nf(t.max, 0)} m${REC.r.desnivel ? ` · sube unos ${nf(REC.r.desnivel, 0)} m en total` : ""}</figcaption></figure>
+    <button type="button" class="btn btn-1 rec-yo" id="rec-ir">${ico("andar")}Empezar la ruta</button>
+    <p class="ayuda">Te sigue con el GPS, sin internet: el próximo cruce, lo que queda y un aviso si te sales del camino.</p>
     <button type="button" class="btn btn-2 rec-yo" id="rec-yo">${ico("ubicacion")}¿Dónde estoy en la ruta?</button>
     <p class="rec-msg" id="rec-msg" aria-live="polite">${yo ? yo.txt : ""}</p>
     <h3 class="rec-t">Paso a paso</h3>
@@ -1424,33 +1554,217 @@ function pintarRecorrido(){
     if (REC.sel != null){ const pl = $(".rec-plano"); if (pl && pl.getBoundingClientRect().bottom < 0) pl.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
   });
   $("#rec-yo").onclick = dondeEnRuta;
+  $("#rec-ir").onclick = () => abrirViva(REC.r, REC.t);
   const vt = $("#rec-todos");
   if (vt) vt.onclick = () => { REC.todos = true; pintarRecorrido(); const b = $(`[data-paso="${VISTOS}"]`); if (b) b.focus(); };
 }
 const VISTOS = 5;
 const esc_ = s => esc(s).replace(/\n/g, " ");
 
+// Dónde caes en el recorrido: el punto más cercano de cada tramo. Si el camino pasa dos veces por el mismo sitio (la ida y la vuelta),
+// manda por dónde ibas (kmPrev); si no se sabe, la primera pasada.
+function situar(pos, t, kmPrev = null){
+  const p = t.p, ky = 110574, kx = 111320 * Math.cos(pos.lat * Math.PI / 180), C = [];
+  for (let i = 0; i < p.length - 1; i++){
+    const ax = (p[i][1] - pos.lng) * kx, ay = (p[i][0] - pos.lat) * ky, vx = (p[i + 1][1] - p[i][1]) * kx, vy = (p[i + 1][0] - p[i][0]) * ky;
+    const L2 = vx * vx + vy * vy, f = L2 ? Math.min(1, Math.max(0, -(ax * vx + ay * vy) / L2)) : 0, qx = ax + vx * f, qy = ay + vy * f;
+    C.push({dist: Math.hypot(qx, qy), km: p[i][3] + (p[i + 1][3] - p[i][3]) * f, e: p[i][2] + (p[i + 1][2] - p[i][2]) * f, dx: qx, dy: qy});
+  }
+  const dmin = Math.min(...C.map(c => c.dist)), L = C.filter(c => c.dist <= dmin + Math.max(25, Math.min(60, pos.acc || 0)));
+  let q;
+  if (kmPrev == null){ const k0 = Math.min(...L.map(c => c.km)); q = L.filter(c => c.km < k0 + 0.3).sort((a, b) => a.dist - b.dist)[0]; }
+  else { const pena = c => c.dist + Math.abs(c.km - kmPrev) * (c.km < kmPrev ? 90 : 60); q = L.sort((a, b) => pena(a) - pena(b))[0]; }
+  const otra = L.find(c => Math.abs(c.km - q.km) > 1);
+  const rumbo = ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"][Math.round(((Math.atan2(q.dx, q.dy) * 180 / Math.PI + 360) % 360) / 45) % 8];
+  return {lat: pos.lat, lng: pos.lng, dist: q.dist, km: q.km, e: q.e, rumbo, otra: otra ? otra.km : null, acc: pos.acc};
+}
+const metrosTxt = d => d < 1000 ? nf(Math.max(10, Math.round(d / 10) * 10), 0) + " m" : nf(d / 1000) + " km";
+
 async function dondeEnRuta(){
   const msg = $("#rec-msg"), b = $("#rec-yo"); if (!REC) return;
   b.disabled = true; msg.textContent = "Buscando dónde estás…";
   try {
-    const pos = await pedirPosicion();
-    const {t} = REC, p = t.p;
-    let mi = 0, md = Infinity;
-    p.forEach((q, i) => { const d = distanciaKm(pos, {lat: q[0], lng: q[1]}); if (d < md){ md = d; mi = i; } });
-    const dist = md * 1000, q = p[mi];
-    let txt;
-    if (dist > 300) txt = `Estás a ${dist < 1000 ? nf(Math.round(dist / 10) * 10, 0) + " m" : nf(md, md < 10 ? 1 : 0) + " km"} del recorrido. ${dist < 2000 ? "Te marco en el plano." : ""}`;
+    const {t} = REC, y = situar(await pedirPosicion(true), t, REC.yo && REC.yo.dist < 300 ? REC.yo.km : null), dist = y.dist;
+    if (!REC || !$("#rec-msg")) return;
+    if (dist > 300) y.txt = `Estás a ${metrosTxt(dist)} del recorrido, que te queda al ${y.rumbo}. ${dist < 2000 ? "Te marco en el plano." : ""}`;
     else {
-      const sig = t.w.find(w => w.km > q[3] + 0.02);
-      txt = `Vas por el km ${nf(q[3])} de ${nf(t.km)}, a ${q[2] ? nf(q[2], 0) + " m de altitud" : "nivel del mar"}${dist > 40 ? ` (a unos ${nf(Math.round(dist / 10) * 10, 0)} m del camino)` : ""}.${sig ? ` Lo siguiente: ${t.w.indexOf(sig) + 1} · ${sig.n}, dentro de ${(sig.km - q[3]) < 1 ? nf(Math.round((sig.km - q[3]) * 100) * 10, 0) + " m" : nf(sig.km - q[3]) + " km"}.` : " Estás llegando al final."}`;
+      const sig = t.w.find(w => w.km > y.km + 0.02);
+      y.txt = `Vas por el km ${nf(y.km)} de ${nf(t.km)}, a ${Math.round(y.e) ? nf(y.e, 0) + " m de altitud" : "nivel del mar"}${dist > 40 ? ` (a unos ${metrosTxt(dist)} del camino, que queda al ${y.rumbo})` : ""}.${y.otra != null ? ` Por aquí se pasa dos veces: si ya estás de vuelta, es el km ${nf(y.otra)}.` : ""}${sig ? ` Lo siguiente: ${t.w.indexOf(sig) + 1} · ${esc_(sig.n)}, dentro de ${metrosTxt((sig.km - y.km) * 1000)}.` : " Estás llegando al final."}`;
     }
-    REC.yo = {lat: pos.lat, lng: pos.lng, dist, km: q[3], e: q[2], txt};
+    REC.yo = y;
     pintarRecorrido();
     const nb = $("#rec-yo"); if (nb) nb.focus({preventScroll: true});
   } catch(e){
-    b.disabled = false; msg.textContent = e.message;
+    if ($("#rec-yo")){ b.disabled = false; msg.textContent = e.message; }
   }
+}
+
+/* ---------- Preparar la salida: luz, previsión, día en el calendario, compartir y 112 ---------- */
+const DIA = 864e5, HORA = 36e5;
+// Salida y puesta del sol (fórmula habitual, con error de un par de minutos). Se calcula en el móvil, sin conexión.
+function sol(lat, lng, fecha){
+  const rad = Math.PI / 180, J = v => new Date((v + 0.5 - 2440588) * DIA);
+  const d = Math.round(Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate(), 12) / DIA - 0.5 + 2440588 - 2451545 - 0.0009 + lng / 360);
+  const ds = 0.0009 - lng / 360 + d, M = rad * (357.5291 + 0.98560028 * ds);
+  const L = M + rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + rad * 102.9372 + Math.PI;
+  const dec = Math.asin(Math.sin(L) * Math.sin(rad * 23.4397)), transito = 2451545 + ds + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+  const w = Math.acos((Math.sin(rad * -0.833) - Math.sin(rad * lat) * Math.sin(dec)) / (Math.cos(rad * lat) * Math.cos(dec))) / (2 * Math.PI);
+  return {sale: J(transito - w), pone: J(transito + w)};
+}
+const horaTxt = d => d.toLocaleTimeString("es-ES", {hour: "numeric", minute: "2-digit", timeZone: "Europe/Madrid"});
+const MARGEN_H = 1;       // margen para paradas e imprevistos
+// Hasta qué hora se puede salir para volver con luz (redondeado hacia abajo, a los cuartos de hora)
+function salidaTope(r, fecha){
+  const s = sol(r.lat, r.lng, fecha); if (r.horas == null) return {...s, tope: null};
+  const tope = new Date(Math.floor((s.pone - (r.horas + MARGEN_H) * HORA) / (15 * 6e4)) * 15 * 6e4);
+  return {...s, tope};
+}
+function luzHtml(r, ahora = new Date()){
+  let f = ahora, l = salidaTope(r, f), dia = "Hoy";
+  const tarde = ahora > l.pone;
+  if (tarde){ f = new Date(+ahora + DIA); l = salidaTope(r, f); dia = "Mañana"; }
+  const linea = `${dia} amanece a las <b>${horaTxt(l.sale)}</b> y anochece a las <b>${horaTxt(l.pone)}</b>.`;
+  if (!l.tope) return `<p>${ico("luna")}<span>${linea}</span></p>`;
+  const cuanto = `La ruta dura ${horas(r.horas).replace(/ /g, "\u00a0")}; con una hora de margen, `;
+  const que = l.tope < l.sale ? `no cabe entera con luz: hay que madrugar mucho o acortarla.` : !tarde && ahora > l.tope ? `hoy ya no da tiempo a volver con luz.` : `sal antes de las <b>${horaTxt(l.tope)}</b>.`;
+  return `<p>${ico("luna")}<span>${linea} ${cuanto}${que}</span></p>`;
+}
+/* Previsión de tres días en la salida (Open-Meteo, CC BY 4.0). Si no llega, no pasa nada: queda el enlace a la AEMET */
+const CIELO = c => c === 0 ? "Despejado" : c <= 2 ? "Poco nuboso" : c === 3 ? "Nublado" : c <= 48 ? "Niebla" : c <= 57 ? "Llovizna" : c <= 67 ? "Lluvia" : c <= 77 ? "Nieve" : c <= 82 ? "Chubascos" : c <= 86 ? "Nieve" : "Tormenta";
+const TIEMPO = new Map();
+async function cargarTiempo(r){
+  const c = $("#f-tiempo"); if (!c) return;
+  try {
+    let g = TIEMPO.get(r.id);
+    if (!g || Date.now() - g.t > HORA){
+      const u = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat.toFixed(2)}&longitude=${r.lng.toFixed(2)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FMadrid&forecast_days=3`;
+      const res = await fetch(u, {signal: AbortSignal.timeout?.(8000)}); if (!res.ok) throw new Error(res.status);
+      g = {t: Date.now(), d: (await res.json()).daily}; if (!g.d || !g.d.time) throw new Error("sin datos"); TIEMPO.set(r.id, g);
+    }
+    if (!c.isConnected) return;
+    const d = g.d, n = v => v == null ? "–" : nf(v, 0), avisos = new Set();
+    d.time.forEach((_, i) => { if (d.temperature_2m_max[i] >= 32) avisos.add("Mucho calor: sal muy temprano, lleva más agua o déjala para otro día."); if (d.wind_speed_10m_max[i] >= 45) avisos.add("Viento fuerte: cuidado en cumbres y acantilados."); if (d.weather_code[i] >= 95) avisos.add("Tormentas: evita cumbres y ramblas."); else if (d.precipitation_probability_max[i] >= 60) avisos.add("Lluvia probable: las ramblas pueden bajar con agua."); });
+    c.innerHTML = `<ul class="prev">${d.time.map((f, i) => `<li><b>${["Hoy", "Mañana"][i] || new Date(f + "T12:00:00").toLocaleDateString("es-ES", {weekday: "long"}).replace(/^./, x => x.toUpperCase())}</b><span>${CIELO(d.weather_code[i])}</span><span class="pv-t">${n(d.temperature_2m_max[i])}° <i>/ ${n(d.temperature_2m_min[i])}°</i></span><span>Lluvia ${n(d.precipitation_probability_max[i])} %</span><span>Viento ${n(d.wind_speed_10m_max[i])} km/h</span></li>`).join("")}</ul>
+      ${[...avisos].map(a => `<p class="pv-av">${ico("aviso")}<span>${a}</span></p>`).join("")}<p class="credito">En la salida de la ruta. Previsión de <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0); la oficial, en AEMET.</p>`;
+  } catch(e){ if (c.isConnected) c.innerHTML = `<p class="ayuda">${navigator.onLine === false ? "Sin conexión no hay previsión del tiempo." : "Ahora no llega la previsión del tiempo: mírala en la AEMET, más abajo."}</p>`; }
+}
+/* «La quiero hacer» con su día y su cita en el calendario */
+function diaHtml(r){
+  const d = diaQuiero(r);
+  return `<div class="mi-dia"><label><span>¿Qué día?</span><input type="date" id="q-dia" min="${hoyISO()}" value="${esc(d)}"></label>${d ? `<button type="button" class="btn btn-2" id="q-cal">${ico("calendario")}Al calendario</button>` : ""}</div>`;
+}
+function conectarDia(r){
+  const i = $("#q-dia"), c = $("#q-cal");
+  if (i) i.onchange = () => { S.q[r.id] = /^\d{4}-\d{2}-\d{2}$/.test(i.value) ? {d: i.value} : 1; guardar(); refrescar(); };
+  if (c) c.onclick = () => alCalendario(r);
+}
+function citaICS(r, d){
+  const dia = new Date(d + "T12:00:00"), l = r.lat != null ? salidaTope(r, dia) : null, dos = n => String(n).padStart(2, "0");
+  // A las 9, o antes si hace falta para volver con luz (nunca antes de amanecer)
+  const hm = x => x.toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Madrid"}).split(":").map(Number), min = x => { const [h, m] = hm(x); return h * 60 + m; };
+  let ini = 540; if (l){ if (l.tope) ini = Math.min(ini, min(l.tope)); ini = Math.max(ini, Math.ceil(min(l.sale) / 15) * 15); }
+  const fin = Math.min(1439, ini + Math.round((r.horas || 3) * 60)), f = d.replace(/-/g, ""), t = m => `${f}T${dos(Math.floor(m / 60))}${dos(m % 60)}00`;
+  const tx = s => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/[,;]/g, m => "\\" + m);
+  const lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Carlos Moreno Otto//Senderos//ES", "BEGIN:VEVENT", `UID:senderos-${r.id}-${f}@indalo-apps.github.io`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`,
+    `DTSTART;TZID=Europe/Madrid:${t(ini)}`, `DTEND;TZID=Europe/Madrid:${t(fin)}`, `SUMMARY:${tx("Ruta: " + r.corto)}`, `DESCRIPTION:${tx(`${cifrasLinea(r).join(" · ")}\n${l ? `Anochece a las ${horaTxt(l.pone)}.\n` : ""}${enlaceApp(r)}`)}`,
+    `URL:${enlaceApp(r)}`, ...(r.lat != null ? [`LOCATION:${tx(`Salida de ${r.corto}`)}`, `GEO:${r.lat};${r.lng}`] : []), "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${tx("Mañana, ruta: " + r.corto)}`, "TRIGGER:-PT15H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"];
+  // Las líneas de más de 75 bytes se parten, como pide el formato
+  return lineas.map(s => { const o = []; let a = ""; for (const ch of s){ if (new TextEncoder().encode(a + ch).length > 73){ o.push(a); a = " "; } a += ch; } o.push(a); return o.join("\r\n"); }).join("\r\n") + "\r\n";
+}
+async function alCalendario(r){
+  const file = new File([citaICS(r, diaQuiero(r))], `Ruta ${r.slug}.ics`, {type: "text/calendar"});
+  try {
+    if (navigator.canShare && navigator.canShare({files: [file]})) await navigator.share({files: [file], title: "Ruta: " + r.corto});
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); }
+  } catch(e){ if (e && e.name !== "AbortError") aviso("No se ha podido crear la cita."); }
+}
+/* Compartir: el enlace abre esta misma ficha en la app */
+const enlaceApp = r => location.origin + location.pathname.replace(/index\.html$/, "") + "#r/" + r.id;
+async function compartirRuta(r){
+  const d = {title: r.corto, text: `${r.corto} (${r.zona}) · ${cifrasLinea(r).join(" · ")}`, url: enlaceApp(r)};
+  try {
+    if (navigator.share) await navigator.share(d);
+    else { await navigator.clipboard.writeText(d.text + "\n" + d.url); aviso("✓ Enlace copiado."); }
+  } catch(e){ if (e && e.name !== "AbortError") aviso("No se ha podido compartir."); }
+}
+/* 112: llamar y decir dónde estás */
+function gms(v, pos, neg){ const a = Math.abs(v), g = Math.floor(a), m = Math.floor((a - g) * 60), s = (a - g - m / 60) * 3600; return `${g}° ${m}′ ${nf(s)}″ ${v >= 0 ? pos : neg}`; }
+function abrir112(r){
+  ventana(`<h2>Emergencia</h2>
+    <a class="btn btn-1 btn-ancho" href="tel:112">Llamar al 112</a>
+    <p class="ayuda">Es gratis y funciona con la cobertura de cualquier compañía. Di qué ha pasado, cuántos sois y dónde estáis.</p>
+    <h3>Dónde estás</h3><div id="sos-pos"><p class="ayuda" role="status">Buscando tu posición…</p></div>
+    ${r && r.lat != null ? `<h3>La ruta</h3><p>${esc(r.nombre)}, ${esc(r.muni || r.zona)} (Almería). Sale de <b>${nf(r.lat, 5)}, ${nf(r.lng, 5)}</b>.</p>` : ""}
+    <div class="acciones"><button type="button" class="btn btn-3" data-cierra>Cerrar</button></div>`, "Emergencia");
+  const pinta = p => { const c = $("#sos-pos"); if (!c) return; c.innerHTML = `<p class="sos-c">${gms(p.lat, "N", "S")}<br>${gms(p.lng, "E", "O")}</p><p class="ayuda" role="status">En decimales: ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}${p.acc ? ` · con un error de unos ${nf(Math.round(p.acc), 0)} m` : ""}</p><button type="button" class="btn btn-2" id="sos-cp">Copiar la posición</button>`;
+    $("#sos-cp").onclick = () => navigator.clipboard?.writeText(`${p.lat.toFixed(5)}, ${p.lng.toFixed(5)} https://maps.google.com/?q=${p.lat.toFixed(5)},${p.lng.toFixed(5)}`).then(() => { $("#sos-cp").textContent = "✓ Copiada"; }).catch(() => {}); };
+  if (VIVA && VIVA.pos && Date.now() - VIVA.pos.t < 3e4) return pinta(VIVA.pos);
+  pedirPosicion(true).then(pinta).catch(e => { const c = $("#sos-pos"); if (c) c.innerHTML = `<p role="status">${esc(e.message)}</p>`; });
+}
+
+/* ---------- En ruta: el GPS te sigue por el recorrido, con la pantalla encendida ---------- */
+let VIVA = null;     // {r, t, yo, pos, fuera, max, watch, lock, despierta, llegada}
+const FUERA_M = 60;  // a partir de aquí se avisa de que te has salido (o del error del GPS, si es mayor)
+function abrirViva(r, t){
+  if (!navigator.geolocation){ aviso("Este navegador no sabe dónde estás."); return; }
+  cerrarViva();
+  VIVA = {r, t, yo: null, pos: null, fuera: 0, max: 0, despierta: true, foco: document.activeElement};
+  const d = document.createElement("div"); d.id = "viva"; d.className = "viva"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "En ruta: " + r.corto);
+  d.innerHTML = `<div class="vv-cab"><b>${esc(r.corto)}</b><button type="button" class="btn-112" id="vv-112" aria-label="112: ayuda en una emergencia">112</button><button type="button" class="btn btn-2" id="vv-fin">Terminar</button></div>
+    <div class="vv-sig" id="vv-sig" role="status" aria-live="polite"><p class="vv-d">Buscando el GPS…</p><p>Puede tardar un poco al aire libre.</p></div>
+    <div class="vv-plano" id="vv-plano">${planoRecorrido({r, t})}</div>
+    <div class="vv-pie"><p id="vv-datos"></p><button type="button" class="btn btn-3" id="vv-luz" aria-pressed="true"></button></div>`;
+  document.body.appendChild(d); document.body.style.overflow = "hidden";
+  $("#main").inert = $("#tabs").inert = $("#cab").inert = true;
+  $("#vv-fin").onclick = () => cerrarViva(true);
+  $("#vv-112").onclick = () => abrir112(r);
+  $("#vv-luz").onclick = () => { VIVA.despierta = !VIVA.despierta; pantallaEncendida(); };
+  $("#vv-fin").focus();
+  pantallaEncendida();
+  VIVA.watch = navigator.geolocation.watchPosition(p => pasoViva({lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now()}),
+    e => { if (!VIVA) return; if (e.code === 1 || !VIVA.yo) $("#vv-sig").innerHTML = `<p class="vv-d">Sin GPS</p><p>${esc(FALLO_POS(e))}</p>`; }, {enableHighAccuracy: true, maximumAge: 2000, timeout: 30000});
+}
+async function pantallaEncendida(){
+  const v = VIVA, b = $("#vv-luz"); if (!v || !b) return;
+  const pinta = () => { b.hidden = !navigator.wakeLock; b.setAttribute("aria-pressed", !!v.lock); b.textContent = v.lock ? "Pantalla encendida: dejar que se apague" : "Mantener la pantalla encendida"; };
+  if (v.despierta && !v.lock && navigator.wakeLock && document.visibilityState === "visible"){
+    try { const l = await navigator.wakeLock.request("screen"); if (VIVA !== v){ l.release(); return; } v.lock = l; l.addEventListener("release", () => { if (v.lock === l) v.lock = null; if (VIVA === v && $("#vv-luz")) pinta(); }); } catch(e){}
+  } else if (!v.despierta && v.lock){ const l = v.lock; v.lock = null; l.release().catch(() => {}); }
+  pinta();
+}
+document.addEventListener("visibilitychange", () => { if (VIVA && document.visibilityState === "visible") pantallaEncendida(); });
+function pasoViva(pos){
+  const v = VIVA; if (!v || !$("#viva")) return;
+  const {r, t} = v, dentro = v.yo && v.yo.dist < 300, y = situar(pos, t, dentro ? v.yo.km : v.max || null), lejos = Math.max(FUERA_M, Math.min(150, pos.acc || 0));
+  POS = pos; v.pos = pos; v.yo = y;
+  const estaba = v.fuera >= 2;
+  v.fuera = y.dist > lejos ? v.fuera + 1 : 0;
+  const fuera = v.fuera >= 2;
+  if (!v.fuera) v.max = Math.max(v.max, y.km);
+  if (fuera && !estaba && navigator.vibrate) navigator.vibrate([300, 150, 300]);
+  const i = t.w.findIndex(w => w.km > y.km + 0.02), w = t.w[i], w2 = t.w[i + 1], c = $("#vv-sig");
+  const fin = !fuera && t.km - y.km < 0.06 && v.max > t.km * 0.6;
+  let h;
+  if (fuera) h = `<p class="vv-d">${ico("aviso")}${v.max || y.dist < 300 ? "Fuera del camino" : "Lejos de la ruta"}</p><p>Estás a <b>${metrosTxt(y.dist)}</b>. El camino queda al <b>${y.rumbo}</b>.</p>`;
+  else if (fin) h = `<p class="vv-d">Has llegado</p><p>${nf(t.km)} km. ¡Bien hecho!</p>${hecha(r) ? "" : `<button type="button" class="btn btn-1" id="vv-hecha">${ico("check")}Apuntarla como hecha</button>`}`;
+  else if (w) h = `<p class="vv-d">En ${metrosTxt((w.km - y.km) * 1000)}</p><p class="vv-n"><span class="ps-n">${i + 1}</span> <b>${esc(w.n)}</b></p>${w2 ? `<p class="vv-l">Después, a ${metrosTxt((w2.km - w.km) * 1000)}: ${esc(w2.n)}</p>` : ""}`;
+  else h = `<p class="vv-d">Llegando al final</p>`;
+  c.classList.toggle("fuera", fuera);
+  if (c.innerHTML !== h){ c.innerHTML = h; const b = $("#vv-hecha"); if (b) b.onclick = () => { cerrarViva(); marcarHecha(r); }; }
+  $("#vv-plano").innerHTML = planoRecorrido({r, t, sel: !fuera && w ? i : null, yo: y});
+  const km = fuera ? v.max : y.km;      // fuera del camino, lo último que se anduvo por él
+  const queda = r.horas ? r.horas * Math.max(0, 1 - km / t.km) : null, s = sol(pos.lat, pos.lng, new Date()), llega = queda != null ? new Date(Date.now() + queda * HORA) : null, noche = llega && llega > s.pone && new Date() < s.pone;
+  $("#vv-datos").innerHTML = `Km <b>${nf(km)}</b> de ${nf(t.km)}${fuera ? "" : ` · <b>${nf(y.e, 0)}</b> m`}${queda != null ? ` · quedan unas <b>${horasCorto(Math.max(5 / 60, Math.round(queda * 12) / 12)).replace(/ /g, "\u00a0")}</b>` : ""} · anochece a las <b>${horaTxt(s.pone)}</b>${noche ? `<br><b>${ico("aviso")}A este paso se hace de noche antes de llegar.</b>` : ""}${pos.acc > 50 ? `<br>GPS poco preciso ahora (± ${nf(Math.round(pos.acc), 0)} m)` : ""}`;
+}
+function cerrarViva(foco){
+  const v = VIVA; if (!v) return;
+  VIVA = null;
+  if (v.watch != null) navigator.geolocation.clearWatch(v.watch);
+  if (v.lock) v.lock.release().catch(() => {});
+  $("#viva")?.remove(); document.body.style.overflow = "";
+  for (const s of ["#main", "#tabs", "#cab"]) $(s).inert = false;
+  if (REC && REC.t === v.t && v.yo){ REC.yo = null; }
+  if (foco && v.foco && v.foco.isConnected) v.foco.focus({preventScroll: true});
 }
 
 /* ---------- Mis rutas ---------- */
@@ -1460,6 +1774,7 @@ function pintarMis(m){
   const O = R.filter(sinConexion);
   const pendientes = R.filter(r => S.off[r.id] && !sinConexion(r));
   const suma = k => H.reduce((t, r) => t + (r[k] || 0), 0);
+  Q.sort((a, b) => (diaQuiero(a) || "9").localeCompare(diaQuiero(b) || "9"));     // primero las que tienen día
   const huerfanas = Object.keys(S.h).filter(id => !RID[id]).length;
   m.innerHTML = `<section class="pantalla"><h1>Mis rutas</h1>
     ${H.length ? `<div class="cifras">
@@ -1469,31 +1784,65 @@ function pintarMis(m){
       <div><b>${nf(suma("horas"), 0)}</b> <span>horas de camino</span></div></div>
       <p class="ayuda">Las cifras salen de las fichas de las rutas, no de lo que hayas andado de verdad.</p>`
       : Q.length || O.length || pendientes.length || huerfanas ? "" : `<div class="vacio-grande">${ico("mochila")}<p><b>Aún no has marcado ninguna ruta.</b></p><p>En la ficha de cada ruta puedes marcar <b>«La he hecho»</b> (con la fecha y una nota) o <b>«La quiero hacer»</b>.</p><button type="button" class="btn btn-1" data-ir="#rutas">${ico("lista")}Ver las rutas</button></div>`}
-    ${H.length ? `<h2 class="seccion">Por zonas</h2><ul class="zonas-prog">${ZONAS.map(z => { const t = R.filter(r => r.zona === z).length, n = H.filter(r => r.zona === z).length;
-      return `<li><span class="zp-t"><b>${esc(z)}</b> <span>${n} de ${t}</span></span><span class="barra" aria-hidden="true"><i style="width:${Math.max(n ? 3 : 0, Math.round(n / t * 100))}%"></i></span></li>`; }).join("")}</ul>` : ""}
+    ${copiaPendiente() ? `<div class="copia-aviso">${ico("aviso")}<p><b>Guarda una copia.</b> ${ultimaCopia().t ? `La última es del ${esc(new Date(ultimaCopia().t).toLocaleDateString("es-ES"))}` : "Aún no tienes ninguna"} y lo que apuntas solo está en este móvil.</p><button type="button" class="btn btn-2" id="mis-copia-ya">Guardar ahora</button></div>` : ""}
     ${Q.length ? `<h2 class="seccion">Las que quiero hacer (${Q.length})</h2><ul class="tarjetas">${Q.map(r => tarjeta(r, "#mis")).join("")}</ul>` : ""}
-    ${H.length ? `<h2 class="seccion">Hechas (${H.length})</h2><ul class="tarjetas">${H.map(r => { const h = S.h[r.id];
-      return tarjeta(r, "#mis", `<span class="tj-f">${h.f ? esc(fechaCorta(h.f)) : "Sin fecha"}${h.con ? " · con " + esc(h.con) : ""}</span>`); }).join("")}</ul>` : ""}
+    ${H.length ? `<h2 class="seccion">Hechas (${H.length})</h2>${porMeses(H).map(([mes, L]) => `<h3 class="mes">${esc(mes)} <span>${L.length === 1 ? "1 ruta" : L.length + " rutas"} · ${nf(L.reduce((t, r) => t + (r.km || 0), 0), 0)} km</span></h3><ul class="tarjetas">${L.map(r => { const h = S.h[r.id];
+      return tarjeta(r, "#mis", `<span class="tj-f">${h.f ? esc(fechaCorta(h.f)) : "Sin fecha"}${h.con ? " · con " + esc(h.con) : ""}</span>${h.nota ? `<span class="tj-nota">${esc(h.nota)}</span>` : ""}`); }).join("")}</ul>`).join("")}` : ""}
+    ${H.length ? sellosHtml(H) + zonasHtml(H) : ""}
     ${O.length ? `<h2 class="seccion">Guardadas para sin conexión (${O.length})</h2><ul class="tarjetas">${O.map(r => tarjeta(r, "#mis")).join("")}</ul>` : ""}
     ${pendientes.length ? `<h2 class="seccion">Descargas por completar (${pendientes.length})</h2><ul class="tarjetas">${pendientes.map(r => tarjeta(r, "#mis")).join("")}</ul>` : ""}
     ${huerfanas ? `<p class="ayuda">${huerfanas === 1 ? "Una ruta que marcaste ya no está" : huerfanas + " rutas que marcaste ya no están"} en senderosdealmeria.es. Tus notas se conservan en la copia.</p>` : ""}
     <div class="copia-caja"><h2>Tu copia</h2>
-      <p class="ayuda">Lo que marcas se guarda solo en este móvil. Haz una copia de vez en cuando (por ejemplo, en Archivos de iCloud) por si cambias de móvil. Incluye las rutas marcadas, sus fechas y notas. En el otro dispositivo tendrás que descargar de nuevo las fichas para usarlas sin conexión.</p>
+      <p class="ayuda">Lo que marcas solo está en este móvil: guarda una copia de vez en cuando.${ultimaCopia().t ? ` La última, el ${esc(new Date(ultimaCopia().t).toLocaleDateString("es-ES"))}.` : ""}</p>
       <div class="acciones"><button type="button" class="btn btn-2" id="mis-copia">Guardar una copia</button><label class="btn btn-3" for="mis-recuperar">Recuperar una copia</label></div>
-      <input type="file" id="mis-recuperar" accept="application/json,.json" class="sr-only"></div>
+      <input type="file" id="mis-recuperar" accept="application/json,.json" class="sr-only">
+      <details class="aj-det"><summary>Más información</summary><p class="ayuda">La copia lleva las rutas marcadas, sus fechas y notas. Puedes dejarla en Archivos de iCloud. Al recuperarla en otro móvil se junta con lo que haya; las fichas para usar sin conexión se descargan de nuevo.</p></details></div>
   </section>`;
   $("#mis-copia").onclick = guardarCopia;
+  const ya = $("#mis-copia-ya"); if (ya) ya.onclick = guardarCopia;
   $("#mis-recuperar").onchange = e => recuperarCopia(e.target.files[0]);
 }
 
+// Las hechas, como un diario: «Noviembre de 2026»
+function porMeses(H){
+  const M = new Map();
+  for (const r of H){ const f = S.h[r.id].f, k = f ? MESES[+f.slice(5, 7) - 1].replace(/^./, c => c.toUpperCase()) + " de " + f.slice(0, 4) : "Sin fecha"; if (!M.has(k)) M.set(k, []); M.get(k).push(r); }
+  return [...M];
+}
+// Primero las zonas empezadas; las demás, plegadas
+function zonasHtml(H){
+  const Z = ZONAS.map(z => [z, H.filter(r => r.zona === z).length, R.filter(r => r.zona === z).length]), con = Z.filter(z => z[1]).sort((a, b) => b[1] / b[2] - a[1] / a[2]), sin = Z.filter(z => !z[1]);
+  return `<h2 class="seccion">Por zonas</h2><ul class="zonas-prog">${con.map(([z, n, t]) => `<li><span class="zp-t"><b>${esc(z)}</b> <span>${n} de ${t}</span></span><span class="barra" aria-hidden="true"><i style="width:${Math.max(3, Math.round(n / t * 100))}%"></i></span></li>`).join("")}</ul>
+    ${sin.length ? `<details class="aj-det"><summary>${sin.length === 1 ? "Una zona" : sin.length + " zonas"} sin empezar</summary><p class="ayuda">${sin.map(([z, , t]) => `${esc(z)} (${t} rutas)`).join(" · ")}</p></details>` : ""}`;
+}
+// Sellos: siempre con icono y texto; debajo, el siguiente y lo que falta
+function sellos(H){
+  const n = H.length, kms = H.reduce((t, r) => t + (r.km || 0), 0), nz = new Set(H.map(r => r.zona)).size, mar = H.filter(r => r.mar).length, L = [];
+  for (const x of [1, 5, 10, 25, 50, R.length]) L.push([x === 1 ? "Primera ruta" : x === R.length ? "Todas las rutas" : x + " rutas", n, x, "rutas"]);
+  for (const x of [50, 100, 250, 500]) L.push([x + " km", Math.floor(kms), x, "km"]);
+  L.push(["Una de cada zona", nz, ZONAS.length, "zonas"], ["5 junto al mar", mar, 5, "junto al mar"]);
+  for (const z of ZONAS){ const t = R.filter(r => r.zona === z).length; L.push([z + " entera", H.filter(r => r.zona === z).length, t, "de sus rutas"]); }
+  return L.map(([nom, v, meta, u]) => ({nom, v, meta, u, si: v >= meta}));
+}
+function sellosHtml(H){
+  const L = sellos(H), si = L.filter(s => s.si), sig = L.filter(s => !s.si && s.v).sort((a, b) => b.v / b.meta - a.v / a.meta)[0];
+  return `<h2 class="seccion">Sellos (${si.length})</h2><ul class="sellos">${si.map(s => `<li>${ico("medalla")}<b>${esc(s.nom)}</b></li>`).join("")}</ul>${sig ? `<p class="ayuda">El siguiente: <b>${esc(sig.nom)}</b> (llevas ${sig.v} de ${sig.meta}).</p>` : ""}`;
+}
+
 /* ---------- Copia de lo guardado ---------- */
+// Se recuerda si hay 3 rutas o más y no hay copia, si has apuntado 5 desde la última o si han pasado 60 días con algo nuevo
+function ultimaCopia(){ const c = store.get("senderos-copia", null); return c && typeof c === "object" ? c : {t: +c || 0, n: 0, m: +c || 0}; }
+function copiaPendiente(){
+  const c = ultimaCopia(), H = Object.values(S.h), nuevas = H.filter(h => (h.m || h.t || 0) > c.t).length;
+  return !c.t ? H.length >= 3 : nuevas >= 5 || (nuevas > 0 && Date.now() - c.t > 60 * 864e5);
+}
 async function guardarCopia(){
   const nombre = `Senderos - copia ${hoyISO()}.json`;
   const file = new File([JSON.stringify({app: "senderos", version: VERSION, fecha: new Date().toISOString(), datos: {esq: ESQUEMA, h: S.h, q: S.q}}, null, 1)], nombre, {type: "application/json"});
   try {
     if (navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file], title: "Copia de Senderos"}); }
     else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); }
-    store.set("senderos-copia", Date.now()); aviso("✓ Copia guardada.");
+    store.set("senderos-copia", {t: Date.now(), n: Object.keys(S.h).length}); aviso("✓ Copia guardada."); if (ruta() === "#mis") refrescar();
   } catch(e){ if (e && e.name !== "AbortError") aviso("No se ha podido guardar la copia."); }
 }
 function limpiarDatos(d){
@@ -1504,8 +1853,9 @@ function limpiarDatos(d){
   for (const [id, v] of Object.entries(ob(d.h))){
     if (!/^\d+$/.test(id) || !v || typeof v !== "object") continue;      // se conservan aunque la ruta ya no esté en la web
     r.h[id] = {f: typeof v.f === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.f) ? v.f : "", con: txt(v.con, 80).trim(), nota: txt(v.nota, 2000).trim(), t: Number.isFinite(+v.t) && +v.t > 0 ? +v.t : Date.now()};
+    if (Number.isFinite(+v.m) && +v.m > 0) r.h[id].m = +v.m;
   }
-  for (const id of Object.keys(ob(d.q))) if (/^\d+$/.test(id)) r.q[id] = 1;
+  for (const id of Object.keys(ob(d.q))) if (/^\d+$/.test(id)){ const v = d.q[id]; r.q[id] = v && typeof v.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.d) ? {d: v.d} : 1; }
   return r;
 }
 async function recuperarCopia(file){
@@ -1514,10 +1864,15 @@ async function recuperarCopia(file){
     const j = JSON.parse(await file.text());
     if (!j || j.app !== "senderos" || !j.datos) throw new Error("no es una copia de Senderos");
     const nuevo = limpiarDatos(j.datos), nH = Object.keys(nuevo.h).length, nQ = Object.keys(nuevo.q).length;
+    // Si una ruta está en los dos sitios, se queda lo último que se escribió. Las copias antiguas no llevan la hora del cambio: vale la fecha de la copia
+    const hora = (h, tope) => h.m || Math.max(h.t || 0, tope || 0), fCopia = Date.parse(j.fecha) || 0;
+    const distintas = Object.keys(nuevo.h).filter(id => S.h[id] && ["f", "con", "nota"].some(k => (S.h[id][k] || "") !== (nuevo.h[id][k] || "")));
+    const mias = new Set(distintas.filter(id => S.h[id].m ? S.h[id].m > hora(nuevo.h[id], fCopia) : !nuevo.h[id].m && (S.h[id].nota || "").length > (nuevo.h[id].nota || "").length));
     ventana(`<h2>¿Recuperar esta copia?</h2><p>Es del ${esc(new Date(j.fecha).toLocaleDateString("es-ES"))} y tiene ${nH} ${nH === 1 ? "ruta hecha" : "rutas hechas"} y ${nQ} que querías hacer.</p>
-      <p>Se juntará con lo que ya tienes en este móvil (si una ruta está en los dos sitios, se queda la nota de la copia). Las fichas descargadas en este dispositivo se conservan. Puedes volver a descargar las que necesites.</p>
+      <p>Se juntará con lo que ya tienes en este móvil.${distintas.length ? ` Hay ${distintas.length === 1 ? "una ruta apuntada de forma distinta" : distintas.length + " rutas apuntadas de forma distinta"} en los dos sitios: se queda lo más reciente${mias.size ? ` (${mias.size === 1 ? "en una" : "en " + mias.size}, lo de este móvil)` : ""}.` : ""}</p>
       <div class="acciones"><button type="button" class="btn btn-1" id="rc-si">Recuperar</button><button type="button" class="btn btn-3" data-cierra>Cancelar</button></div>`, "Recuperar copia");
-    $("#rc-si").onclick = () => { Object.assign(S.h, nuevo.h); Object.assign(S.q, nuevo.q); for (const id of Object.keys(S.h)) delete S.q[id]; guardar(); cerrarVentana(true); render(); aviso("✓ Copia recuperada."); };
+    $("#rc-si").onclick = () => { for (const id of Object.keys(nuevo.h)) if (!mias.has(id)) S.h[id] = nuevo.h[id];
+      for (const id of Object.keys(nuevo.q)) if (!S.q[id] || !S.q[id].d) S.q[id] = nuevo.q[id]; for (const id of Object.keys(S.h)) delete S.q[id]; guardar(); cerrarVentana(true); refrescar(); aviso("✓ Copia recuperada."); };
   } catch(e){ aviso("Ese archivo no es una copia de Senderos."); }
 }
 
@@ -1575,6 +1930,7 @@ function abrirAjustes(){
       <p class="ayuda">El catálogo funciona sin internet una vez instalada la app. Cada ficha indica qué se ha descargado. Los enlaces a Wikiloc, AEMET y las apps de mapas requieren conexión. Si quieres ver también todas las fotos sin conexión, bájalas aquí (unos ${Math.round(nF * 0.03)} MB, mejor con wifi).</p>
       <div class="acciones"><button type="button" class="btn btn-2" id="aj-fotos">${ico("nube")}Bajar las fotos de todas las rutas</button></div>
       <p class="ayuda" id="aj-msg" aria-live="polite"></p>
+      <label class="campo"><span>Guardar las fichas de una zona entera</span><select id="aj-zona"><option value="">Elige una zona</option>${ZONAS.map(z => `<option>${esc(z)}</option>`).join("")}</select></label>
       <p class="ayuda">Lo que marcas (hechas, las que quieres hacer, notas) se guarda solo en este móvil. Haz una copia en <b>Mis rutas</b>.</p></section>
     <section class="aj-sec"><h3>Instalar en el móvil</h3>
       ${IK.instalada() ? `<p class="aviso-ok">✓ Ya la estás usando como app instalada.</p>` : `<button type="button" class="btn btn-2 btn-ancho" id="aj-instalar">📲 Cómo añadirla a la pantalla de inicio</button>`}</section>
@@ -1593,7 +1949,8 @@ function abrirAjustes(){
         <li><b>El mapa de la provincia</b>: límites de Code for America (click_that_hood, licencia MIT). Los nombres de las sierras están puestos a mano, de forma aproximada.</li>
         <li><b>Relieve del mapa</b>: Terrain Tiles (Mapzen y AWS Open Data, a partir de SRTM y otros modelos públicos).</li>
         <li><b>Pueblos, ríos y autovías del mapa</b>: © colaboradores de OpenStreetMap (licencia ODbL).</li>
-        <li><b>Los tracks</b> son de Senderos de Almería en Wikiloc. En las rutas que tienen el apartado «El recorrido», el track (trazado, altitudes y puntos de paso) va dentro de la app; en las demás, la app solo enlaza con Wikiloc. <b>El tiempo</b> está en AEMET: solo un enlace.</li>
+        <li><b>Los tracks</b> son de Senderos de Almería en Wikiloc. En las rutas que tienen el apartado «El recorrido», el track (trazado, altitudes y puntos de paso) va dentro de la app; en las demás, la app solo enlaza con Wikiloc. El relieve de su plano viene de Terrain Tiles.</li>
+        <li><b>La previsión del tiempo</b>: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (licencia CC BY 4.0), con los datos resumidos por día. La oficial está en AEMET, con un enlace en cada ficha. Las horas de luz se calculan en el móvil.</li>
       </ul></section>
     <section class="aj-sec"><h3>Aviso</h3>
       <p class="ayuda">Esta app no es de Senderos de Almería ni de ninguna administración: es una forma cómoda de consultar su contenido. Puede contener errores o estar desactualizada. El senderismo tiene riesgos: comprueba el estado de los caminos y la previsión, y en caso de duda consulta <a href="https://senderosdealmeria.es/" target="_blank" rel="noopener">senderosdealmeria.es</a>. En una emergencia, llama al <b>112</b>.</p></section>
@@ -1605,8 +1962,10 @@ function abrirAjustes(){
     $$(`#dlg .opciones button[data-g="${b.dataset.g}"]`).forEach(x => x.setAttribute("aria-pressed", x === b)); if (ruta() === "#mapa") puntosMapa(); });
   const ins = $("#aj-instalar"); if (ins) ins.onclick = () => { cerrarVentana(); IK.abrirInstalar(); };
   $("#aj-fotos").onclick = bajarFotos;
+  $("#aj-zona").onchange = e => { const z = e.target.value; if (z) abrirDescargaVarias(R.filter(r => r.zona === z), z); };
   $("#aj-priv").onclick = () => ventana(`<h2>Privacidad</h2><p>Esta app no recoge ningún dato. No hay cuentas, ni publicidad, ni estadísticas.</p>
-    <p>Lo que marcas se guarda solo en este móvil. Si usas «Dónde estoy» o «Rutas cerca de mí», el móvil te pide permiso; tu posición se usa solo en el móvil para ordenar las rutas y no se envía a ningún sitio.</p>
+    <p>Lo que marcas se guarda solo en este móvil. Si usas «Dónde estoy» o «Rutas cerca de mí», el móvil te pide permiso; tu posición se usa solo en el móvil y no se envía a ningún sitio. «Empezar la ruta» la sigue mientras está abierta; no guarda por dónde has pasado.</p>
+    <p>Al abrir una ficha se pide la previsión a Open-Meteo con las coordenadas de la salida de la ruta, no con las tuyas.</p>
     <p>Las imágenes de los mapas y perfiles se cargan desde senderosdealmeria.es, y los enlaces llevan a Wikiloc, AEMET, Google Fotos, Mapas de Apple y Google Maps, que tienen sus propias normas de privacidad.</p>
     <p>Si me escribes por correo, usaré tu dirección solo para contestarte.</p><div class="acciones"><button type="button" class="btn btn-1" data-cierra>Entendido</button></div>`, "Privacidad");
   $("#aj-buscar").onclick = e => IK.buscar(e.currentTarget, $("#aj-ver"));
@@ -1637,7 +1996,7 @@ function verNovedades(desdeV){
     <div class="acciones"><button type="button" class="btn btn-1" data-cierra>Entendido</button></div>`, "Novedades");
 }
 // La actualización no corta nada a medias: espera si hay una ventana abierta o se está escribiendo
-const enCurso = () => !!$("#dlg") || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+const enCurso = () => !!$("#dlg") || !!$("#viva") || !!bajandoVarias || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
 
 /* ---------- Arranque ---------- */
 if (Object.keys(S.off).length) revisarDescargas().finally(render); else render();

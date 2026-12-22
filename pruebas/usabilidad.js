@@ -21,7 +21,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
   const nav = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {});
   for (const [W, H] of [[375, 667], [390, 664]]){
     const ctx = await nav.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA, serviceWorkers: "block"});
-    await ctx.route(/senderosdealmeria\.es/, r => r.abort());
+    await ctx.route(/senderosdealmeria\.es|open-meteo/, r => r.abort());
     const p = await ctx.newPage(), T = `${W}×${H}`;
     // límite de lo que se ve: la barra de abajo (y el aviso de instalar, si está)
     const limite = () => p.evaluate(() => { const t = document.querySelector("#tabs").getBoundingClientRect().top; const ik = document.querySelector(".ik-banner"); const b = ik && ik.getBoundingClientRect(); return b && b.height ? Math.min(t, b.top) : t; });
@@ -57,6 +57,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     // Filtros: el botón del pie se ve y lleva el número al día
     await p.click("#l-filtros"); await p.waitForSelector("#dlg #f-ver");
     ok(await aLaVista("#f-ver") || await p.evaluate(() => { const r = document.querySelector("#f-ver").getBoundingClientRect(); return r.bottom <= innerHeight && r.top >= 0; }), `${T}: el botón «Ver N rutas» no se ve`);
+    ok(await p.$eval(".dlg-c", c => c.scrollHeight) <= 980, `${T}: la ventana de filtros es muy larga`);
     await p.click('#dlg [data-t="mar"]'); await p.waitForTimeout(100);
     const [txt, n] = await p.evaluate(() => [document.querySelector("#f-ver").textContent, filtrar().length]);
     ok(txt.includes(String(n)), `${T}: el pie dice «${txt}» y salen ${n}`);
@@ -65,7 +66,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     await p.evaluate(() => { location.hash = "#inicio"; }); await p.waitForTimeout(250);
     ok(await p.$("#dlg") == null, `${T}: al cambiar de pantalla se queda una ventana abierta`);
     await p.evaluate(() => { location.hash = "#rutas"; }); await p.waitForTimeout(250);
-    ok(await p.$eval("#l-cuantas", e => /14|rutas de/.test(e.textContent)), `${T}: la lista no se ha filtrado`);
+    ok(await p.$eval("#l-cuantas", e => / de \d+/.test(e.textContent)), `${T}: la lista no se ha filtrado`);
     // 1.11 · filtros rápidos a la vista, filtro por tiempo y lista por zonas con encabezados
     await ir("#rutas"); const filtroAntes = await p.evaluate(() => { const f = Object.assign({}, FILTRO); Object.assign(FILTRO, FILTRO_VACIO); PREF.orden = "zona"; pintarLista(document.querySelector("#main")); return f; });
     ok(await aLaVista("#l-rapidos") && await p.$$eval("#l-rapidos button", L => L.length === 5 && L.every(b => b.getBoundingClientRect().height >= 44)), `${T}: los filtros rápidos no se ven o son pequeños`);
@@ -135,7 +136,7 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     await p.goto(U + "#mapa"); await p.reload(); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(400);
     ok(await p.$$eval("#m-puntos .m-p.h", L => L.length) === 1 && await p.$$eval("#m-puntos .m-p.q", L => L.length) === 1, `${T}: a vista de provincia no se ven la ruta hecha y la que quiero hacer`);
     ok(await p.$eval(".chips", e => e.scrollWidth <= e.clientWidth + 2 || e.classList.contains("mas-dcha")), `${T}: la fila de botones del mapa no avisa de que se desliza`);
-    ok(await p.$$eval(".m-rot text.z", L => { const c = document.querySelector("#mapa-caja").getBoundingClientRect(); return L.every(t => { const r = t.getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1; }); }), `${T}: algún rótulo del mapa se sale`);
+    ok(await p.$$eval(".m-rot text.z", L => { const c = document.querySelector("#mapa-caja").getBoundingClientRect(); return L.filter(t => t.style.display !== "none").every(t => { const r = t.getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1; }); }), `${T}: algún rótulo del mapa se sale`);
     // 1.8: el dibujo lleva relieve, ríos, autovías y pueblos; los nombres de los pueblos no pisan los puntos ni se pisan entre sí
     ok(await p.evaluate(() => { const i = document.querySelector(".m-relieve"); return !!i && !!document.querySelector(".m-rio").getAttribute("d") && !!document.querySelector(".m-via").getAttribute("d"); }), `${T}: al dibujo le falta el relieve, los ríos o las autovías`);
     ok(await p.$$eval(".m-pb text", L => L.filter(t => t.style.display !== "none" && t.closest(".m-pb").style.display !== "none").length) >= 2, `${T}: de lejos casi no salen nombres de pueblos`);
@@ -190,6 +191,22 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
     await p.click("#f-enmapa"); await p.waitForSelector("#mapa-svg"); await p.waitForTimeout(300);
     ok(await aLaVista("#mapa-sel .tj") || await p.evaluate(() => !!document.querySelector("#mapa-sel .tj")), `${T}: «En el mapa» no enseña la ruta en el mapa`);
 
+    // 2.0: ningún texto se sale de su botón en la ficha, con cualquier letra; en Rutas todo cabe en la línea del título
+    for (const letra of ["normal", "grande", "muy"]){
+      await p.evaluate(l => localStorage.setItem("senderos-pref", JSON.stringify({letra: l, tema: "auto", orden: "zona"})), letra);
+      for (const h of ["#r/5719", "#r/2780", "#r/1167"]){ await ir(h); await p.reload(); await p.waitForSelector(".barra-ruta"); await p.waitForTimeout(150);
+        const mal = await p.$$eval(".barra-ruta>*, .marcar .btn, .cab button", L => L.filter(b => { const s = b.querySelector("span") || b, g = document.createRange(); g.selectNodeContents(s); const a = g.getBoundingClientRect(), c = b.getBoundingClientRect(); return a.width && (a.left < c.left || a.right > c.right); }).map(b => b.textContent.trim()));
+        ok(!mal.length, `${T} letra ${letra} ${h}: el texto se sale de ${mal.join(", ")}`); }
+      await ir("#rutas"); ok(await p.evaluate(() => { const a = document.querySelector(".l-cab h1").getBoundingClientRect(), b = document.querySelector("#l-mapa").getBoundingClientRect(); return b.top < a.bottom && b.right <= innerWidth; }), `${T} letra ${letra}: «Mapa» baja de línea en Rutas`);
+      ok(await p.$eval(".tj", e => e.getBoundingClientRect().top) < 300, `${T} letra ${letra}: la primera ruta empieza muy abajo`);
+    }
+    await p.evaluate(() => localStorage.removeItem("senderos-pref"));
+    // 2.0: marcar desde la lista sin perder el sitio
+    await ir("#rutas"); await p.reload(); await p.waitForSelector(".tj-mas"); await p.evaluate(() => scrollTo(0, 1500)); const y0 = await p.evaluate(() => scrollY);
+    await p.evaluate(() => { [...document.querySelectorAll(".tj-mas")].find(b => b.getBoundingClientRect().top > 100).click(); }); await p.click("#mk-q");
+    ok(await p.evaluate(y => Math.abs(scrollY - y) < 5 && Object.keys(S.q).length >= 1, y0), `${T}: al marcar desde la lista se pierde el sitio o no se marca`);
+    // 2.0: los nombres de las sierras están en su sitio (a menos de 60 px) o no están
+    await ir("#mapa"); ok(await p.evaluate(() => { const k = escalaPx(); return ROT_POS.filter(z => z[3] === "z").every(([t, x, y]) => { const e = [...document.querySelectorAll(".m-rot text.z")].find(e => e.textContent === t); return e.style.display === "none" || Math.hypot(e.getAttribute("x") - x, e.getAttribute("y") - y) * k < 60; }); }), `${T}: un nombre de sierra sale lejos de su sierra`);
     // 1.6: la cabecera no se mueve al cambiar de pestaña (en la 1.5 el body tomaba la clase .en-mapa y bajaba 12 px)
     for (const h of ["", "#rutas", "#mapa", "#mis"]){ await ir(h); ok(await p.evaluate(() => document.querySelector("#cab").getBoundingClientRect().top === 0 && getComputedStyle(document.body).marginTop === "0px"), `${T} ${h || "#inicio"}: la cabecera no empieza arriba del todo`); }
     // 1.6: en la ficha la dificultad no se parte en dos líneas; la descripción larga sale plegada y se abre
@@ -213,6 +230,18 @@ const ok = (c, m) => { if (c) bien++; else { fallos++; console.error("✗ " + m)
           return B.every(b => b.left >= c.left - 1 && b.right <= c.right + 1) && B.every((a, i) => B.every((b, j) => i >= j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); }), `${T} letra ${letra}: los nombres de las sierras se salen o se pisan`);
       }
     }
+    await ctx.close();
+  }
+  // 2.0: iPad. De pie, dos columnas; en horizontal, la lista al lado de la ficha, y nada se sale
+  for (const [W, H] of [[820, 1180], [1180, 820]]){
+    const ctx = await nav.newContext({viewport: {width: W, height: H}, serviceWorkers: "block", hasTouch: true}); await ctx.route(/senderosdealmeria\.es|open-meteo/, r => r.abort());
+    const p = await ctx.newPage(); await p.goto(U + "#rutas"); await p.waitForSelector(".tj"); await p.waitForTimeout(300);
+    ok(await p.$$eval(".tj", L => new Set(L.map(e => Math.round(e.getBoundingClientRect().left))).size) === 2, `iPad ${W}×${H}: Rutas no va en dos columnas`);
+    await p.click('.tj[data-ir="#r/2780"]'); await p.waitForSelector("#f-rec svg"); await p.waitForTimeout(400);
+    const lado = await p.evaluate(() => { const b = document.querySelector('#dos-lista [aria-current="true"]'); if (!b) return null; const r = b.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; });
+    ok(W > H ? lado === true : lado === null, `iPad ${W}×${H}: la lista al lado de la ficha no está como debe`);
+    if (W > H){ await p.click('#dos-lista .tj[data-ir="#r/869"]').catch(() => {}); await p.waitForTimeout(400); ok(await p.$eval("#dos-ficha h1", h => /Agua Amarga/.test(h.textContent)), "iPad: tocar en la lista de al lado no cambia la ficha"); }
+    for (const h of ["", "#rutas", "#mapa", "#mis", "#r/2780"]){ await p.goto(U + h); await p.waitForTimeout(250); ok(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), `iPad ${W}×${H} ${h}: algo se sale por la derecha`); }
     await ctx.close();
   }
   await nav.close(); srv.close();

@@ -1,5 +1,17 @@
 [
  [
+  "2.0",
+  [
+   "🔢 Cifras corregidas: tres desniveles que eran altitudes (Alfaro, La Jairola, Río Aguas), cinco duraciones que perdían media hora y catorce rutas que daban solo la ida. Ahora los km cuentan siempre la vuelta.",
+   "🥾 «Empezar la ruta» (en las que llevan el recorrido): te sigue con el GPS y la pantalla encendida, dice el próximo cruce y avisa si te sales del camino. El plano enseña el mar y el relieve.",
+   "🌙 En cada ficha, a qué hora anochece, hasta cuándo puedes salir y la previsión de tres días. Arriba, el botón 112 con tus coordenadas y «Compartir».",
+   "🔎 El buscador encuentra pueblos (Laujar, Berja, Carboneras…), códigos como PRA297 y cosas como «cascada» o «castaños».",
+   "✓ Marca rutas desde la lista con los tres puntos. «La quiero hacer» puede llevar día y pasar al calendario.",
+   "📒 Mis rutas es un diario por meses, con sellos. Tus notas ya no se borran sin preguntar y la app te recuerda guardar una copia.",
+   "📱 En el iPad, dos columnas y, en horizontal, la lista al lado de la ficha. Puedes guardar una zona entera para verla sin conexión."
+  ]
+ ],
+ [
   "1.11.2",
   [
    "🔄 Rutas puestas al día con senderosdealmeria.es: Senderos de Ubeire."
